@@ -1,6 +1,6 @@
 [workspace]
-members = []
-default-members = []
+members = ["crates/anchor-review"]
+default-members = ["crates/anchor-review"]
 resolver = "3"
 
 [workspace.package]
