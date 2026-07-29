@@ -81,8 +81,9 @@ All public types are domain-neutral review-control types:
 - `FindingDisposition`: `Open`, `Remediated`, `Deferred`, `AcceptedRisk`, or
   `Rejected`.
 - `Finding`: stable ID, reviewed digest, role, severity, affected-claim ID,
-  evidence IDs, disposition, owner, destination, substantive closure
-  condition, independence flag, and retained dissent IDs.
+  evidence IDs, disposition, owner, destination, controlled closure-condition
+  ID, independence flag, and retained dissent IDs. Closure content remains in
+  the external controlled corpus and cannot enter this crate.
 - `RoleDecision` and `AssuranceDecision`: stable role/gate ID, independent
   reviewer ID, subject digest, and `Pass`, `Hold`, or `Reject` disposition.
 - `ReviewPacket`: frozen subject, evidence, findings, required roles, role
@@ -91,7 +92,7 @@ All public types are domain-neutral review-control types:
   self-approval, reviewer conflict, missing role, missing assurance, failed
   assurance, evidence-free pass, absent/failed/stale/conflicted evidence,
   incomplete finding/defer, open critical/major, false approval, duplicate ID,
-  invalid bound, and prohibited authority request.
+  invalid bound, and prohibited input surface.
 - `ReviewDecision`: `Pass`, `Hold`, or `Reject`, always bound to the unchanged
   subject/context digests and containing deterministically sorted blockers,
   finding IDs, and dissent IDs.
@@ -113,8 +114,8 @@ Constructors enforce these exact bounds before allocation-dependent work:
 - at most 1,024 evidence rows, 1,024 findings, 128 required roles, 128 role
   decisions, 32 assurance gates, 32 assurance decisions, 1,024 dissent IDs,
   128 evidence references per finding, and 128 dissent references per finding;
-- each identifier at most 128 bytes and each closure text at most 4,096 ASCII
-  bytes; aggregate caller-supplied review text at most 1 MiB;
+- each identifier at most 128 bytes; there is no free-form text or payload
+  field and controlled closure content is referenced only by `Identifier`;
 - generation is `u64` and checked without increment inside review;
 - no recursion, threads, async work, retry, random input, locale, wall clock,
   filesystem order, map/set iteration, parser, or unsafe code; and
@@ -122,9 +123,10 @@ Constructors enforce these exact bounds before allocation-dependent work:
   IDs rejected before convergence evaluation.
 
 The evaluator uses bounded loops over caller-owned slices and owned result
-vectors only. A single evaluation must remain below 64 MiB additional heap at
-the maximum accepted cardinalities. Evidence commands enforce 60 seconds wall
-time, 1 GiB process-tree memory, and 10 MiB combined generated output per run.
+vectors only. The accepted executable memory bound is the evidence runner's
+enforced 1 GiB process-tree ceiling; no lower unmeasured heap claim is made.
+Evidence commands also enforce 60 seconds wall time and 10 MiB combined
+generated output per run.
 
 ## 6. Exact command bindings
 
@@ -144,7 +146,7 @@ evidence run. Each command is invoked from repository root as:
 | `CMD-L1-WORKSPACE-CHECK` | `L1WorkspaceCheck` | `cargo +1.95.0 check --workspace --locked --offline --all-targets` |
 | `CMD-L1-LINT` | `L1Clippy` | `cargo +1.95.0 clippy --workspace --locked --offline --all-targets -- -D warnings` |
 | `CMD-L1-TEST` | `L1Test` | `cargo +1.95.0 test --workspace --locked --offline` |
-| `CMD-L1-DOC` | `L1Doc` | `cargo +1.95.0 doc --workspace --locked --offline --no-deps` plus doctests |
+| `CMD-L1-DOC` | `L1Doc` | `cargo +1.95.0 doc --workspace --locked --offline --no-deps`, then `cargo +1.95.0 test -p anchor-review --doc --locked --offline` |
 | `CMD-L1-STATIC` | `L1Static` | fail on unsafe/FFI, panic escapes, unwrap/expect/todo/unimplemented, recursion, I/O, ambient time/env, forbidden paths, or producer dependency on `anchor-review` |
 | `CMD-L1-SUPPLY-CHAIN` | `L1SupplyChain` | Cargo metadata/lock assertion: one workspace package, zero external/transitive dependency, feature, build, proc-macro, native, registry, git, or path dependency |
 | `CMD-L2-CONTRACT-MATRIX` | `L2Contract` | execute every required `IF-REV-001.v1` positive and failure partition below |
@@ -168,7 +170,8 @@ evidence; planned/absent/failed/stale/conflicted evidence; producer/reviewer
 identity collision; missing or duplicate role; missing/failed assurance;
 incomplete finding; ownerless/destinationless/closureless defer; open critical
 or major; false approval; duplicate identity; every cardinality/text limit plus
-one; prohibited authority request; dissent omission; subject mutation attempt;
+one; attempted payload insertion through every identifier constructor; dissent
+omission; subject mutation attempt;
 and any dependency/unsafe/I/O/producer-backedge insertion.
 
 Exit requires all 13 command identities to pass at one implementation digest,
