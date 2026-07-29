@@ -3,10 +3,11 @@
 ## 1. Register status
 
 This is an implementation-planning register, not implementation authority.
-`WP-VV-001` has disposition `discovery` and may change only VTRACE planning
-artifacts. The other 17 WPs are `proposed; entry_blocked`. None is accepted, no
-Rust workspace or Cargo manifest is authorized, and no verification evidence
-has been executed.
+`WP-VV-001` planning and `WP-WS-001` execution are complete. The accepted
+empty Rust workspace exists with digest-bound evidence. `WP-REV-001` and
+`WP-TST-001` are acceptance-ready; the other 15 implementation WPs remain
+`proposed; entry_blocked`. No semantic product, hold closure, handoff, release,
+or public authority exists.
 
 The common entry/exit gates, exact aliases, branch/change/rollback rules,
 assurance lanes, integration order, source spine, and command-slot posture in
@@ -17,7 +18,7 @@ assurance lanes, integration order, source spine, and command-slot posture in
 | WP | Exact boundary | Smallest coherent deliverable | Predecessors | Applicable assurance | Status |
 |---|---|---|---|---|---|
 | `WP-VV-001` | VTRACE documents only | Fixed verification and validation plans; exact command/evidence registry | frozen baseline | Privacy, Rights, Review, fixed semantic owners | `discovery` |
-| `WP-WS-001` | `PKG-WS-001` | Policy-only workspace skeleton; no semantics | `WP-VV-001` | Scope, Review | `proposed; entry_blocked` |
+| `WP-WS-001` | `PKG-WS-001` | Policy-only workspace skeleton; no semantics | `WP-VV-001` | Scope, Review | `complete; accepted` |
 | `WP-CUST-001` | `PKG-CUST-001` + exact `PKG-REV-001`/`PKG-TST-001` sidecar delta | Aggregate admission, custody, privacy, dormant XREL | `WP-WS-001`, `WP-REV-001`, `WP-TST-001` | Privacy, Data, Scope, Review | `proposed; entry_blocked` |
 | `WP-SCN-001` | SCN in `PKG-DOM-001` + exact `PKG-REV-001`/`PKG-TST-001` sidecar delta | Versioned scenario and successor input | `WP-CUST-001`, `WP-REV-001`, `WP-TST-001` | Methodology, Finance, Data, Review | `proposed; entry_blocked` |
 | `WP-ADQ-001` | ADQ in `PKG-DOM-001` + exact `PKG-REV-001`/`PKG-TST-001` sidecar delta | Six separate adequacy facets | `WP-SCN-001` | Rights, Adequacy, Methodology, Review | `proposed; entry_blocked` |
@@ -28,9 +29,9 @@ assurance lanes, integration order, source spine, and command-slot posture in
 | `WP-CND-001` | CND in `PKG-PATH-001` + exact `PKG-REV-001`/`PKG-TST-001` sidecar delta | Complete candidate/valid-null assembly | `WP-ADQ-001`, `WP-SRV-001`, `WP-EMP-001`, `WP-PAY-001`, `WP-ACC-001` | Rights, Delivery, Finance, Review | `proposed; entry_blocked` |
 | `WP-ADP-001` | ADP in `PKG-PATH-001` + exact `PKG-REV-001`/`PKG-TST-001` sidecar delta | Bounded alternatives and lifecycle custody | `WP-SCN-001`, `WP-ADQ-001`, `WP-SRV-001`, `WP-EMP-001`, `WP-PAY-001`, `WP-ACC-001`, `WP-CND-001` | Rights, Delivery, Methodology, Review | `proposed; entry_blocked` |
 | `WP-DEL-001` | DEL in `PKG-PATH-001` + exact `PKG-REV-001`/`PKG-TST-001` sidecar delta | Delivery readiness, rollback, realization, successor request | `WP-ADQ-001`, `WP-SRV-001`, `WP-PAY-001`, `WP-ACC-001`, `WP-ADP-001` | Rights, Delivery, Operations, Review | `proposed; entry_blocked` |
-| `WP-REV-001` | `PKG-REV-001` | Pure review/dissent/evidence-state scaffolding only | `WP-WS-001`; no CUST/product predecessor | Privacy, Rights, Review | `proposed; entry_blocked` |
+| `WP-REV-001` | `PKG-REV-001` plus `PKG-WS-001` membership integration | Pure review/dissent/evidence-state scaffolding only | `WP-WS-001`; no CUST/product predecessor | Privacy, Rights, Review | `proposed; acceptance_ready` |
 | `WP-HND-001` | `PKG-HND-001` + exact `PKG-REV-001`/`PKG-TST-001` sidecar delta | Held/no-emission proof only | all current active product outputs and reviews | Privacy, Rights, Finance, Handoff, Scope, Review | `proposed; entry_blocked` |
-| `WP-TST-001` | `PKG-TST-001` | Pure independent harness scaffolding only | `WP-WS-001`; no CUST/product predecessor | Privacy, Rights, Methodology, Review | `proposed; entry_blocked` |
+| `WP-TST-001` | `PKG-TST-001` plus `PKG-WS-001` membership integration | Pure independent harness scaffolding only | `WP-WS-001`; no CUST/product predecessor | Privacy, Rights, Methodology, Review | `proposed; acceptance_ready` |
 | `WP-GEN-001` | `PKG-GEN-001` | Reproducible derivative artifact custody | all completed in-scope product digests, including HND no-emission | Privacy, Data, Citation, Review | `proposed; entry_blocked` |
 | `WP-DOC-001` | `PKG-DOC-001` | Contract and trace documentation | all completed in-scope product digests, including HND no-emission | Citation, Numeracy, Scope, Privacy, Rights, Review | `proposed; entry_blocked` |
 | `WP-INT-001` | fixed ten-package graph | Final source spine, support isolation, forbidden-edge and hold-transpose evidence | exact direct predecessor set `WP-CURRENT-PRODUCT` + `WP-SUPPORT` (16 WPs); future emission excluded | Privacy, Rights, all fixed semantic owners, Review | `proposed; entry_blocked` |
@@ -166,27 +167,27 @@ semantic blocker named in that row; it never means the REV/TST bootstrap WPs.
 | `IF-HND-001.v1` | `WP-HND-001` including its sidecar delta, `WP-INT-001`; current behavior is no emission and future emission is `defer` under `FUT-HND-EMIT-001` |
 ### 3.4.1 Exact WP-to-package forward touch allocation
 
-A touch is a primary slice, producer-owned REV/TST sidecar delta, or final
-integration custody. Reading a predecessor digest does not create a touch.
+A touch is a primary slice, first-member workspace integration,
+producer-owned REV/TST sidecar delta, or final integration custody. Reading a predecessor digest does not create a touch.
 `PKG-ALL` is the exact ten-package set in the reverse table below.
 
 | WP | Exact touched package set |
 |---|---|
 | `WP-VV-001` | `∅` |
 | `WP-WS-001` | `{PKG-WS-001}` |
-| `WP-CUST-001` | `{PKG-CUST-001, PKG-REV-001, PKG-TST-001}` |
-| `WP-SCN-001` | `{PKG-DOM-001, PKG-REV-001, PKG-TST-001}` |
+| `WP-CUST-001` | `{PKG-WS-001, PKG-CUST-001, PKG-REV-001, PKG-TST-001}` |
+| `WP-SCN-001` | `{PKG-WS-001, PKG-DOM-001, PKG-REV-001, PKG-TST-001}` |
 | `WP-ADQ-001` | `{PKG-DOM-001, PKG-REV-001, PKG-TST-001}` |
 | `WP-SRV-001` | `{PKG-DOM-001, PKG-REV-001, PKG-TST-001}` |
 | `WP-EMP-001` | `{PKG-DOM-001, PKG-REV-001, PKG-TST-001}` |
 | `WP-PAY-001` | `{PKG-DOM-001, PKG-REV-001, PKG-TST-001}` |
-| `WP-ACC-001` | `{PKG-ACC-001, PKG-REV-001, PKG-TST-001}` |
-| `WP-CND-001` | `{PKG-PATH-001, PKG-REV-001, PKG-TST-001}` |
+| `WP-ACC-001` | `{PKG-WS-001, PKG-ACC-001, PKG-REV-001, PKG-TST-001}` |
+| `WP-CND-001` | `{PKG-WS-001, PKG-PATH-001, PKG-REV-001, PKG-TST-001}` |
 | `WP-ADP-001` | `{PKG-PATH-001, PKG-REV-001, PKG-TST-001}` |
 | `WP-DEL-001` | `{PKG-PATH-001, PKG-REV-001, PKG-TST-001}` |
-| `WP-REV-001` | `{PKG-REV-001}` |
-| `WP-HND-001` | `{PKG-HND-001, PKG-REV-001, PKG-TST-001}` |
-| `WP-TST-001` | `{PKG-TST-001}` |
+| `WP-REV-001` | `{PKG-WS-001, PKG-REV-001}` |
+| `WP-HND-001` | `{PKG-WS-001, PKG-HND-001, PKG-REV-001, PKG-TST-001}` |
+| `WP-TST-001` | `{PKG-WS-001, PKG-TST-001}` |
 | `WP-GEN-001` | `{PKG-GEN-001}` |
 | `WP-DOC-001` | `{PKG-DOC-001}` |
 | `WP-INT-001` | `PKG-ALL` |
@@ -195,7 +196,7 @@ integration custody. Reading a predecessor digest does not create a touch.
 
 | Package | Exact touching WP set |
 |---|---|
-| `PKG-WS-001` | `{WP-WS-001, WP-INT-001}` |
+| `PKG-WS-001` | `{WP-WS-001, WP-CUST-001, WP-SCN-001, WP-ACC-001, WP-CND-001, WP-REV-001, WP-HND-001, WP-TST-001, WP-INT-001}` |
 | `PKG-CUST-001` | `{WP-CUST-001, WP-INT-001}` |
 | `PKG-DOM-001` | `WP-DOMAIN` + `{WP-INT-001}` |
 | `PKG-ACC-001` | `{WP-ACC-001, WP-INT-001}` |
@@ -206,7 +207,7 @@ integration custody. Reading a predecessor digest does not create a touch.
 | `PKG-TST-001` | `{WP-TST-001}` + `WP-SIDECAR-PRODUCERS` + `{WP-INT-001}` |
 | `PKG-GEN-001` | `{WP-GEN-001, WP-INT-001}` |
 
-The 18 forward rows and ten reverse rows are exact transposes: 48 WP/package
+The 18 forward rows and ten reverse rows are exact transposes: 55 WP/package
 touch pairs, zero forward-only pairs, and zero reverse-only pairs.
 
 ### 3.5 Code-rigor constraints

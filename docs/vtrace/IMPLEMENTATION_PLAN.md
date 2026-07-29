@@ -2,7 +2,7 @@
 
 ## 1. Status and authority
 
-Status: `proposed; planning fixed-point candidate; implementation entry blocked`.
+Status: `active; WP-WS-001 complete; WP-REV-001 and WP-TST-001 acceptance-ready`.
 
 This plan converts the fixed ANCHOR mission-through-code-rigor chain into
 bounded future Rust work. It authorizes no implementation, dependency,
@@ -57,9 +57,9 @@ The aliases below are exact and may be expanded mechanically.
   `{WP-INT-001}`, exactly 17 WPs.
 - `WP-ALL` = `{WP-VV-001}` + `WP-IMPLEMENTATION`.
 
-Every member of `WP-IMPLEMENTATION` is `proposed; entry_blocked`. `WP-VV-001`
-is `discovery` and may produce only the missing verification and validation
-planning fixed points.
+Within `WP-IMPLEMENTATION`, `WP-WS-001` is complete, `WP-REV-001` and
+`WP-TST-001` are acceptance-ready, and the remaining semantic/support WPs are
+`proposed; entry_blocked`. `WP-VV-001` planning is complete.
 
 ## 4. Implementation strategy and smallest coherent slices
 
@@ -87,8 +87,11 @@ planning fixed points.
 This split keeps the ten fixed package boundaries unchanged. Multiple WPs in a
 single physical package are sequential semantic slices, not new crates or
 dependency edges. The exact forward/reverse package-touch transpose contains
-48 pairs: every `WP-SIDECAR-PRODUCERS` member touches its primary package plus
-`PKG-REV-001` and `PKG-TST-001`, and final INT touches all ten packages.
+55 pairs: the first WP that creates each Rust package also touches
+`PKG-WS-001` solely to add that member; every `WP-SIDECAR-PRODUCERS` member
+touches its primary package plus `PKG-REV-001` and `PKG-TST-001`; and final INT
+touches all ten packages. Workspace integration owns no semantics or runtime
+edge and remains in the same accepted WP as the new member it registers.
 
 ## 5. Integration order and dependency plan
 
@@ -226,8 +229,10 @@ applicable assurance lanes concur, independent review has no unresolved
 major/critical finding, trace transposes are zero-orphan, rollback is proven,
 and the product posture remains within ANCHOR's aggregate research authority.
 
-No implementation WP currently satisfies entry criterion 1. The source-to-WP
-allocation and exact per-WP criteria are in `WORK_PACKAGES.md`.
+`WP-WS-001` has satisfied its exact entry and exit criteria. `WP-REV-001` and
+`WP-TST-001` may now seek separate exact acceptance; every semantic producer
+remains blocked. The source-to-WP allocation and exact per-WP criteria are in
+`WORK_PACKAGES.md`.
 
 ## 11. Readiness conclusion
 
