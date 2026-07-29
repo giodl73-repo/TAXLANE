@@ -2,7 +2,8 @@
 
 ## 1. Status, purpose, and boundary
 
-Status: `proposed; validation-planning fixed-point candidate; zero execution`.
+Status: `accepted planning fixed point; WP-WS-001 coordination/no-semantics
+validation complete; no product validation executed`.
 
 Assignment: `ASG-ANCHOR-VV-PLANNING-001`.
 
@@ -166,7 +167,9 @@ subjects and supply no person records.
 | `VAL-EVID-009` | `VAL-OPS-009` | HND no-emission/backflow/authority observations | `pending; absent` |
 | `VAL-EVID-010` | `VAL-OPS-010` | VTRACE scope/review/evidence-truth observations | `pending; absent` |
 
-The ledger contains ten planned rows and zero observed results.
+The ledger contains ten planned semantic-scenario rows and zero observed
+product results. Accepted `WP-WS-001` coordination/no-semantics validation is
+recorded separately from those product rows.
 
 ## 11. Per-WP validation allocation
 
@@ -215,11 +218,13 @@ support the first bounded WP acceptance review:
 
 ## 13. Current disposition
 
-This document is eligible only for independent planning review. Every
-validation scenario, cross-cutting stress case, actor decision and evidence
-ledger row is `pending; absent`. All 15 holds remain open. All 17
+This document is an accepted planning fixed point. `WP-WS-001` coordination,
+fixed-edge, rollback, and no-semantics validation is complete and accepted.
+All product scenarios, cross-cutting product stress cases, and actor product
+decisions remain `pending; absent`. All 15 holds remain open. `WP-REV-001` and
+`WP-TST-001` are acceptance-ready; the other 14 later
 implementation/support/integration WPs remain unaccepted and entry-blocked.
 
-No code, Cargo state, corpus, person record, benefit/eligibility advice,
+No product code, corpus, person record, benefit/eligibility advice,
 actuarial certification, policy, rate, allocation, rebalance, Taxlane
 admission, official use, external action, or release is authorized or created.

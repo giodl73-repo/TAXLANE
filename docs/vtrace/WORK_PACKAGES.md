@@ -377,7 +377,7 @@ as runs.
 
 | WP class | L0 | L1 | L2 |
 |---|---|---|---|
-| `WP-VV-001` | `N/A`: document-only planning; no executable target | `N/A`: no accepted workspace/toolchain | `N/A`: no product integration exists; use planning digest/orphan/contradiction/independent-review checks only |
+| `WP-VV-001` | `N/A` at its historical exit: document-only planning; no executable target then existed | `N/A` at its historical exit: no accepted workspace/toolchain then existed | `N/A`: no product integration existed; planning digest/orphan/contradiction/independent-review checks only |
 | `WP-WS-001` | accepted and complete | accepted and complete | fixed-edge/no-semantics model and adversarial evidence accepted and complete |
 | each producer in `WP-CURRENT-PRODUCT` | `CMD-L0-FORMAT`, `CMD-L0-CHECK`, `CMD-L0-FOCUSED-TEST` | all six `CMD-L1-*` slots | interface-specific contract/property/adversarial slots required by its CR rows |
 | `WP-TST-001` | all L0 slots | all L1 slots | all seven `CMD-L2-*` slots |

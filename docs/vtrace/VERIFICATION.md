@@ -2,7 +2,8 @@
 
 ## 1. Status, scope, and authority
 
-Status: `proposed; verification-planning fixed-point candidate; zero execution`.
+Status: `accepted planning fixed point; WP-WS-001 evidence executed and
+accepted; later-WP evidence absent`.
 
 Assignment: `ASG-ANCHOR-VV-PLANNING-001`.
 
@@ -94,21 +95,22 @@ artifact digests, baseline digests, command identity and exact invocation,
 tool/version, input/fixture digests, expected exit/result/posture/reason,
 observed result, start/end time, environment bounds, output pointers, reviewer
 decisions, and supersession relation. Planned, absent, failed, stale,
-conflicted, and passed evidence remain distinct. No row below is executed.
+conflicted, and passed evidence remain distinct. `WP-WS-001` is the sole
+executed implementation evidence row below; every later-WP row is absent.
 
 ## 5. Symbolic future command registry and L0/L1/L2
 
-No executable command is fixed because there is no accepted workspace,
-toolchain, dependency graph, target, or WP. Each slot must later bind one exact
-Cargo/tool invocation, accepted version, input scope, expected exit code,
-timeout/resource bounds, output path, and evidence digest. A placeholder cannot
-satisfy WP entry.
+The accepted workspace/toolchain and completed `WP-WS-001` command bindings
+are fixed by its acceptance record. Each later WP must separately bind every
+applicable slot to one exact Cargo/tool invocation, accepted version, input
+scope, expected exit code, timeout/resource bounds, output path, and evidence
+digest. A placeholder cannot satisfy WP entry.
 
 | Level | Symbolic slots | Future purpose | Current state |
 |---|---|---|---|
-| L0 | `CMD-L0-FORMAT`, `CMD-L0-CHECK`, `CMD-L0-FOCUSED-TEST` | accepted formatter; changed-package compile/check; focused positive and negative behavior | `unbound; unavailable; not run` |
-| L1 | `CMD-L1-WORKSPACE-CHECK`, `CMD-L1-LINT`, `CMD-L1-TEST`, `CMD-L1-DOC`, `CMD-L1-STATIC`, `CMD-L1-SUPPLY-CHAIN` | full accepted Cargo workspace, lint, test, docs, static, dependency/feature/license/advisory gates | `unbound; unavailable; not run` |
-| L2 | `CMD-L2-SOURCE-SPINE`, `CMD-L2-CONTRACT-MATRIX`, `CMD-L2-PROPERTY`, `CMD-L2-MODEL`, `CMD-L2-ADVERSARIAL`, `CMD-L2-HOLD-CLOSURE`, `CMD-L2-NO-EMISSION` | integrated provenance, all interfaces, invariants, finite state/DAG, attacks, exact holds, HND no-emission | `unbound; unavailable; not run` |
+| L0 | `CMD-L0-FORMAT`, `CMD-L0-CHECK`, `CMD-L0-FOCUSED-TEST` | accepted formatter; changed-package compile/check; focused positive and negative behavior | `WP-WS-001` bindings executed; later-WP bindings absent pending separate acceptance |
+| L1 | `CMD-L1-WORKSPACE-CHECK`, `CMD-L1-LINT`, `CMD-L1-TEST`, `CMD-L1-DOC`, `CMD-L1-STATIC`, `CMD-L1-SUPPLY-CHAIN` | full accepted Cargo workspace, lint, test, docs, static, dependency/feature/license/advisory gates | `WP-WS-001` bindings executed; later-WP bindings absent pending separate acceptance |
+| L2 | `CMD-L2-SOURCE-SPINE`, `CMD-L2-CONTRACT-MATRIX`, `CMD-L2-PROPERTY`, `CMD-L2-MODEL`, `CMD-L2-ADVERSARIAL`, `CMD-L2-HOLD-CLOSURE`, `CMD-L2-NO-EMISSION` | integrated provenance, all interfaces, invariants, finite state/DAG, attacks, exact holds, HND no-emission | `WP-WS-001` applicable bindings executed; later-WP bindings absent pending separate acceptance |
 
 `WP-VV-001` has product L0/L1/L2 `N/A`: its closeout uses only T0 digest,
 coverage, contradiction, and independent-review checks. Every later accepted
@@ -238,7 +240,8 @@ passing proof about an open hold does not close it or supply favorable meaning.
 | `WP-DOC-001` | `EVID-WP-DOC-001` | exact trace, planned/executed truth and no-authority false-claim audit | `pending; absent` |
 | `WP-INT-001` | `EVID-WP-INT-001` | final L2 source spine, 13 IFs, 20 invariants, 15 holds, DAG, support isolation, HND no emission | `pending; absent` |
 
-The ledger is an exact 18-WP partition. No evidence result exists.
+The ledger is an exact 18-WP partition. Accepted results exist for
+`WP-VV-001` planning and `WP-WS-001`; every later-WP result is absent.
 
 ## 12. Bootstrap sufficiency and later WP acceptance
 
@@ -271,8 +274,10 @@ digests and all required independent lanes concur with no unresolved critical
 or major finding. Failure, absence, stale evidence, digest mismatch, unsafe
 fixture, contradictory trace, or missing owner holds the WP.
 
-Current disposition: every evidence item is `pending; absent`; every symbolic
-command is unbound and not run; all 15 holds are open; all 17 implementation
-WPs are unaccepted and entry-blocked. No code, Cargo state, implementation,
+Current disposition: `WP-VV-001` planning and `WP-WS-001` evidence are
+complete and accepted. Commands and evidence for every later WP remain
+unbound/absent until separately accepted. All 15 holds are open;
+`WP-REV-001` and `WP-TST-001` are acceptance-ready, while the other 14 later
+WPs remain unaccepted and entry-blocked. No product implementation,
 Taxlane admission, policy, benefit, eligibility, allocation, rate, official
 use, external action, or release is authorized.

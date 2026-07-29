@@ -163,21 +163,23 @@ completed `WP-WS-001`; every later WP must separately bind its command slots:
 
 | Level | Required command identities | Planned purpose | Present disposition |
 |---|---|---|---|
-| L0 | `CMD-L0-FORMAT`, `CMD-L0-CHECK`, `CMD-L0-FOCUSED-TEST` | Changed-package formatting, compilation, and focused positive/negative tests | `unavailable`; bind exact commands in `WP-VV-001` |
-| L1 | `CMD-L1-WORKSPACE-CHECK`, `CMD-L1-LINT`, `CMD-L1-TEST`, `CMD-L1-DOC`, `CMD-L1-STATIC`, `CMD-L1-SUPPLY-CHAIN` | Whole-workspace compiler, lint, test, docs, static, dependency/feature/license/advisory evidence | `unavailable`; bind exact commands in `WP-VV-001` |
-| L2 | `CMD-L2-SOURCE-SPINE`, `CMD-L2-CONTRACT-MATRIX`, `CMD-L2-PROPERTY`, `CMD-L2-MODEL`, `CMD-L2-ADVERSARIAL`, `CMD-L2-HOLD-CLOSURE`, `CMD-L2-NO-EMISSION` | Integration, all-interface contracts, invariants, finite state/DAG, attacks, exact hold transpose, and HND no-emission | `unavailable`; bind exact commands in `WP-VV-001` |
+| L0 | `CMD-L0-FORMAT`, `CMD-L0-CHECK`, `CMD-L0-FOCUSED-TEST` | Changed-package formatting, compilation, and focused positive/negative tests | `WP-WS-001` bindings complete; each later WP must bind its exact applicable commands before entry |
+| L1 | `CMD-L1-WORKSPACE-CHECK`, `CMD-L1-LINT`, `CMD-L1-TEST`, `CMD-L1-DOC`, `CMD-L1-STATIC`, `CMD-L1-SUPPLY-CHAIN` | Whole-workspace compiler, lint, test, docs, static, dependency/feature/license/advisory evidence | `WP-WS-001` bindings complete; each later WP must bind its exact applicable commands before entry |
+| L2 | `CMD-L2-SOURCE-SPINE`, `CMD-L2-CONTRACT-MATRIX`, `CMD-L2-PROPERTY`, `CMD-L2-MODEL`, `CMD-L2-ADVERSARIAL`, `CMD-L2-HOLD-CLOSURE`, `CMD-L2-NO-EMISSION` | Integration, all-interface contracts, invariants, finite state/DAG, attacks, exact hold transpose, and HND no-emission | `WP-WS-001` bindings complete; each later WP must bind its exact applicable commands before entry |
 
-For `WP-VV-001`, product L0/L1/L2 execution is `N/A`: it is document-only
-planning and there is no accepted workspace or executable target. Its exit
+At the historical `WP-VV-001` exit, product L0/L1/L2 execution was `N/A`:
+it was document-only planning and no accepted workspace or executable target
+then existed. Its exit
 instead requires exact digest checks, the 209-identity orphan/transpose check,
 planning-contradiction review, and independent fixed-point review. Those are
 planning checks, not substitutes for later L0/L1/L2 product evidence.
 
-`WP-VV-001` must replace each symbolic identity with an exact command,
+The completed planning fixed point requires each separately accepted WP to
+replace every applicable symbolic identity with an exact command,
 tool/version, input scope, expected exit code, evidence path, and artifact
 digest. A future WP cannot enter with an unavailable or placeholder command.
-Evidence states remain `planned/absent` until a command actually runs against
-an accepted implementation commit.
+Its evidence remains `planned/absent` until that command actually runs against
+its accepted implementation commit.
 
 ## 8. Assurance lanes
 
