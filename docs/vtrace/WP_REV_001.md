@@ -32,7 +32,7 @@ emission, official use, external action, publication, or release.
 
 Create the dependency-free `anchor-review` Rust library that evaluates a
 frozen digest-bound review packet without mutating its subject. Stop after the
-crate can deterministically return only a typed `pass`, `hold`, or `reject`
+crate can deterministically return only a typed `PassRecommended`, `Hold`, or `Reject`
 control disposition, retains every finding and dissent, and cleanly passes the
 exact bounded evidence suite below.
 
@@ -125,15 +125,20 @@ All public types are domain-neutral review-control types:
 
 The sole evaluator is pure with respect to the subject: it accepts immutable
 borrowed input, produces a new decision, performs no I/O, reads no ambient
-state or clock, and exposes no mutation callback. `Pass` requires at least one
-  current passed evidence record, exact digest/context/policy agreement,
-  distinct producer/reviewer identities, exact equality between the
-  independently frozen policy sets and supplied role/assurance/evidence
-  records,
+state or clock, and exposes no mutation callback. `PassRecommended` requires
+exactly one current `Passed` evidence record for every expected method and no
+other current method/state, exact digest/context/policy agreement, distinct
+producer/reviewer identities, and exact equality between the independently
+frozen policy sets and supplied role/assurance/evidence records,
 zero failed gate, zero open evidence conflict, zero incomplete defer, and zero
 unresolved critical or major finding. Minor/editorial findings remain visible
 and require explicit disposition. Authority-shaped input is rejected rather
 than converted into a decision.
+
+Every non-passing evidence state blocks recommendation: `Planned`, `Absent`,
+`Executed`, `Stale`, `Conflicted`, `Held`, or `Superseded` yields `Hold`;
+`Failed` or `Rejected` yields `Reject`. Mixed states, duplicate records for one
+method, and unexpected methods block before convergence.
 
 ## 5. Determinism and finite bounds
 
@@ -207,13 +212,16 @@ immutable repeated evaluation; valid Identifier and Digest256 lower/upper
 constructor boundaries.
 
 Fail-closed cases: stale subject or context; evidence digest mismatch; zero
-evidence; planned/absent/failed/stale/conflicted evidence; producer/reviewer
+evidence; each planned/absent/executed/failed/stale/conflicted/held/rejected/
+superseded state alone and mixed with passed evidence; duplicate/unexpected
+evidence method; producer/reviewer
 identity collision; missing or duplicate role; missing/failed assurance;
 policy ID/digest/version mismatch; omitted/extra applicable role, gate, or
 evidence method; context-only substitution in evidence, finding, role, or
 assurance records;
 record ID/content-digest/version/predecessor substitution; non-monotone or
-broken successor; missing/mismatched/forged external acceptance receipt;
+broken successor; missing/mismatched acceptance receipt or controller bond
+(external authenticity remains governance evidence outside this crate);
 attempted caller assertion of accepted/superseded state (structurally absent);
 incomplete finding; ownerless/destinationless/closureless defer; open critical
 or major; false approval; duplicate identity; every cardinality/text limit plus
