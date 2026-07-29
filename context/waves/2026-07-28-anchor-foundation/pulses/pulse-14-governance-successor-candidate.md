@@ -16,10 +16,12 @@ Taxlane, release, official-use, or public authority.
 
 ## Exact predecessor and successor bonds
 
-The predecessor SHA-256 values and their decisions remain retained in Pulses
-09, 10, and 11 and in Git history at commit
-`8f2ecea2d8c64586eea0a0bd5b2a700320d00113`. They are not reinterpreted as
-the successor bytes.
+The PB, PLAN, WP, VER, and VAL predecessor SHA-256 values and decisions remain
+retained in Pulses 09 and 10 and in Git history at commit
+`8f2ecea2d8c64586eea0a0bd5b2a700320d00113`. The CC predecessor is retained
+by Pulse 11 and in Git history at commit
+`4e8e20b14a4b438e88c1d408b8c6273abdbc2afd`. None is reinterpreted as the
+successor bytes.
 
 | Successor identity | Canonical artifact | Accepted predecessor SHA-256 | Candidate successor SHA-256 |
 |---|---|---|---|
