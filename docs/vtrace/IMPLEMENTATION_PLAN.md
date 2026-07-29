@@ -65,8 +65,8 @@ Within `WP-IMPLEMENTATION`, `WP-WS-001` is complete, `WP-REV-001` and
 
 | WP | Boundary | Coherent result | Current disposition |
 |---|---|---|---|
-| `WP-VV-001` | VTRACE closeout | Accepted verification and validation plans, command registry, evidence identities, and entry decisions | `discovery`; planning only |
-| `WP-WS-001` | `PKG-WS-001` | Empty policy-bearing Rust workspace skeleton with no product semantics | `block` |
+| `WP-VV-001` | VTRACE closeout | Accepted verification and validation plans, command registry, evidence identities, and entry decisions | `complete`; planning fixed point |
+| `WP-WS-001` | `PKG-WS-001` | Empty policy-bearing Rust workspace skeleton with no product semantics | `complete`; accepted exit |
 | `WP-CUST-001` | `PKG-CUST-001` | Public-aggregate admission, immutable provenance, privacy gate, and dormant XREL behavior | `block` |
 | `WP-SCN-001` | scenario slice of `PKG-DOM-001` | Versioned scenario envelope and successor-only reconciliation input | `block` |
 | `WP-ADQ-001` | adequacy slice of `PKG-DOM-001` | Six independent adequacy facets with explicit null/N/A/hold behavior | `block` |
@@ -77,9 +77,9 @@ Within `WP-IMPLEMENTATION`, `WP-WS-001` is complete, `WP-REV-001` and
 | `WP-CND-001` | candidate slice of `PKG-PATH-001` | Complete candidate/valid-null assembly without policy authority | `block` |
 | `WP-ADP-001` | adaptation slice of `PKG-PATH-001` | Bounded alternatives, comparators, observations, and lifecycle custody | `block` |
 | `WP-DEL-001` | delivery slice of `PKG-PATH-001` | Delivery readiness, stop/rollback, realization, and successor request | `block` |
-| `WP-REV-001` | `PKG-REV-001` | Non-mutating digest-bound review, dissent, convergence, and evidence state | `block` |
+| `WP-REV-001` | `PKG-REV-001` + membership integration | Non-mutating digest-bound review, dissent, convergence, and evidence state | `acceptance-ready` |
 | `WP-HND-001` | `PKG-HND-001` | Held/no-emission proof only; the open HND hold is an input to the proof, not a blocker to proving no emission | `block` |
-| `WP-TST-001` | `PKG-TST-001` | Independent fixture and proof harness with no product dependency edge | `block` |
+| `WP-TST-001` | `PKG-TST-001` + membership integration | Independent fixture and proof harness with no product dependency edge | `acceptance-ready` |
 | `WP-GEN-001` | `PKG-GEN-001` | Reproducible derivative output custody with no reverse dependency | `block` |
 | `WP-DOC-001` | `PKG-DOC-001` | Contract/trace documentation synchronized to accepted semantics | `block` |
 | `WP-INT-001` | fixed cross-package graph | Final post-GEN/DOC source spine, support-isolation, documentation-trace, and forbidden-edge proof | `block` |
@@ -157,9 +157,9 @@ permitted.
 
 ## 7. Verification levels and command posture
 
-No Cargo workspace, package name, toolchain, dependency manifest, test target,
-or accepted verification/validation plan exists. Therefore no concrete command
-is authorized or truthfully executable. The exact command slots are:
+The accepted empty Cargo workspace and pinned toolchain exist. No product
+package or test target exists yet. Concrete commands are bound only for the
+completed `WP-WS-001`; every later WP must separately bind its command slots:
 
 | Level | Required command identities | Planned purpose | Present disposition |
 |---|---|---|---|
@@ -236,13 +236,12 @@ remains blocked. The source-to-WP allocation and exact per-WP criteria are in
 
 ## 11. Readiness conclusion
 
-The implementation decomposition is review-ready as planning. It contains
-exactly 18 WPs: one planning-only discovery WP and 17 proposed
+The implementation decomposition contains exactly 18 WPs: completed planning
+and WS baselines, two acceptance-ready bootstrap WPs, and 14 blocked later
 implementation/support WPs. `FUT-HND-EMIT-001` is a non-WP deferred-change
 control and is excluded from every current-WP alias, predecessor set, and
-readiness count. Product
-implementation readiness is deliberately `blocked`: missing verification and
-validation fixed points alone block every implementation WP, and the 15 held
-pairs add exact semantic blocks. There are no accepted waivers. HND emits
+readiness count. Semantic product readiness remains deliberately `blocked`:
+REV/TST bootstrap evidence and the 15 held pairs add exact semantic blocks.
+There are no accepted waivers. HND emits
 nothing; XREL carries no flow; Taxlane remains external; and ANCHOR gains no
 policy, person, rate, allocation, release, or official-scoring authority.

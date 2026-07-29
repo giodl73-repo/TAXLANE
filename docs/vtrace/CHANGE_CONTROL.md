@@ -56,6 +56,16 @@ revision; changing it later requires a successor revision and new acceptance.
 - No Cargo file, source, fixture, command run, evidence, hold closure, HND
   emission, Taxlane mutation, policy/rate/allocation decision, official action,
   external action, push, or release is authorized.
+
+## Current successor status — 2026-07-29
+
+The statements above are the immutable posture of the earlier clarification.
+Subsequent accepted `WP-WS-001` execution created the empty coordination
+workspace and closed only that WP at `42e294617ef235db89e574dccf48200992842ca9`.
+`CHG-AN-WS-MEM-002` assigns each first Rust-package WP an explicit
+configuration-only `PKG-WS-001` membership-integration touch. It creates no
+semantic/runtime edge, hold closure, downstream WP acceptance, handoff,
+release, rate, allocation, or public authority.
 - Any broader interpretation is outside this change and requires a controlled
   successor with fresh impact analysis and independent review.
 

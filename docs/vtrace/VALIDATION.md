@@ -173,7 +173,7 @@ The ledger contains ten planned rows and zero observed results.
 | WP | Exact validation allocation | Present gate |
 |---|---|---|
 | `WP-VV-001` | `VAL-OPS-010`; all scenario method/coverage planning | planning-only; no product validation |
-| `WP-WS-001` | `VAL-OPS-010` coordination/no-semantics branch | unaccepted; entry-blocked |
+| `WP-WS-001` | `VAL-OPS-010` coordination/no-semantics branch | complete; accepted empty coordination/no-semantics evidence |
 | `WP-CUST-001` | `VAL-OPS-001`, `002`, `008` | unaccepted; applicable holds open |
 | `WP-SCN-001` | `VAL-OPS-002`, `003`, `008` | unaccepted; applicable holds open |
 | `WP-ADQ-001` | `VAL-OPS-003`, `007` | unaccepted; applicable holds open |

@@ -219,8 +219,8 @@ passing proof about an open hold does not close it or supply favorable meaning.
 
 | WP | Evidence ID | Required minimum | Current result |
 |---|---|---|---|
-| `WP-VV-001` | `EVID-WP-VV-001` | T0 baseline, 209/18/15 coverage transposes, contradiction and independent-review record | `pending; absent` |
-| `WP-WS-001` | `EVID-WP-WS-001` | accepted representation/toolchain/commands; empty membership and fixed-edge/no-semantics proof | `pending; absent` |
+| `WP-VV-001` | `EVID-WP-VV-001` | T0 baseline, 209/18/15 coverage transposes, contradiction and independent-review record | `complete; accepted planning evidence` |
+| `WP-WS-001` | `EVID-WP-WS-001` | accepted representation/toolchain/commands; empty membership and fixed-edge/no-semantics proof | `complete; accepted at 42e294617ef235db89e574dccf48200992842ca9` |
 | `WP-CUST-001` | `EVID-WP-CUST-001` | CUST contract, source/privacy/XREL and producer-owned REV/TST cases | `pending; absent` |
 | `WP-SCN-001` | `EVID-WP-SCN-001` | scenario/replay/successor cases and sidecar | `pending; absent` |
 | `WP-ADQ-001` | `EVID-WP-ADQ-001` | six-facet property/adversarial cases and sidecar | `pending; absent` |

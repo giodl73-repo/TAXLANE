@@ -67,7 +67,7 @@ An identifier authorizes neither an encoding nor a callable API.
 
 | Boundary | Planned physical unit | Primary purpose | Accountable physical custodian | Public interfaces | State |
 |---|---|---|---|---|---|
-| `PKG-WS-001` | Rust workspace/root coordination boundary; name and path deferred | Membership and workspace-wide build-policy coordination only | ANCHOR maintainer | `none` | Planned; absent |
+| `PKG-WS-001` | Repository-root Rust workspace coordination boundary | Membership and workspace-wide build-policy coordination only | ANCHOR maintainer | `none` | Present; accepted empty membership; no product crate or semantics |
 | `PKG-CUST-001` | Custody, identity, and privacy crate; name and path deferred | Admission, provenance, source custody, privacy gates, and dormant cross-release custody | Public-data steward, with privacy-assurance concurrence | `IF-SRC-001.v1`; `IF-PRIV-001.v1`; `IF-XREL-001.v1` | Planned; absent; `IF-XREL-001.v1` remains dormant |
 | `PKG-DOM-001` | Domain-analysis crate; name and path deferred | Scenario, adequacy, service, employer/labor, and payment-integrity analysis | ANCHOR maintainer as physical custodian; semantic owners retained in section 5 | `IF-SCN-001.v1`; `IF-ADQ-001.v1`; `IF-SRV-001.v1`; `IF-EMP-001.v1`; `IF-PAY-001.v1` | Planned; absent |
 | `PKG-ACC-001` | Fiscal-accounting crate; name and path deferred | Shared accounting, reconciliation, and fiscal constraint evaluation | Public-finance steward | `IF-ACC-001.v1` | Planned; absent |
@@ -370,10 +370,9 @@ editing is forbidden.
 ## 11. Planned tooling and verification levels
 
 Rust is the planned implementation language for the six product boundaries.
-Markdown is the present documentation format. No Rust workspace, crate,
-manifest, compiler version, formatter version, linter policy, test runner,
-fixture layout, dependency set, or generator is accepted or present through
-this decision.
+The accepted repository-root workspace fixes Rust/Cargo 1.95.0 and empty
+membership. No product crate, test target, fixture layout, external dependency,
+or generator is accepted or present yet.
 
 | Level | Intended future coverage | Command state | Execution state |
 |---|---|---|---|

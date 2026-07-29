@@ -17,5 +17,7 @@ employer handoffs, cohort distribution, and long-horizon solvency together.
 
 ## Current boundary
 
-Planning and role governance only. No policy recommendation, benefit change,
-savings estimate, Taxlane admission, allocation, rate change, or public release.
+The accepted empty Rust workspace contains no product semantics. Review and
+isolated-test scaffolds are acceptance-ready; semantic implementation remains
+gated. No policy recommendation, benefit change, savings estimate, Taxlane
+admission, allocation, rate change, or public release.

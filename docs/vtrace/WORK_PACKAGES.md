@@ -5,7 +5,7 @@
 This is an implementation-planning register, not implementation authority.
 `WP-VV-001` planning and `WP-WS-001` execution are complete. The accepted
 empty Rust workspace exists with digest-bound evidence. `WP-REV-001` and
-`WP-TST-001` are acceptance-ready; the other 15 implementation WPs remain
+`WP-TST-001` are acceptance-ready; the other 14 implementation WPs remain
 `proposed; entry_blocked`. No semantic product, hold closure, handoff, release,
 or public authority exists.
 
@@ -17,7 +17,7 @@ assurance lanes, integration order, source spine, and command-slot posture in
 
 | WP | Exact boundary | Smallest coherent deliverable | Predecessors | Applicable assurance | Status |
 |---|---|---|---|---|---|
-| `WP-VV-001` | VTRACE documents only | Fixed verification and validation plans; exact command/evidence registry | frozen baseline | Privacy, Rights, Review, fixed semantic owners | `discovery` |
+| `WP-VV-001` | VTRACE documents only | Fixed verification and validation plans; exact command/evidence registry | frozen baseline | Privacy, Rights, Review, fixed semantic owners | `complete; accepted planning fixed point` |
 | `WP-WS-001` | `PKG-WS-001` | Policy-only workspace skeleton; no semantics | `WP-VV-001` | Scope, Review | `complete; accepted` |
 | `WP-CUST-001` | `PKG-CUST-001` + exact `PKG-REV-001`/`PKG-TST-001` sidecar delta | Aggregate admission, custody, privacy, dormant XREL | `WP-WS-001`, `WP-REV-001`, `WP-TST-001` | Privacy, Data, Scope, Review | `proposed; entry_blocked` |
 | `WP-SCN-001` | SCN in `PKG-DOM-001` + exact `PKG-REV-001`/`PKG-TST-001` sidecar delta | Versioned scenario and successor input | `WP-CUST-001`, `WP-REV-001`, `WP-TST-001` | Methodology, Finance, Data, Review | `proposed; entry_blocked` |
@@ -282,8 +282,8 @@ their methods and commands remain pending the accepted VALIDATION plan.
 
 | WP | Need / CONOPS IDs | REQ | SPEC | ARCH / IF | DES / CR | Implementation surfaces | Verification | Validation | Trace | Gate |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `WP-VV-001` | `N/A-ID`: Mission success condition; `OPS-010` | `REQ-VFY-001`–`004` | `SPEC-VFY-001`–`003` | no logical ARCH/IF: VTRACE planning only | `DES-018`; `CR(WP-VV-001)` | VTRACE docs only; product surface `N/A` by authority | planning digest, 209-source transpose, contradiction and command registry; product L0/L1/L2 `N/A`; pending | all five `VAL-*`; pending | `TRACE(WP-VV-001)` plus both future plan digests | discovery only; independent planning fixed point; no code |
-| `WP-WS-001` | `N/A-ID`: Mission Rust/WP constraint; `OPS-010` | `N/A`: no allocated requirement | `N/A`: no allocated specification | no logical ARCH/IF: coordination-only `PKG-WS-001` | `DES-017`; `CR(WP-WS-001)` | `PKG-WS-001` only | `EVID(WP-WS-001)` plus fixed-edge/workspace policy; pending | `VAL-SCOPE`; pending | `TRACE(WP-WS-001)` + workspace digest | common gate; toolchain/membership/WP pending |
+| `WP-VV-001` | `N/A-ID`: Mission success condition; `OPS-010` | `REQ-VFY-001`–`004` | `SPEC-VFY-001`–`003` | no logical ARCH/IF: VTRACE planning only | `DES-018`; `CR(WP-VV-001)` | VTRACE docs only; product surface `N/A` by authority | planning digest, 209-source transpose, contradiction and command registry; product L0/L1/L2 `N/A`; complete | all five `VAL-*`; planning fixed point complete | `TRACE(WP-VV-001)` plus both plan digests | complete; independent planning fixed point; no code |
+| `WP-WS-001` | `N/A-ID`: Mission Rust/WP constraint; `OPS-010` | `N/A`: no allocated requirement | `N/A`: no allocated specification | no logical ARCH/IF: coordination-only `PKG-WS-001` | `DES-017`; `CR(WP-WS-001)` | `PKG-WS-001` only | accepted `EVID-WP-WS-001` plus fixed-edge/workspace policy | `VAL-SCOPE`; accepted | accepted `TRACE-WP-WS-001` + workspace digest | complete; exact accepted exit at `42e294617ef235db89e574dccf48200992842ca9` |
 | `WP-CUST-001` | `N/A-ID`: source-labelled aggregate corpus/privacy; `OPS-001`, `OPS-008`, `OPS-010` | `REQ-SCP-001`–`004`, `REQ-DAT-001`–`005` | `SPEC-SCP-001`–`002`, `SPEC-DAT-001`–`003`; applicable NF/UNK | `ARCH-CUST-001`; `IF-SRC-001.v1`, `IF-PRIV-001.v1`, `IF-XREL-001.v1` | `DES-001`, `DES-002`, `DES-012`, `DES-013`, `DES-016`; `CR(WP-CUST-001)` | `PKG-CUST-001` + exact REV/TST sidecar delta | `EVID(WP-CUST-001)` + SRC/PRIV/XREL matrix; pending | `VAL-SCOPE`, `VAL-SEM`, `VAL-ASSURANCE`; pending | `TRACE(WP-CUST-001)` + producer/sidecar digests | common gate; privacy/source holds and WP pending |
 | `WP-SCN-001` | `N/A-ID`: stable scenario identity/reproduction; `OPS-002`, `OPS-003`, `OPS-008` | `REQ-SCN-001`–`007` | `SPEC-SCN-001`–`003`; applicable NF/UNK | `ARCH-SCN-001`; `IF-SCN-001.v1` | `DES-003`, `DES-012`, `DES-016`; `CR(WP-SCN-001)` | SCN in `PKG-DOM-001` + exact REV/TST sidecar delta | `EVID(WP-SCN-001)` + successor model; pending | `VAL-SCOPE`, `VAL-SEM`, `VAL-ASSURANCE`, `VAL-OUTCOME`; pending | `TRACE(WP-SCN-001)` + predecessor/sidecar digests | common gate; SCN/SRC/ACC holds and WP pending |
 | `WP-ADQ-001` | `N/A-ID`: adequacy/tail floors; `OPS-003` | `REQ-ADQ-001`–`006` | `SPEC-ADQ-001`–`002`; applicable NF/UNK | `ARCH-ADQ-001`; `IF-ADQ-001.v1` | `DES-004`, `DES-016`; `CR(WP-ADQ-001)` | ADQ in `PKG-DOM-001` + exact REV/TST sidecar delta | `EVID(WP-ADQ-001)` + six-facet conservation; pending | scope/semantic/assurance/outcome `VAL-*`; pending | `TRACE(WP-ADQ-001)` + predecessor/sidecar digests | common gate; ADQ/upstream holds and WP pending |
@@ -307,7 +307,8 @@ Bootstrap completion never satisfies that producer-specific V-closure.
 
 ## 5. Per-WP assurance matrix
 
-Every `R/P` cell means required and pending at the exact WP digest. `N/A-C`
+Every `R/P` cell means required and pending at the exact WP digest. `PASS`
+means completed at the accepted exact WP digest. `N/A-C`
 means no product semantics in the empty coordination boundary; `N/A-D` means
 no software is created by document-only planning. Any later scope change
 invalidates N/A. Role names are exact `.roles` voices.
@@ -321,8 +322,8 @@ Privacy & Identity Minimization and Distribution, Disability Rights & Appeals.
 
 | WP | Systems engineering | Requirements traceability | V&V | Software assurance | Privacy/security | Safety/mission | Source custody | Configuration/change control | Named domain and assurance roles |
 |---|---|---|---|---|---|---|---|---|---|
-| `WP-VV-001` | R/P | R/P | R/P | `N/A-D` | R/P | R/P | R/P | R/P | Privacy & Identity Minimization; Distribution, Disability Rights & Appeals; Methodology Panel; Role review steward |
-| `WP-WS-001` | R/P | R/P | R/P | R/P | `N/A-C` | `N/A-C` | `N/A-C` | R/P | ANCHOR maintainer; Scope Keeper; Role review steward |
+| `WP-VV-001` | PASS | PASS | PASS | `N/A-D` | PASS | PASS | PASS | PASS | accepted Privacy & Identity Minimization; Distribution, Disability Rights & Appeals; Methodology Panel; Role review steward |
+| `WP-WS-001` | PASS | PASS | PASS | PASS | `N/A-C` | `N/A-C` | `N/A-C` | PASS | accepted ANCHOR maintainer; Scope Keeper; independent Role review steward |
 | `WP-CUST-001` | R/P | R/P | R/P | R/P | R/P | R/P | R/P | R/P | Public-data steward; Privacy & Identity Minimization; Citation Auditor; Scope Keeper; Role review steward |
 | `WP-SCN-001` | R/P | R/P | R/P | R/P | R/P | R/P | R/P | R/P | Retirement-System Actuary; Public Finance & Solvency Steward; Privacy & Identity Minimization; Distribution, Disability Rights & Appeals; Methodology Panel |
 | `WP-ADQ-001` | R/P | R/P | R/P | R/P | R/P | R/P | R/P | R/P | Aging & Adequacy Advocate; Retirement-System Actuary; `ASSURANCE-BOTH`; Methodology Panel |
@@ -370,13 +371,15 @@ the rows below state only the remaining WP-specific delta.
 
 ## 7. Planned L0/L1/L2 assignment by WP
 
-Exact executable commands are unavailable pending `WP-VV-001`; symbolic slots
-must not be reported as runs.
+`WP-WS-001` exact executable commands are complete. Symbolic slots for every
+later WP remain unavailable until its exact acceptance and must not be reported
+as runs.
 
 | WP class | L0 | L1 | L2 |
 |---|---|---|---|
 | `WP-VV-001` | `N/A`: document-only planning; no executable target | `N/A`: no accepted workspace/toolchain | `N/A`: no product integration exists; use planning digest/orphan/contradiction/independent-review checks only |
-| `WP-WS-001`, each producer in `WP-CURRENT-PRODUCT` | `CMD-L0-FORMAT`, `CMD-L0-CHECK`, `CMD-L0-FOCUSED-TEST` | all six `CMD-L1-*` slots | interface-specific contract/property/adversarial slots required by its CR rows |
+| `WP-WS-001` | accepted and complete | accepted and complete | fixed-edge/no-semantics model and adversarial evidence accepted and complete |
+| each producer in `WP-CURRENT-PRODUCT` | `CMD-L0-FORMAT`, `CMD-L0-CHECK`, `CMD-L0-FOCUSED-TEST` | all six `CMD-L1-*` slots | interface-specific contract/property/adversarial slots required by its CR rows |
 | `WP-TST-001` | all L0 slots | all L1 slots | all seven `CMD-L2-*` slots |
 | `WP-GEN-001` | all L0 slots | check/lint/test/doc/static/supply-chain | source-spine regression, adversarial privacy, forbidden reverse edge |
 | `WP-DOC-001` | documentation/static slots fixed by `WP-VV-001` | doc/static/trace gates | contract/invariant contradiction and false-claim audit |
@@ -406,8 +409,7 @@ missing semantic decision, closes a hold, or self-accepts implementation.
 
 The 20 invariants are allocated through their fixed `CR-*` rows and must be
 proven by `WP-TST-001` and `WP-INT-001`; none is assumed. There are zero
-accepted waivers. The register contains exactly 18 WPs: one planning-only
-discovery WP and 17 proposed, entry-blocked implementation/support WPs.
+accepted waivers. The register contains exactly 18 WPs: completed planning and
+WS baselines, two acceptance-ready bootstrap WPs, and 14 blocked later WPs.
 `FUT-HND-EMIT-001` is a non-WP deferred-change candidate and is excluded from
-all counts and predecessor sets. Planning is review-ready.
-Implementation remains wholly entry-blocked.
+all counts and predecessor sets. Semantic implementation remains entry-blocked.
