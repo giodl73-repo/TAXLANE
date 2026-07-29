@@ -77,8 +77,9 @@ All public types are domain-neutral review-control types:
   domain is the externally canonical record payload excluding this binding, so
   it is not a self-referential hash; the crate validates and carries the bond.
 - `ReviewPolicy`: its own `RecordBinding`, exact bytewise-sorted required role
-  IDs, exact required assurance-gate IDs, and role-corpus version. This policy
-  is frozen independently before packet assembly.
+  IDs, exact required assurance-gate IDs, exact expected evidence-method IDs,
+  and role-corpus version. This policy is frozen independently before packet
+  assembly.
 - `FrozenSubject`: subject ID, producer ID, subject digest, context digest,
   review generation, and the exact review-policy ID/digest/version.
 - `EvidenceState`: `Planned`, `Absent`, `Executed`, `Passed`, `Failed`,
@@ -88,28 +89,36 @@ All public types are domain-neutral review-control types:
 - `Severity`: `Critical`, `Major`, `Minor`, or `Editorial`.
 - `FindingDisposition`: `Open`, `Remediated`, `Deferred`, `AcceptedRisk`, or
   `Rejected`.
-- `Finding`: `RecordBinding`, reviewed digest, role, severity, affected-claim ID,
-  evidence IDs, disposition, owner, destination, controlled closure-condition
-  ID, independence flag, and retained dissent IDs. Closure content remains in
-  the external controlled corpus and cannot enter this crate.
+- `Finding`: `RecordBinding`, frozen subject ID/digest/context/generation,
+  policy digest, role, severity, affected-claim ID, evidence IDs, disposition,
+  owner, destination, controlled closure-condition ID, independence flag, and
+  retained dissent IDs. Closure content remains in the external controlled
+  corpus and cannot enter this crate.
 - `RoleDecision` and `AssuranceDecision`: their own `RecordBinding`, stable
-  role/gate ID, independent reviewer ID, policy digest, subject digest, and
-  `Pass`, `Hold`, or `Reject` disposition.
-- `FixedPointState`: `Candidate`, `Held`, `Passed`, `Rejected`, or
-  `Superseded`; only an exact accepted successor may supersede a prior state.
+  role/gate ID, independent reviewer ID, policy digest, frozen subject
+  ID/digest/context/generation, and `Pass`, `Hold`, or `Reject` disposition.
+- `ReviewDisposition`: `PassRecommended`, `Hold`, or `Reject`. It is a review
+  result only and is never a fixed-point or authority state.
+- `AcceptanceReceipt`: input-only external stage-governance record containing
+  its own `RecordBinding`, exact accepted review-decision binding, stage-
+  controller role ID, and governance-only acceptance posture. The evaluator
+  can validate a supplied receipt bond but cannot create one.
+- `PriorReviewSnapshot`: complete immutable prior decision binding and
+  disposition, subject/context/policy bonds, external `AcceptanceReceipt` when
+  the prior decision was accepted, and exact retained prior finding, defer,
+  and dissent bindings. It is the sole history/successor input.
 - `ReviewPacket`: its own `RecordBinding`, frozen subject, exact independently
   frozen `ReviewPolicy`, evidence, findings, role decisions, assurance
-  decisions, dissent record bindings, current fixed-point state, and optional
-  prior review-decision binding. Required sets come only from the policy, not
-  from caller-selected packet lists.
+  decisions, dissent record bindings, and optional `PriorReviewSnapshot`.
+  Required sets come only from the policy, not caller-selected packet lists.
 - `BlockerCode`: exhaustive stable reasons including digest/context mismatch,
   self-approval, reviewer conflict, missing role, missing assurance, failed
   assurance, evidence-free pass, absent/failed/stale/conflicted evidence,
   incomplete finding/defer, open critical/major, false approval, duplicate ID,
   invalid bound, and prohibited input surface.
 - `ReviewDecision`: its own caller-supplied prospective `RecordBinding`,
-  `Pass`, `Hold`, or `Reject`, fixed-point state, unchanged subject/context/
-  policy digests, optional exact predecessor decision binding, and
+  `ReviewDisposition`, unchanged subject/context/policy digests, optional
+  exact predecessor acceptance binding (without a supersession claim), and
   deterministically sorted blockers, finding IDs, and dissent bindings. The
   crate validates and carries external content digests; it does not generate
   or claim to cryptographically verify them.
@@ -119,7 +128,8 @@ borrowed input, produces a new decision, performs no I/O, reads no ambient
 state or clock, and exposes no mutation callback. `Pass` requires at least one
   current passed evidence record, exact digest/context/policy agreement,
   distinct producer/reviewer identities, exact equality between the
-  independently frozen policy sets and supplied role/assurance decisions,
+  independently frozen policy sets and supplied role/assurance/evidence
+  records,
 zero failed gate, zero open evidence conflict, zero incomplete defer, and zero
 unresolved critical or major finding. Minor/editorial findings remain visible
 and require explicit disposition. Authority-shaped input is rejected rather
@@ -128,6 +138,10 @@ than converted into a decision.
 ## 5. Determinism and finite bounds
 
 Constructors enforce these exact bounds before allocation-dependent work:
+
+The same per-class maxima apply separately to the current packet and its one
+optional immutable prior snapshot; deeper history is represented by digest
+links and is not recursively loaded.
 
 - at most 1,024 evidence rows, 1,024 findings, 128 required roles, 128 role
   decisions, 32 assurance gates, 32 assurance decisions, 1,024 dissent IDs,
@@ -170,9 +184,9 @@ evidence run. Each command is invoked from repository root as:
 | `CMD-L1-DOC` | `L1Doc` | `cargo +1.95.0 doc --workspace --locked --offline --no-deps`, then `cargo +1.95.0 test -p anchor-review --doc --locked --offline` |
 | `CMD-L1-STATIC` | `L1Static` | fail on unsafe/FFI, panic escapes, unwrap/expect/todo/unimplemented, recursion, I/O, ambient time/env, forbidden paths, or producer dependency on `anchor-review` |
 | `CMD-L1-SUPPLY-CHAIN` | `L1SupplyChain` | Cargo metadata/lock assertion: one workspace package, zero external/transitive dependency, feature, build, proc-macro, native, registry, git, or path dependency |
-| `CMD-L2-CONTRACT-MATRIX` | `L2Contract` | execute every required `IF-REV-001.v1` identity/digest/version/policy/fixed-point positive and failure partition below |
+| `CMD-L2-CONTRACT-MATRIX` | `L2Contract` | execute every required `IF-REV-001.v1` identity/digest/version/policy/acceptance-separation positive and failure partition below |
 | `CMD-L2-PROPERTY` | `L2Property` | generated bounded cases for determinism, immutable replay, successor monotonicity, evidence-state preservation, exact set equality, and no favorable default |
-| `CMD-L2-MODEL` | `L2Model` | exhaustive bounded decision/fixed-point/successor state cases, append preservation, and deterministic permutation equality |
+| `CMD-L2-MODEL` | `L2Model` | exhaustive bounded review-disposition/successor cases, external-acceptance separation, append preservation, and deterministic permutation equality |
 | `CMD-L2-ADVERSARIAL` | `L2Adversarial` | stale/mismatch, self-approval, conflict, missing-role/gate, false-pass, duplicate/oversize, erased-dissent and incomplete-defer attacks |
 | `CMD-L2-NO-EMISSION` | `L2NoAuthority` | prove no I/O, HND/XREL/Taxlane/release symbol, product value, or authority-returning surface exists |
 
@@ -184,9 +198,10 @@ stream hashes, subject assertions, and negative-case results.
 ## 7. Required cases and acceptance gate
 
 Positive cases: complete current packet; independently frozen applicability
-policy; exact role/assurance-set equality; both applicable assurance gates
-pass; explicit remediated/deferred minor finding; retained dissent; accepted
-successor with exact prior binding; replay of prior current state; append-
+policy; exact role/assurance/evidence-set equality; both applicable assurance gates
+pass; explicit remediated/deferred minor finding; retained dissent; successor
+recommendation with exact externally accepted prior snapshot; replay of prior
+current state; append-
 preserved prior finding/defer/dissent; deterministic input permutation;
 immutable repeated evaluation; valid Identifier and Digest256 lower/upper
 constructor boundaries.
@@ -194,15 +209,18 @@ constructor boundaries.
 Fail-closed cases: stale subject or context; evidence digest mismatch; zero
 evidence; planned/absent/failed/stale/conflicted evidence; producer/reviewer
 identity collision; missing or duplicate role; missing/failed assurance;
-policy ID/digest/version mismatch; omitted/extra applicable role or gate;
+policy ID/digest/version mismatch; omitted/extra applicable role, gate, or
+evidence method; context-only substitution in evidence, finding, role, or
+assurance records;
 record ID/content-digest/version/predecessor substitution; non-monotone or
-broken successor; false supersession; illegal fixed-point transition;
+broken successor; missing/mismatched/forged external acceptance receipt;
+attempted caller assertion of accepted/superseded state (structurally absent);
 incomplete finding; ownerless/destinationless/closureless defer; open critical
 or major; false approval; duplicate identity; every cardinality/text limit plus
 one; empty/oversize/non-ASCII/whitespace/control/illegal-character Identifier;
 short/long/uppercase/non-hex Digest256; attempted payload insertion through
-every identifier constructor; erased or rewritten historical finding/defer/
-dissent; subject mutation attempt;
+every identifier constructor; prior snapshot disposition/bond mismatch; erased,
+omitted, or rewritten historical finding/defer/dissent; subject mutation attempt;
 and any dependency/unsafe/I/O/producer-backedge insertion.
 
 Exit requires all 14 command identities to pass at one implementation digest,
