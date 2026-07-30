@@ -50,6 +50,43 @@ contract, but it has **zero completed retirement/disability semantic features**.
 The README will claim those features only after they execute against aggregate
 or safe-synthetic inputs and produce reproducible outputs.
 
+## First feature milestone
+
+The first substantive milestone should be a safe-synthetic cohort and
+service-path assessment with a real CLI or library input and reproducible
+output. It should:
+
+- ingest a fictional aggregate cohort with no names, accounts, earnings
+  records, medical records, or other person-level data;
+- represent a versioned retirement scenario and a separate disability
+  scenario rather than allowing one path to inherit the other's assumptions;
+- measure distinct adequacy, access, timeliness, accuracy, administrative
+  burden, payment-continuity, review, and appeal facets;
+- preserve missing, stale, incompatible, and non-composable evidence instead
+  of manufacturing a single favorable score;
+- trace a synthetic service path from understandable notice through claim,
+  decision, payment, correction, review, and appeal;
+- compare the baseline with one bounded administrative alternative, such as a
+  clearer notice or shorter verified handoff, without changing eligibility or
+  benefit rules; and
+- emit a source-labelled assessment showing measured results, held results,
+  blockers, cohort distribution, and the limits of any fiscal interpretation.
+
+A completed first slice should let a user run something like:
+
+```powershell
+anchor assess fixtures/synthetic/cohort-service-path.json
+```
+
+and receive a deterministic artifact answering: **Which parts of this
+fictional cohort's benefit promise appear adequate and accessible, which parts
+are held for missing evidence, and where does the service path create pain?**
+
+It must not calculate an individual's benefit, decide eligibility, interpret
+medical evidence, recommend a tax rate, or claim program-wide savings. Until
+this command and artifact exist, ANCHOR should be described as a validated
+foundation rather than a working retirement/disability analyzer.
+
 ## What the finished system is intended to show
 
 Once the semantic packages and aggregate corpus are implemented, ANCHOR is
