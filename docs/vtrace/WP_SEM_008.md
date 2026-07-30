@@ -1,6 +1,6 @@
 # WP-SEM-008 — Stakeholder distribution and incidence
 
-Status: `implemented; exit evidence pending final program audit`
+Status: `implemented; bounded exit evidence recorded`
 
 SEM-008 keeps retirees, disabled claimants, workers, caregivers, employers,
 and future beneficiaries/taxpayers separate. It reports population, benefit

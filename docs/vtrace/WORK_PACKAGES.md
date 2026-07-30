@@ -13,7 +13,7 @@ The common entry/exit gates, exact aliases, branch/change/rollback rules,
 assurance lanes, integration order, source spine, and command-slot posture in
 `IMPLEMENTATION_PLAN.md` are normative for every row here.
 
-Owner-directed `WP-SEM-001` and `WP-SEM-002` are bounded safe-synthetic
+Owner-directed `WP-SEM-001` through `WP-SEM-012` are bounded semantic
 demonstration overlays recorded in their own files. They are not members of
 the canonical register or DAG and cannot be cited as completing, bypassing, or
 unblocking any row below.

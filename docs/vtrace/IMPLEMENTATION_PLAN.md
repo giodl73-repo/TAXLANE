@@ -20,11 +20,14 @@ fixed point now.
 
 ### Bounded semantic demonstration overlay
 
-The repository owner separately authorized `WP-SEM-001` and `WP-SEM-002` as
-closed safe-synthetic demonstrations. They add executable product meaning but
+The repository owner separately authorized `WP-SEM-001` through `WP-SEM-012`
+as bounded semantic demonstrations. SEM-003 and SEM-011 admit exact official
+public aggregate records; other analytic fixtures remain safe-synthetic. They
+add executable product meaning but
 do not close a held unknown, satisfy a canonical producer WP, change the
 source-spine DAG, or authorize public-data, fiscal, policy, Taxlane, or release
-work. The canonical statuses and ordering below therefore remain unchanged.
+work. The held SEM-012 candidate cannot emit or self-admit. The canonical
+statuses and ordering below therefore remain unchanged.
 
 ## 2. Frozen baseline
 

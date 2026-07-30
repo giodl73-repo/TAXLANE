@@ -1,6 +1,6 @@
 # WP-SEM-009 — Delivery feasibility
 
-Status: `implemented; exit evidence pending final program audit`
+Status: `implemented; bounded exit evidence recorded`
 
 SEM-009 requires a research alternative to retain owner, bounded authority,
 capacity, milestones, measurement cadence, transition cost, rights floor,

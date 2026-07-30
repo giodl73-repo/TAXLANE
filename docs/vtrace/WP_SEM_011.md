@@ -1,6 +1,6 @@
 # WP-SEM-011 — Normalized international pension comparison
 
-Status: `implemented; exit evidence pending final program audit`
+Status: `implemented; bounded exit evidence recorded`
 
 SEM-011 compares United States and OECD-38 full-career gross replacement rates
 at low, average, and high earnings using the same mandatory-public definition.

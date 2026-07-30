@@ -1,6 +1,6 @@
 # WP-SEM-006 — Reconciled program accounting
 
-Status: `implemented; exit evidence pending final program audit`
+Status: `implemented; bounded exit evidence recorded`
 
 SEM-006 maintains separate fictional OASI and DI stock-flow ledgers, checks
 units and price basis, reconciles opening stock plus inflows minus benefits and

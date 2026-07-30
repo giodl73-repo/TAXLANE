@@ -1,6 +1,6 @@
 # WP-SEM-003 — Public aggregate mini-corpus
 
-Status: `implemented; exit evidence pending final program audit`
+Status: `implemented; bounded exit evidence recorded`
 
 Date: 2026-07-30
 

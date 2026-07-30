@@ -1,6 +1,6 @@
 # WP-SEM-007 — Adequacy-solvency alternative comparison
 
-Status: `implemented; exit evidence pending final program audit`
+Status: `implemented; bounded exit evidence recorded`
 
 SEM-007 compares no-change, service-only, targeted-relief, and balanced
 adjustment hypotheses across adequacy, annual balance, transition cost,

@@ -1,6 +1,6 @@
 # WP-SEM-004 — Versioned aggregate scenarios
 
-Status: `implemented; exit evidence pending final program audit`
+Status: `implemented; bounded exit evidence recorded`
 
 SEM-004 compares baseline, stress, and recovery demographic/economic/service
 conditions over an explicit horizon. It requires a successor version, exposes

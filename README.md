@@ -18,11 +18,11 @@ merely a benefit table or annual account balance.
 | Working Rust | `anchor-review`, a deterministic, dependency-free review kernel that validates identities, evidence state, findings, role decisions, history, and acceptance posture. |
 | Verified checkpoint | The accepted review substrate passes 12 Rust tests covering complete, held, rejected, stale, adversarial, history, determinism, self-approval, static-surface, and no-authority cases. |
 | Parked next gate | `codex/wp-tst-001-r26` contains the accepted and entered R26 test-harness contract. Its implementation remains the next step. |
-| Product status | Two bounded semantic features are executable: a retirement/disability service-path assessment and a multi-cohort adequacy distribution with a service-only invariance check. |
+| Product status | Twelve bounded semantic slices are executable, spanning service and adequacy through admitted public aggregates, scenarios, realization, accounting, alternatives, distribution, delivery, adaptation, peers, and a held Taxlane candidate. |
 
 ## Features available now
 
-ANCHOR now has two retirement/disability features in addition to its review
+ANCHOR now has twelve retirement/disability features in addition to its review
 kernel. The `anchor assess` command reads a closed, aggregate-only cohort
 fixture, evaluates eleven separately visible retirement and disability
 service facets, and compares the baseline with one bounded administrative
@@ -46,17 +46,18 @@ comparator changes none of these adequacy observations.
 
 | User-visible capability | Status |
 |---|---|
-| Load a public aggregate retirement/disability corpus | **Not built** |
+| Load a source-labelled public aggregate retirement/disability mini-corpus | **Built in SEM-003** |
 | Define safe-synthetic aggregate cohorts and bounded comparators | **Built across two slices** |
 | Measure six separate fictional adequacy facets and affected populations | **Built in second slice** |
 | Assess retirement notice, claim, decision, payment-accuracy, and appeal facets | **Built in first slice** |
 | Assess disability notice, accommodation, decision, payment-continuity, and appeal facets | **Built in first slice** |
 | Preserve current, stale, missing, and not-applicable evidence states | **Built in first slice** |
-| Model employer handoffs, payment integrity, accounting, or solvency | **Not built** |
-| Compare constrained reforms, delivery plans, or fiscal effects | **Not built** |
-| Produce a held TAXLANE evidence handoff | **Not built** |
+| Trace payment realization and reconcile separated program accounting | **Built in SEM-005–006** |
+| Compare constrained alternatives, distribution, and delivery feasibility | **Built in SEM-007–009** |
+| Run adaptive successor cycles and normalized international comparisons | **Built in SEM-010–011** |
+| Produce a held, non-admitted TAXLANE evidence candidate | **Built in SEM-012** |
 
-**Bottom line:** ANCHOR has completed exactly two bounded semantic slices. It
+**Bottom line:** ANCHOR has completed exactly twelve bounded semantic slices. It
 can show where a fictional aggregate cohort's service path creates pain and
 which adequacy problems persist across fictional cohorts after service-only
 improvement. It cannot generalize those results to a real population or set
@@ -118,6 +119,30 @@ The result demonstrates a product distinction: better service can improve
 access, but it does not by itself change whether aggregate benefits address
 income, housing, health, caregiving, or longevity needs.
 
+## SEM-003 through SEM-012 achieved
+
+| Slice | Executed feature achievement |
+|---|---|
+| SEM-003 | Admits SSA's 2025 Statistical Supplement aggregate record and reconciles 68.5 million beneficiaries, $1.4714 trillion in 2024 benefits, and $7.4 billion in administration without inferring cohort adequacy. |
+| SEM-004 | Compares immutable baseline, stress, and recovery demographic/economic/service scenarios over ten years without assigning probabilities. |
+| SEM-005 | Keeps retirement and disability realization separate: the fixture realizes 89% and 68%, respectively, and never treats unrealized benefits as savings. |
+| SEM-006 | Reconciles fictional OASI and DI stock-flow ledgers independently, then combines them with zero residual. |
+| SEM-007 | Compares no-change, service-only, targeted-relief, and balanced-adjustment hypotheses across adequacy, annual balance, transition cost, delivery, and rights—without selecting one. |
+| SEM-008 | Maps benefit, burden, and cost incidence across six stakeholder groups and rejects any incidence that does not net to zero. |
+| SEM-009 | Requires owner, capacity, milestones, measures, cadence, transition cost, rights floor, stop, and rollback before a hypothesis becomes delivery-testable research. |
+| SEM-010 | Converts observed adequacy and balance triggers into exactly one immutable successor; current state is never mutated or retried in place. |
+| SEM-011 | Compares US and OECD-38 mandatory-public replacement rates under the same definition and keeps voluntary-pension assumptions separate. |
+| SEM-012 | Builds a complete held LaneEvidencePack candidate with ranges, delivery, rights, distribution, uncertainty, overlap, dissent, and holds; it cannot admit or emit itself. |
+
+Run any program slice with:
+
+```powershell
+cargo +1.95.0 run --locked --offline -q -p anchor-program --bin anchor-program -- sem-012 fixtures/synthetic/held-taxlane-pack.fixture
+```
+
+Replace `sem-012` and the fixture with the exact command recorded in
+`docs/vtrace/WP_SEM_003.md` through `WP_SEM_012.md`.
+
 ## What the finished system is intended to show
 
 Once the semantic packages and aggregate corpus are implemented, ANCHOR is
@@ -142,8 +167,9 @@ The repository pins Rust 1.95.0 and has no third-party Rust dependencies.
 cargo +1.95.0 test --locked --offline --workspace --all-targets
 ```
 
-Expected result on this branch: **22 passed, 0 failed**—12 review-kernel tests
-and 5 tests for each semantic slice.
+Expected result on this branch: **43 passed, 0 failed**—12 review-kernel tests,
+5 tests for each of the first two slices, and 21 program tests for SEM-003
+through SEM-012.
 
 ## Repository map
 
@@ -163,9 +189,11 @@ budget, or set a tax rate; those decisions remain outside this repository.
 
 ## Boundary
 
-ANCHOR is an early semantic research and tooling repository. It is not an
+ANCHOR is a bounded semantic research and tooling repository. It is not an
 official plan, benefit calculator, actuarial certification, legal advice,
 individual eligibility decision, savings claim, rate instruction, or public
-release. Its achieved results are limited to the included safe-synthetic
-cohorts; a public aggregate corpus, general model, fiscal analysis, and
-flagship real-world scenario remain future work.
+release. Its achieved public evidence is a deliberately small aggregate
+mini-corpus; its scenarios, accounting, alternatives, delivery, and handoff
+examples remain safe-synthetic. A general corpus, actuarial certification,
+official policy model, admitted Taxlane handoff, and flagship real-world
+scenario remain future work.

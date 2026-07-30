@@ -17,10 +17,12 @@ employer handoffs, cohort distribution, and long-horizon solvency together.
 
 ## Current boundary
 
-Two owner-directed, bounded safe-synthetic demonstrations are the current
-semantic product boundary. `WP-SEM-001` executes one cohort service-path
-assessment. `WP-SEM-002` adds a multi-cohort adequacy distribution without
-claiming that service improvements change benefit adequacy. These slices do
-not complete or waive the canonical source-spine work packages below. No
-public corpus, person record, policy recommendation, benefit change, savings
-estimate, Taxlane admission, allocation, rate change, or public release.
+Twelve owner-directed, bounded semantic demonstrations are the current product
+boundary. `WP-SEM-001` through `WP-SEM-012` now cover service paths, adequacy,
+a small admitted public aggregate mini-corpus, scenarios, realization,
+accounting, alternatives, incidence, delivery, adaptive successors,
+definition-normalized peers, and a held non-admitted Taxlane candidate. These
+slices do not complete or waive the canonical source-spine work packages
+below. No general public corpus, person record, official policy recommendation,
+benefit change, realized savings claim, Taxlane admission, allocation, rate
+change, or public release.

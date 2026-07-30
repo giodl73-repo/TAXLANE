@@ -1,6 +1,6 @@
 # WP-SEM-005 — Benefit realization paths
 
-Status: `implemented; exit evidence pending final program audit`
+Status: `implemented; bounded exit evidence recorded`
 
 SEM-005 traces aggregate retirement and disability from authorization through
 notice, completed claim, decision, and realized payment, with payment-error,
