@@ -1,0 +1,14 @@
+schema=anchor.delivery-feasibility.v1
+alternative_id=balanced-adjustment
+owner=benefits-delivery-office
+authority=research-only
+capacity_bps=8000
+milestones_total=6
+milestones_completed=1
+measure_defined=true
+cadence_days=90
+stop_trigger=rights-floor-below-9000
+rollback_action=restore-baseline-service
+rights_floor_bps=9400
+transition_cost_millions=30000
+evidence_state=current
