@@ -1,0 +1,17 @@
+schema=anchor.aggregate-scenarios.v1
+source_id=ssa-annual-statistical-supplement-2025-highlights
+baseline_version=anchor-scenario-v1
+successor_version=anchor-scenario-v2
+horizon_years=10
+scenario.baseline.beneficiary-growth-bps=210
+scenario.baseline.wage-growth-bps=360
+scenario.baseline.inflation-bps=240
+scenario.baseline.service-demand-growth-bps=430
+scenario.stress.beneficiary-growth-bps=330
+scenario.stress.wage-growth-bps=220
+scenario.stress.inflation-bps=380
+scenario.stress.service-demand-growth-bps=480
+scenario.recovery.beneficiary-growth-bps=200
+scenario.recovery.wage-growth-bps=420
+scenario.recovery.inflation-bps=210
+scenario.recovery.service-demand-growth-bps=430
