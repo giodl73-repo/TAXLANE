@@ -18,43 +18,46 @@ merely a benefit table or annual account balance.
 | Working Rust | `anchor-review`, a deterministic, dependency-free review kernel that validates identities, evidence state, findings, role decisions, history, and acceptance posture. |
 | Verified checkpoint | The accepted review substrate passes 12 Rust tests covering complete, held, rejected, stale, adversarial, history, determinism, self-approval, static-surface, and no-authority cases. |
 | Parked next gate | `codex/wp-tst-001-r26` contains the accepted and entered R26 test-harness contract. Its implementation remains the next step. |
-| Product status | No cohort model, benefit simulation, aggregate corpus, savings result, policy recommendation, or Taxlane handoff has been accepted yet. |
+| Product status | One bounded semantic feature is executable: a safe-synthetic aggregate cohort can be assessed across separate retirement and disability service paths and compared with one administrative alternative. |
 
 ## Features available now
 
-ANCHOR currently has one usable cross-cutting feature: a Rust library can
-evaluate a fully constructed research-review packet and return one of three
-non-authoritative outcomes—**pass recommended**, **hold**, or **reject**. It
-preserves evidence state, findings, independent role decisions, dissent, and
-accepted history while preventing self-approval.
+ANCHOR now has one retirement/disability feature in addition to its review
+kernel. The `anchor assess` command reads a closed, aggregate-only cohort
+fixture, evaluates eleven separately visible retirement and disability
+service facets, and compares the baseline with one bounded administrative
+alternative. Missing or stale observations are held rather than treated as
+zero or converted into a favorable composite score.
 
-That is a review feature. It is not yet a retirement or disability analysis
-feature.
+In the included fictional 100,000-person Cedar cohort, the baseline exposes
+ten service concerns. The alternative resolves nine administrative concerns,
+leaving retirement income replacement as the one remaining concern. This
+means the feature can distinguish a service-path improvement from a benefit
+adequacy problem; it does not imply that the fictional program is adequate.
 
 ## Retirement and disability feature scorecard
 
 | User-visible capability | Status |
 |---|---|
 | Load a public aggregate retirement/disability corpus | **Not built** |
-| Define cohorts and versioned policy/economic scenarios | **Not built** |
-| Measure benefit adequacy or replacement income | **Not built** |
-| Model retirement claiming, payment, correction, review, and appeal paths | **Not built** |
-| Model disability application, accommodation, decision, payment, and appeal paths | **Not built** |
-| Measure administrative delay, burden, accuracy, or access | **Not built** |
+| Define one safe-synthetic aggregate cohort and bounded alternative | **Built** |
+| Measure fictional retirement replacement income against an explicit synthetic threshold | **Built in first slice** |
+| Assess retirement notice, claim, decision, payment-accuracy, and appeal facets | **Built in first slice** |
+| Assess disability notice, accommodation, decision, payment-continuity, and appeal facets | **Built in first slice** |
+| Preserve current, stale, missing, and not-applicable evidence states | **Built in first slice** |
 | Model employer handoffs, payment integrity, accounting, or solvency | **Not built** |
 | Compare constrained reforms, delivery plans, or fiscal effects | **Not built** |
 | Produce a held TAXLANE evidence handoff | **Not built** |
 
-**Bottom line:** ANCHOR has an accepted review feature and a detailed product
-contract, but it has **zero completed retirement/disability semantic features**.
-The README will claim those features only after they execute against aggregate
-or safe-synthetic inputs and produce reproducible outputs.
+**Bottom line:** ANCHOR has completed exactly one bounded semantic slice. It can
+show where a fictional aggregate cohort's retirement/disability service path
+creates pain and whether a specified administrative alternative addresses it.
+It cannot generalize that result to a real population or set benefits, policy,
+spending, savings, or tax rates.
 
-## First feature milestone
+## First feature milestone achieved
 
-The first substantive milestone should be a safe-synthetic cohort and
-service-path assessment with a real CLI or library input and reproducible
-output. It should:
+The safe-synthetic cohort and service-path assessment now:
 
 - ingest a fictional aggregate cohort with no names, accounts, earnings
   records, medical records, or other person-level data;
@@ -72,20 +75,18 @@ output. It should:
 - emit a source-labelled assessment showing measured results, held results,
   blockers, cohort distribution, and the limits of any fiscal interpretation.
 
-A completed first slice should let a user run something like:
+A user can run:
 
 ```powershell
-anchor assess fixtures/synthetic/cohort-service-path.json
+cargo +1.95.0 run --locked --offline -q -p anchor-service-slice --bin anchor -- assess fixtures/synthetic/cohort-service-path.fixture
 ```
 
-and receive a deterministic artifact answering: **Which parts of this
+and receive a deterministic JSON artifact answering: **Which parts of this
 fictional cohort's benefit promise appear adequate and accessible, which parts
 are held for missing evidence, and where does the service path create pain?**
 
-It must not calculate an individual's benefit, decide eligibility, interpret
-medical evidence, recommend a tax rate, or claim program-wide savings. Until
-this command and artifact exist, ANCHOR should be described as a validated
-foundation rather than a working retirement/disability analyzer.
+It does not calculate an individual's benefit, decide eligibility, interpret
+medical evidence, recommend a tax rate, or claim program-wide savings.
 
 ## What the finished system is intended to show
 
@@ -111,7 +112,8 @@ The repository pins Rust 1.95.0 and has no third-party Rust dependencies.
 cargo +1.95.0 test --locked --offline --workspace --all-targets
 ```
 
-Expected result at the accepted review baseline: **12 passed, 0 failed**.
+Expected result on this branch: **17 passed, 0 failed**—12 review-kernel tests
+and 5 semantic-slice tests.
 
 ## Repository map
 
@@ -131,8 +133,9 @@ budget, or set a tax rate; those decisions remain outside this repository.
 
 ## Boundary
 
-ANCHOR is a foundation-stage research and tooling repository. It is not an
+ANCHOR is an early semantic research and tooling repository. It is not an
 official plan, benefit calculator, actuarial certification, legal advice,
 individual eligibility decision, savings claim, rate instruction, or public
-release. The repository demonstrates a trustworthy foundation; the semantic
-product and flagship aggregate scenario remain future work.
+release. Its achieved result is limited to the included safe-synthetic cohort;
+a public aggregate corpus, general model, fiscal analysis, and flagship real-
+world scenario remain future work.
