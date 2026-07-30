@@ -1,0 +1,18 @@
+# OECD Pensions at a Glance 2025, Table 4.2. Values are percentage points * 100.
+schema=anchor.oecd-pension-peer-comparison.v1
+source_id=oecd-pensions-at-a-glance-2025-table-4-2
+source_url=https://www.oecd.org/en/publications/pensions-at-a-glance-2025_e40274c1-en/full-report/gross-replacement-rates-public-vs-private-mandatory-vs-voluntary-schemes_ec20db6a.html
+publication_date=2025-11-27
+evidence_state=current
+model=full-career-gross-replacement-men
+us.public.low-bps=5050
+us.public.average-bps=3970
+us.public.high-bps=2850
+oecd.public.low-bps=5680
+oecd.public.average-bps=4300
+oecd.public.high-bps=3230
+us.total-with-voluntary.average-bps=7480
+oecd.total-with-voluntary.average-bps=5660
+voluntary_coverage_assumption=full-career-contributions
+peer_use=diagnostic-not-target
+unit=basis-points
