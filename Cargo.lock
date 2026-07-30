@@ -7,6 +7,10 @@ name = "anchor-adequacy-slice"
 version = "0.1.0"
 
 [[package]]
+name = "anchor-program"
+version = "0.1.0"
+
+[[package]]
 name = "anchor-review"
 version = "0.1.0"
 
