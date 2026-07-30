@@ -20,6 +20,27 @@ merely a benefit table or annual account balance.
 | Parked next gate | `codex/wp-tst-001-r26` contains the accepted and entered R26 test-harness contract. Its implementation remains the next step. |
 | Product status | No cohort model, benefit simulation, aggregate corpus, savings result, policy recommendation, or Taxlane handoff has been accepted yet. |
 
+## Validated engineering evidence
+
+These figures describe the accepted foundation, not retirement or disability
+outcomes:
+
+| Measure | Validated result | What it establishes |
+|---|---:|---|
+| Rust tests | **12 passed, 0 failed** | Complete, held, rejected, stale, adversarial, history, determinism, self-approval, static-surface, and no-authority behavior executes successfully. |
+| Evidence lifecycle states | **10 explicit states** | Planned, absent, executed, passed, failed, stale, conflicted, held, rejected, and superseded evidence cannot be silently collapsed together. |
+| Finding severities | **4 levels** | Critical, major, minor, and editorial findings receive distinct treatment. |
+| Finding dispositions | **5 explicit outcomes** | Open, remediated, deferred, accepted-risk, and rejected history remains auditable. |
+| Review votes | **3 outcomes** | Pass, hold, and reject remain distinct; a hold cannot be counted as partial approval. |
+| Controlled systems baseline | **67 requirements, 61 specifications, 18 design decisions, 13 interfaces, 10 packages, 20 invariants, and 40 code-rigor constraints** | The future semantic system has explicit ownership and gates rather than an informal feature list. |
+| Third-party Rust dependencies | **0** | The accepted review kernel is deterministic and dependency-free. |
+
+The practical capability is narrow but important: ANCHOR can already determine
+whether a digest-bound research package has sufficient current evidence,
+independent decisions, resolved findings, and preserved history to recommend
+external acceptance. It cannot calculate a benefit, determine eligibility, or
+declare a policy successful.
+
 ## What ANCHOR has succeeded at
 
 ANCHOR has converted a broad policy idea into an implementable, reviewable
