@@ -20,47 +20,35 @@ merely a benefit table or annual account balance.
 | Parked next gate | `codex/wp-tst-001-r26` contains the accepted and entered R26 test-harness contract. Its implementation remains the next step. |
 | Product status | No cohort model, benefit simulation, aggregate corpus, savings result, policy recommendation, or Taxlane handoff has been accepted yet. |
 
-## Validated engineering evidence
+## Features available now
 
-These figures describe the accepted foundation, not retirement or disability
-outcomes:
+ANCHOR currently has one usable cross-cutting feature: a Rust library can
+evaluate a fully constructed research-review packet and return one of three
+non-authoritative outcomes—**pass recommended**, **hold**, or **reject**. It
+preserves evidence state, findings, independent role decisions, dissent, and
+accepted history while preventing self-approval.
 
-| Measure | Validated result | What it establishes |
-|---|---:|---|
-| Rust tests | **12 passed, 0 failed** | Complete, held, rejected, stale, adversarial, history, determinism, self-approval, static-surface, and no-authority behavior executes successfully. |
-| Evidence lifecycle states | **10 explicit states** | Planned, absent, executed, passed, failed, stale, conflicted, held, rejected, and superseded evidence cannot be silently collapsed together. |
-| Finding severities | **4 levels** | Critical, major, minor, and editorial findings receive distinct treatment. |
-| Finding dispositions | **5 explicit outcomes** | Open, remediated, deferred, accepted-risk, and rejected history remains auditable. |
-| Review votes | **3 outcomes** | Pass, hold, and reject remain distinct; a hold cannot be counted as partial approval. |
-| Controlled systems baseline | **67 requirements, 61 specifications, 18 design decisions, 13 interfaces, 10 packages, 20 invariants, and 40 code-rigor constraints** | The future semantic system has explicit ownership and gates rather than an informal feature list. |
-| Third-party Rust dependencies | **0** | The accepted review kernel is deterministic and dependency-free. |
+That is a review feature. It is not yet a retirement or disability analysis
+feature.
 
-The practical capability is narrow but important: ANCHOR can already determine
-whether a digest-bound research package has sufficient current evidence,
-independent decisions, resolved findings, and preserved history to recommend
-external acceptance. It cannot calculate a benefit, determine eligibility, or
-declare a policy successful.
+## Retirement and disability feature scorecard
 
-## What ANCHOR has succeeded at
+| User-visible capability | Status |
+|---|---|
+| Load a public aggregate retirement/disability corpus | **Not built** |
+| Define cohorts and versioned policy/economic scenarios | **Not built** |
+| Measure benefit adequacy or replacement income | **Not built** |
+| Model retirement claiming, payment, correction, review, and appeal paths | **Not built** |
+| Model disability application, accommodation, decision, payment, and appeal paths | **Not built** |
+| Measure administrative delay, burden, accuracy, or access | **Not built** |
+| Model employer handoffs, payment integrity, accounting, or solvency | **Not built** |
+| Compare constrained reforms, delivery plans, or fiscal effects | **Not built** |
+| Produce a held TAXLANE evidence handoff | **Not built** |
 
-ANCHOR has converted a broad policy idea into an implementable, reviewable
-systems contract. The controlled baseline allocates 67 requirements, 61
-specification identities, 18 design decisions, 13 interfaces, 10 packages, 20
-invariants, and 40 code-rigor constraints without silently granting policy or
-benefit authority.
-
-The working review kernel provides a concrete trust boundary:
-
-- incomplete, stale, conflicting, or rejected evidence cannot be promoted;
-- findings and dissent remain visible instead of being averaged away;
-- authors cannot approve their own work;
-- accepted history is immutable and successor-bound;
-- review output cannot become an eligibility, benefit, rate, or release action.
-
-This is foundational infrastructure, not just documentation. It establishes
-the rules under which later adequacy, disability-access, service-path,
-employer, payment, accounting, alternative, delivery, and handoff packages can
-produce evidence that remains reproducible and auditable.
+**Bottom line:** ANCHOR has an accepted review feature and a detailed product
+contract, but it has **zero completed retirement/disability semantic features**.
+The README will claim those features only after they execute against aggregate
+or safe-synthetic inputs and produce reproducible outputs.
 
 ## What the finished system is intended to show
 
