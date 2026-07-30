@@ -1,0 +1,17 @@
+# Safe-synthetic ledger values; 2024 benefit/admin values mirror admitted aggregates.
+schema=anchor.program-accounting.v1
+period=illustrative-2024
+unit=millions-usd
+price_basis=current-period
+ledger.oasi.opening=2500000
+ledger.oasi.contributions=1000000
+ledger.oasi.interest=55000
+ledger.oasi.benefits=1316400
+ledger.oasi.administration=4900
+ledger.oasi.reported-closing=2233700
+ledger.di.opening=300000
+ledger.di.contributions=100000
+ledger.di.interest=5000
+ledger.di.benefits=155000
+ledger.di.administration=2500
+ledger.di.reported-closing=247500
