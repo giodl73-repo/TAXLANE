@@ -1,6 +1,6 @@
 [workspace]
-members = ["crates/anchor-review", "crates/anchor-service-slice"]
-default-members = ["crates/anchor-review", "crates/anchor-service-slice"]
+members = ["crates/anchor-review", "crates/anchor-service-slice", "crates/anchor-adequacy-slice"]
+default-members = ["crates/anchor-review", "crates/anchor-service-slice", "crates/anchor-adequacy-slice"]
 resolver = "3"
 
 [workspace.package]

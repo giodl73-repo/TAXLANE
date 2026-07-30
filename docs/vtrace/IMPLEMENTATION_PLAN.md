@@ -18,6 +18,14 @@ and its representation, toolchain, resource bounds, fixtures, and commands are
 fixed. Only the planning documents and pulse for this assignment may reach a
 fixed point now.
 
+### Bounded semantic demonstration overlay
+
+The repository owner separately authorized `WP-SEM-001` and `WP-SEM-002` as
+closed safe-synthetic demonstrations. They add executable product meaning but
+do not close a held unknown, satisfy a canonical producer WP, change the
+source-spine DAG, or authorize public-data, fiscal, policy, Taxlane, or release
+work. The canonical statuses and ordering below therefore remain unchanged.
+
 ## 2. Frozen baseline
 
 | Input | SHA-256 |

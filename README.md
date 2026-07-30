@@ -18,11 +18,11 @@ merely a benefit table or annual account balance.
 | Working Rust | `anchor-review`, a deterministic, dependency-free review kernel that validates identities, evidence state, findings, role decisions, history, and acceptance posture. |
 | Verified checkpoint | The accepted review substrate passes 12 Rust tests covering complete, held, rejected, stale, adversarial, history, determinism, self-approval, static-surface, and no-authority cases. |
 | Parked next gate | `codex/wp-tst-001-r26` contains the accepted and entered R26 test-harness contract. Its implementation remains the next step. |
-| Product status | One bounded semantic feature is executable: a safe-synthetic aggregate cohort can be assessed across separate retirement and disability service paths and compared with one administrative alternative. |
+| Product status | Two bounded semantic features are executable: a retirement/disability service-path assessment and a multi-cohort adequacy distribution with a service-only invariance check. |
 
 ## Features available now
 
-ANCHOR now has one retirement/disability feature in addition to its review
+ANCHOR now has two retirement/disability features in addition to its review
 kernel. The `anchor assess` command reads a closed, aggregate-only cohort
 fixture, evaluates eleven separately visible retirement and disability
 service facets, and compares the baseline with one bounded administrative
@@ -35,13 +35,20 @@ leaving retirement income replacement as the one remaining concern. This
 means the feature can distinguish a service-path improvement from a benefit
 adequacy problem; it does not imply that the fictional program is adequate.
 
+The `anchor-adequacy compare` command then keeps six adequacy facets separate
+across three fictional cohorts. In the included 100,000-person distribution,
+income replacement and housing affordability concern all 100,000 people;
+poverty and health-cost protection concern 60,000; longevity resilience
+concerns 40,000; and caregiving support concerns 25,000. A service-only
+comparator changes none of these adequacy observations.
+
 ## Retirement and disability feature scorecard
 
 | User-visible capability | Status |
 |---|---|
 | Load a public aggregate retirement/disability corpus | **Not built** |
-| Define one safe-synthetic aggregate cohort and bounded alternative | **Built** |
-| Measure fictional retirement replacement income against an explicit synthetic threshold | **Built in first slice** |
+| Define safe-synthetic aggregate cohorts and bounded comparators | **Built across two slices** |
+| Measure six separate fictional adequacy facets and affected populations | **Built in second slice** |
 | Assess retirement notice, claim, decision, payment-accuracy, and appeal facets | **Built in first slice** |
 | Assess disability notice, accommodation, decision, payment-continuity, and appeal facets | **Built in first slice** |
 | Preserve current, stale, missing, and not-applicable evidence states | **Built in first slice** |
@@ -49,11 +56,11 @@ adequacy problem; it does not imply that the fictional program is adequate.
 | Compare constrained reforms, delivery plans, or fiscal effects | **Not built** |
 | Produce a held TAXLANE evidence handoff | **Not built** |
 
-**Bottom line:** ANCHOR has completed exactly one bounded semantic slice. It can
-show where a fictional aggregate cohort's retirement/disability service path
-creates pain and whether a specified administrative alternative addresses it.
-It cannot generalize that result to a real population or set benefits, policy,
-spending, savings, or tax rates.
+**Bottom line:** ANCHOR has completed exactly two bounded semantic slices. It
+can show where a fictional aggregate cohort's service path creates pain and
+which adequacy problems persist across fictional cohorts after service-only
+improvement. It cannot generalize those results to a real population or set
+benefits, policy, spending, savings, or tax rates.
 
 ## First feature milestone achieved
 
@@ -88,6 +95,29 @@ are held for missing evidence, and where does the service path create pain?**
 It does not calculate an individual's benefit, decide eligibility, interpret
 medical evidence, recommend a tax rate, or claim program-wide savings.
 
+## Second feature milestone achieved
+
+The safe-synthetic adequacy distribution:
+
+- evaluates three aggregate cohorts totaling 100,000 fictional people;
+- retains poverty, income, housing, health-cost, caregiving, and longevity
+  facets independently;
+- reports the population affected or held under each facet rather than a
+  composite score;
+- rejects person-shaped and unknown inputs;
+- holds missing or stale evidence without converting it to zero; and
+- rejects any service-only comparator that changes adequacy evidence.
+
+Replay it with:
+
+```powershell
+cargo +1.95.0 run --locked --offline -q -p anchor-adequacy-slice --bin anchor-adequacy -- compare fixtures/synthetic/cohort-adequacy-distribution.fixture
+```
+
+The result demonstrates a product distinction: better service can improve
+access, but it does not by itself change whether aggregate benefits address
+income, housing, health, caregiving, or longevity needs.
+
 ## What the finished system is intended to show
 
 Once the semantic packages and aggregate corpus are implemented, ANCHOR is
@@ -112,8 +142,8 @@ The repository pins Rust 1.95.0 and has no third-party Rust dependencies.
 cargo +1.95.0 test --locked --offline --workspace --all-targets
 ```
 
-Expected result on this branch: **17 passed, 0 failed**—12 review-kernel tests
-and 5 semantic-slice tests.
+Expected result on this branch: **22 passed, 0 failed**—12 review-kernel tests
+and 5 tests for each semantic slice.
 
 ## Repository map
 
@@ -136,6 +166,6 @@ budget, or set a tax rate; those decisions remain outside this repository.
 ANCHOR is an early semantic research and tooling repository. It is not an
 official plan, benefit calculator, actuarial certification, legal advice,
 individual eligibility decision, savings claim, rate instruction, or public
-release. Its achieved result is limited to the included safe-synthetic cohort;
-a public aggregate corpus, general model, fiscal analysis, and flagship real-
-world scenario remain future work.
+release. Its achieved results are limited to the included safe-synthetic
+cohorts; a public aggregate corpus, general model, fiscal analysis, and
+flagship real-world scenario remain future work.

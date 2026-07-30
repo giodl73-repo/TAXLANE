@@ -13,6 +13,11 @@ The common entry/exit gates, exact aliases, branch/change/rollback rules,
 assurance lanes, integration order, source spine, and command-slot posture in
 `IMPLEMENTATION_PLAN.md` are normative for every row here.
 
+Owner-directed `WP-SEM-001` and `WP-SEM-002` are bounded safe-synthetic
+demonstration overlays recorded in their own files. They are not members of
+the canonical register or DAG and cannot be cited as completing, bypassing, or
+unblocking any row below.
+
 ## 2. Work-package register
 
 | WP | Exact boundary | Smallest coherent deliverable | Predecessors | Applicable assurance | Status |

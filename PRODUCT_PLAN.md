@@ -17,7 +17,10 @@ employer handoffs, cohort distribution, and long-horizon solvency together.
 
 ## Current boundary
 
-The accepted empty Rust workspace contains no product semantics. Review and
-isolated-test scaffolds are acceptance-ready; semantic implementation remains
-gated. No policy recommendation, benefit change, savings estimate, Taxlane
-admission, allocation, rate change, or public release.
+Two owner-directed, bounded safe-synthetic demonstrations are the current
+semantic product boundary. `WP-SEM-001` executes one cohort service-path
+assessment. `WP-SEM-002` adds a multi-cohort adequacy distribution without
+claiming that service improvements change benefit adequacy. These slices do
+not complete or waive the canonical source-spine work packages below. No
+public corpus, person record, policy recommendation, benefit change, savings
+estimate, Taxlane admission, allocation, rate change, or public release.
