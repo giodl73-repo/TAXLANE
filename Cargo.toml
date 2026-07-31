@@ -6,3 +6,7 @@ license = "MIT"
 description = "Veteran life-course continuity analysis"
 
 [dependencies]
+covenant-claims = { path = "crates/covenant-claims" }
+
+[workspace]
+members = ["crates/covenant-claims"]

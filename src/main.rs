@@ -168,7 +168,7 @@ fn held_pack_json(result: &Analysis) -> String {
 fn run(args: &[String]) -> Result<String, String> {
     let [command, path] = args else {
         return Err(
-            "usage: covenant <analyze|held-pack|official-baseline|official-held-pack> <fixture.tsv>"
+            "usage: covenant <analyze|held-pack|official-baseline|official-held-pack|candidate-baseline|candidate-held-pack> <fixture.tsv>"
                 .into(),
         );
     };
@@ -178,6 +178,9 @@ fn run(args: &[String]) -> Result<String, String> {
     }
     if command.starts_with("official-") {
         return official::run(command, &input);
+    }
+    if command.starts_with("candidate-") {
+        return covenant_claims::run(command, &input);
     }
     let result = analyze(&parse(&input)?);
     match command.as_str() {
