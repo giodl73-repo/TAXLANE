@@ -22,6 +22,21 @@ separate: the offset is not claims-processing efficiency, and the reported but
 unenacted bill remains held until enactment, appropriation, implementation,
 outcome, and service-floor evidence exist.
 
+The Level 2 evidence pass now establishes the current system floors against
+which any future implementation must be evaluated. As of July 27, 2026, VBA
+reported **600,878** pending rating claims, including **69,481** older than 125
+days, and **83.62%** three-month claim-level accuracy. Board AMA appeals
+averaged **212 days pending for Direct Review, 260 for Evidence Submission, and
+870 for Hearing** through March 2026. These are materially different service
+paths, so a throughput average cannot erase the 658-day hearing/direct gap.
+
+H.R. 2137 remains introduced and not enacted. Its effects therefore remain
+unobserved. The **3 million rural and highly rural VHA enrollees** establish an
+important population scale, but not a matched VBA claims cohort. COVENANT has
+completed the Level 2 baseline gate—not Level 2 admission—and keeps the
+candidate held until matched post-enactment outcomes, rights, rural incidence,
+appropriation, and delivery evidence exist.
+
 The fictional Cedar cohort begins with 10,000 referred veterans and reaches
 6,800 completed outcomes. Its largest loss occurs at intake, while the rural
 access floor falls to 72%. Faster processing alone therefore cannot be called
@@ -36,6 +51,8 @@ cargo run --quiet -- official-baseline fixtures/official/va-vba-abr-2025-program
 cargo run --quiet -- official-held-pack fixtures/official/va-vba-abr-2025-program-scale.tsv
 cargo run --quiet -- candidate-baseline fixtures/official/cbo-hr2137-2025-cost-estimate.tsv
 cargo run --quiet -- candidate-held-pack fixtures/official/cbo-hr2137-2025-cost-estimate.tsv
+cargo run --quiet -- level2-baseline fixtures/official/va-claims-appeals-floors-2026-07-27.tsv
+cargo run --quiet -- level2-held-pack fixtures/official/va-claims-appeals-floors-2026-07-27.tsv
 ```
 
 Fixture transitions remain synthetic and do not represent VA performance. The
@@ -53,6 +70,10 @@ Benefits Report and covers VBA, not all of VA.
   statutory offset without manufacturing an efficiency claim.
 - A candidate can be cost-ready while outcome, floor, delivery, enactment, and
   Taxlane-admission gates remain closed.
+- Claims inventory, backlog, accuracy, and docket-specific appeal waits now
+  provide a reproducible preimplementation comparison surface.
+- Rural VHA enrollment cannot be substituted for rural VBA claims incidence.
+- A current-system improvement cannot be attributed to an unenacted bill.
 - Taxlane can receive a held VET candidate without inheriting domain authority.
 
 ## Validate
@@ -64,12 +85,18 @@ cargo test --workspace --all-targets
 cargo run --quiet -- analyze fixtures/cedar-veteran-continuity.tsv
 cargo run --quiet -- official-baseline fixtures/official/va-vba-abr-2025-program-scale.tsv
 cargo run --quiet -- candidate-baseline fixtures/official/cbo-hr2137-2025-cost-estimate.tsv
+cargo run --quiet -- level2-baseline fixtures/official/va-claims-appeals-floors-2026-07-27.tsv
 ```
 
 Official anchor: [VA FY2025 Annual Benefits Report](https://www.benefits.va.gov/REPORTS/abr/docs/2025-abr.pdf).
 
 Candidate sources: [CBO cost estimate for H.R. 2137](https://www.cbo.gov/publication/61852)
 and [GovInfo reported bill](https://www.govinfo.gov/app/details/BILLS-119hr2137rh).
+
+Level 2 baseline sources: [VBA detailed claims data](https://www.benefits.va.gov/reports/detailed_claims_data.asp),
+[Board docket wait times](https://department.va.gov/board-of-veterans-appeals/decision-wait-times/veteran-choices-for-type-of-board-appeal-influences-wait-times/),
+[VHA rural-veteran demographics](https://www.ruralhealth.va.gov/aboutus/rural-veterans.asp),
+and [Congress.gov actions](https://www.congress.gov/bill/119th-congress/house-bill/2137/all-actions).
 
 ## Boundary
 

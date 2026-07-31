@@ -1,3 +1,5 @@
+mod level2;
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 struct AnnualEffect {
     fiscal_year: u64,
@@ -149,6 +151,9 @@ fn held_pack_json(result: &CandidateAnalysis, rows: &[AnnualEffect]) -> String {
 }
 
 pub fn run(command: &str, input: &str) -> Result<String, String> {
+    if command.starts_with("level2-") {
+        return level2::run(command, input);
+    }
     if !input.contains("# evidence_label=official_legislative_cost_estimate") {
         return Err(
             "candidate command requires official legislative cost-estimate evidence".into(),

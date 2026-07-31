@@ -10,7 +10,8 @@ candidate preserves veteran-specific access, safety, rights, and rural reach.
 1. Life-course continuity-chain screen — implemented.
 2. VA aggregate participation, timeliness, and rural-access source pack.
 3. One bounded transition or claims-flow candidate.
-4. Delivery/capacity and caregiver-incidence audit.
+4. Delivery/capacity and caregiver-incidence audit — current claims, appeals,
+   and rural context baseline complete; candidate-specific realization held.
 5. Independently reviewed held Taxlane pack.
 
 ## Non-goals
