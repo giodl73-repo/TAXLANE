@@ -111,7 +111,7 @@ fn analyze(metrics: &BTreeMap<String, Metric>) -> Result<FloorSnapshot, String> 
 
 fn baseline_json(snapshot: &FloorSnapshot) -> String {
     format!(
-        "{{\"schema\":\"covenant.claims-appeals-level2.v1\",\"candidate_id\":\"hr2137_review_every_veterans_claim\",\"as_of_date\":\"2026-07-27\",\"legislative_status\":\"introduced_not_enacted\",\"rating_claims\":{{\"inventory\":{},\"backlog_over_125_days\":{},\"backlog_share_bps\":{},\"issue_accuracy_3_month_bps\":{},\"issue_accuracy_12_month_bps\":{},\"claim_accuracy_3_month_bps\":{},\"claim_accuracy_12_month_bps\":{},\"fully_developed_average_tenths_days\":{},\"non_fully_developed_average_tenths_days\":{}}},\"board_appeals\":{{\"direct_average_days_pending\":{},\"evidence_average_days_pending\":{},\"hearing_average_days_pending\":{},\"hearing_direct_gap_days\":{}}},\"rural_context\":{{\"vha_enrollees\":{},\"reported_share\":\"one third of VHA enrollees\",\"claims_cohort_match\":false}},\"candidate_effect\":null,\"rights_floor_pass\":null,\"rural_floor_pass\":null,\"delivery_floor_pass\":null,\"level2_complete\":false,\"candidate_admitted\":false}}",
+        "{{\"schema\":\"covenant.claims-appeals-level2.v1\",\"candidate_id\":\"hr2137_review_every_veterans_claim\",\"as_of_date\":\"2026-07-31\",\"legislative_status\":\"reported_in_house_not_enacted\",\"rating_claims\":{{\"inventory\":{},\"backlog_over_125_days\":{},\"backlog_share_bps\":{},\"issue_accuracy_3_month_bps\":{},\"issue_accuracy_12_month_bps\":{},\"claim_accuracy_3_month_bps\":{},\"claim_accuracy_12_month_bps\":{},\"fully_developed_average_tenths_days\":{},\"non_fully_developed_average_tenths_days\":{}}},\"board_appeals\":{{\"direct_average_days_pending\":{},\"evidence_average_days_pending\":{},\"hearing_average_days_pending\":{},\"hearing_direct_gap_days\":{}}},\"rural_context\":{{\"vha_enrollees\":{},\"reported_share\":\"one third of VHA enrollees\",\"claims_cohort_match\":false}},\"candidate_effect\":null,\"rights_floor_pass\":null,\"rural_floor_pass\":null,\"delivery_floor_pass\":null,\"level2_complete\":false,\"candidate_admitted\":false}}",
         snapshot.rating_inventory,
         snapshot.rating_backlog,
         snapshot.backlog_share_bps,
@@ -144,13 +144,17 @@ fn held_pack_json(snapshot: &FloorSnapshot) -> String {
         snapshot.rural_vha_enrollees,
         snapshot.rating_backlog
     )
+    .replace(
+        "the bill is introduced and not enacted",
+        "the bill is reported in the House and not enacted",
+    )
 }
 
 pub(super) fn run(command: &str, input: &str) -> Result<String, String> {
     if !input.contains("# evidence_label=official_claims_appeals_floor_snapshot") {
         return Err("level2 command requires official claims and appeals evidence".into());
     }
-    if !input.contains("# legislative_status=introduced_not_enacted") {
+    if !input.contains("# legislative_status=reported_in_house_not_enacted") {
         return Err("level2 fixture must preserve the current not-enacted status".into());
     }
     let snapshot = analyze(&parse(input)?)?;
@@ -190,6 +194,15 @@ mod tests {
         assert!(pack.contains("\"floors_ready\":false"));
         assert!(pack.contains("\"public_savings\":null"));
         assert!(pack.contains("\"taxlane_admission_ready\":false"));
+    }
+
+    #[test]
+    fn reported_house_status_does_not_become_enactment() {
+        let baseline = run("level2-baseline", FLOOR_SNAPSHOT).unwrap();
+        let pack = run("level2-held-pack", FLOOR_SNAPSHOT).unwrap();
+        assert!(baseline.contains("\"legislative_status\":\"reported_in_house_not_enacted\""));
+        assert!(pack.contains("the bill is reported in the House and not enacted"));
+        assert!(pack.contains("\"delivery_ready\":false"));
     }
 
     #[test]

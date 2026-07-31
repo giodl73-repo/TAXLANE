@@ -37,8 +37,9 @@ averaged **212 days pending for Direct Review, 260 for Evidence Submission, and
 870 for Hearing** through March 2026. These are materially different service
 paths, so a throughput average cannot erase the 658-day hearing/direct gap.
 
-H.R. 2137 remains introduced and not enacted. Its effects therefore remain
-unobserved. The **3 million rural and highly rural VHA enrollees** establish an
+H.R. 2137 was formally **reported in the House on May 4, 2026**, but it has not
+passed either chamber or become law. Its effects therefore remain unobserved.
+The **3 million rural and highly rural VHA enrollees** establish an
 important population scale, but not a matched VBA claims cohort. COVENANT has
 completed the Level 2 baseline gate—not Level 2 admission—and keeps the
 candidate held until matched post-enactment outcomes, rights, rural incidence,
@@ -114,6 +115,8 @@ corpus work.
 - Claims inventory, backlog, accuracy, and docket-specific appeal waits now
   provide a reproducible preimplementation comparison surface.
 - Rural VHA enrollment cannot be substituted for rural VBA claims incidence.
+- Formal House reporting advances legislative custody but cannot be treated as
+  enactment, appropriation, implementation, or an observed effect.
 - A current-system improvement cannot be attributed to an unenacted bill.
 - Taxlane can receive a held VET candidate without inheriting domain authority.
 

@@ -1,12 +1,12 @@
 # source_id=VA-VET-CLAIMS-APPEALS-FLOORS-2026-07-27
 # evidence_label=official_claims_appeals_floor_snapshot
 # as_of_date=2026-07-27
-# legislative_status=introduced_not_enacted
+# legislative_status=reported_in_house_not_enacted
 # candidate_id=hr2137_review_every_veterans_claim
 # claims_source=https://www.benefits.va.gov/reports/detailed_claims_data.asp
 # appeals_source=https://department.va.gov/board-of-veterans-appeals/decision-wait-times/veteran-choices-for-type-of-board-appeal-influences-wait-times/
 # rural_source=https://www.ruralhealth.va.gov/aboutus/rural-veterans.asp
-# legislation_source=https://www.congress.gov/bill/119th-congress/house-bill/2137/all-actions
+# legislation_source=https://www.govinfo.gov/app/details/BILLS-119hr2137rh
 # boundary=Current aggregate system baselines are not candidate-specific effects; VHA rural enrollment is not a VBA claims cohort.
 metric	value	unit
 rating_inventory	600878	claims

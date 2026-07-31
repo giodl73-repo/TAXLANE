@@ -1,6 +1,7 @@
 # COVENANT Level 2 baseline: the comparison exists before the effect does
 
-H.R. 2137 still has no enacted or exposed population, so its effects cannot be
+H.R. 2137 was formally reported in the House on May 4, 2026, but still has no
+enacted or exposed population, so its effects cannot be
 observed. COVENANT instead fixes the current public comparison surface and
 preserves the missing policy fields as null.
 
@@ -23,7 +24,7 @@ and backlog remain separate because improving one can worsen another.
 
 The baseline gate is complete. Candidate admission is not.
 
-H.R. 2137 remains held because it is not enacted and has no matched exposure,
+H.R. 2137 remains held because House reporting is not enactment and it has no matched exposure,
 comparison, outcome, rights, rural-incidence, appropriation, implementation,
 or delivery cohort. Existing VA performance trends cannot be attributed to it.
 The $173M service investment, -$145M statutory interaction, and $28M net cost
