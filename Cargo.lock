@@ -7,8 +7,13 @@ name = "covenant"
 version = "0.1.0"
 dependencies = [
  "covenant-claims",
+ "covenant-program",
 ]
 
 [[package]]
 name = "covenant-claims"
+version = "0.1.0"
+
+[[package]]
+name = "covenant-program"
 version = "0.1.0"

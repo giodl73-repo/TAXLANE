@@ -7,6 +7,7 @@ description = "Veteran life-course continuity analysis"
 
 [dependencies]
 covenant-claims = { path = "crates/covenant-claims" }
+covenant-program = { path = "crates/covenant-program" }
 
 [workspace]
-members = ["crates/covenant-claims"]
+members = ["crates/covenant-claims", "crates/covenant-program"]

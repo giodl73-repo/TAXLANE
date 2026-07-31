@@ -14,6 +14,15 @@ candidate preserves veteran-specific access, safety, rights, and rural reach.
    and rural context baseline complete; candidate-specific realization held.
 5. Independently reviewed held Taxlane pack.
 
+## Current semantic boundary
+
+The bounded program now demonstrates scenarios, claims realization,
+transition-inclusive accounting, constrained alternatives, stakeholder
+incidence, enactment/appropriation/capacity delivery gates, adaptive
+successors, illustrative normalized comparison, and an integrated held
+handoff. Candidate-specific post-enactment outcomes and a public normalized
+comparator remain evidence work and are not fabricated by the program.
+
 ## Non-goals
 
 Person records, clinical advice, claims adjudication, individual eligibility,
