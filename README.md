@@ -1,67 +1,53 @@
 # ENVOY
 
-**International Affairs 2.0 — distinguish money obligated from assistance
-delivered and outcomes that last.**
+**International Affairs 2.0 — money moved is not an outcome delivered.**
 
-ENVOY's first feature follows aggregate assistance portfolios from obligation
-through disbursement, verified output, and durable outcome. It reports the
-largest delivery gap and keeps local-partner share, diversion risk, and
-do-no-harm review as independent constraints.
+ENVOY is an assistance-realization laboratory. It follows public aggregate
+portfolios from obligation through disbursement, verified output, and durable
+outcome while keeping local ownership, diversion, and do-no-harm review as
+independent constraints. Its portable principle is simple: **every handoff
+must earn its label**.
 
-ENVOY now carries that screen through a complete bounded semantic program.
-Eighteen executable features cover assistance realization, official regional
-flows, the Nepal Compact candidate, quarterly delivery, evaluation readiness,
-grievance and safeguard readiness, national outcome-reference attribution,
-complete result-chain readiness, scenarios, completion-to-durability realization, lifecycle accounting,
-alternatives, incidence, delivery feasibility, adaptive successors, normalized
-illustrative comparison, and an integrated held handoff.
+That rule catches a common analytical failure. ENVOY's official FY2024 regional
+replay finds two regions where same-year disbursements exceed obligations.
+Those public totals are not matched cohorts, so their difference cannot be
+called an unspent balance and their ratio cannot be called delivery. In the
+synthetic Cedar portfolio, $120 million is disbursed but only 56.35% reaches the
+weighted durable-outcome measure.
 
-Its first official run groups ForeignAssistance.gov's FY2024 country file into
-seven source regions. It finds **$85.781B obligated** and **$71.576B disbursed**,
-a same-year ratio of **83.44%**. Two regions—including the source's `World`
-category—have disbursements above obligations. That is the substantive lesson:
-these are not matched cohorts, so their difference is not an unspent balance
-and their ratio is not delivery realization or an outcome.
+The stakes are practical: without explicit handoffs, a budget can be mistaken
+for delivery, delivery for benefit, and lower spending for success. ENVOY
+keeps those claims separate so researchers can identify the next evidence
+needed without issuing an award, diplomatic instruction, or country ranking.
 
-The fictional Cedar portfolio obligates $150 million and disburses $120
-million. Weighted verified output is 78.20% of disbursement, while weighted
-durable outcome is 56.35%. The tool therefore prevents either the obligation or
-the payment from being mislabeled as an achieved outcome.
+## Start here
 
-## Try it
+Run the synthetic realization screen first, then compare it with the official
+regional baseline:
 
 ```powershell
 cargo run --quiet -- analyze fixtures/cedar-assistance-realization.tsv
-cargo run --quiet -- candidate-baseline fixtures/official/mcc-nepal-compact-fy2025.tsv
-cargo run --quiet -- candidate-held-pack fixtures/official/mcc-nepal-compact-fy2025.tsv
-cargo run --quiet -- level2-baseline fixtures/official/mcc-nepal-kpi-2026-q11.tsv
-cargo run --quiet -- level2-held-pack fixtures/official/mcc-nepal-kpi-2026-q11.tsv
-cargo run --quiet -- evaluation-readiness fixtures/official/mcc-nepal-evaluation-readiness-2026.tsv
-cargo run --quiet -- evaluation-held-pack fixtures/official/mcc-nepal-evaluation-readiness-2026.tsv
-cargo run --quiet -- safeguard-baseline fixtures/official/mca-nepal-safeguard-grievance-readiness-2026.tsv
-cargo run --quiet -- safeguard-held-pack fixtures/official/mca-nepal-safeguard-grievance-readiness-2026.tsv
-cargo run --quiet -- outcome-reference fixtures/official/mcc-nepal-outcome-reference-2025.tsv
-cargo run --quiet -- outcome-held-pack fixtures/official/mcc-nepal-outcome-reference-2025.tsv
-cargo run --quiet -- result-chain-audit fixtures/official/mcc-nepal-result-chain-audit-2025-2026.tsv
-cargo run --quiet -- result-chain-held-pack fixtures/official/mcc-nepal-result-chain-audit-2025-2026.tsv
-cargo run --quiet -- program-scenarios fixtures/synthetic/assistance-semantic-program.tsv
-cargo run --quiet -- program-realization fixtures/synthetic/assistance-semantic-program.tsv
-cargo run --quiet -- program-accounting fixtures/synthetic/assistance-semantic-program.tsv
-cargo run --quiet -- program-alternatives fixtures/synthetic/assistance-semantic-program.tsv
-cargo run --quiet -- program-incidence fixtures/synthetic/assistance-semantic-program.tsv
-cargo run --quiet -- program-delivery fixtures/synthetic/assistance-semantic-program.tsv
-cargo run --quiet -- program-adaptive fixtures/synthetic/assistance-semantic-program.tsv
-cargo run --quiet -- program-peers fixtures/synthetic/assistance-semantic-program.tsv
-cargo run --quiet -- program-held-pack fixtures/synthetic/assistance-semantic-program.tsv
 cargo run --quiet -- held-pack fixtures/cedar-assistance-realization.tsv
 cargo run --quiet -- official-baseline fixtures/official/foreignassistance-fy2024-regions.tsv
-cargo run --quiet -- official-held-pack fixtures/official/foreignassistance-fy2024-regions.tsv
 ```
 
-The Cedar portfolios remain synthetic. The official baseline is a compact,
-checksum-custodied derivation of the public ForeignAssistance.gov country file.
-State's Foreign Affairs Manual supplies the accounting and performance-evidence
-boundary; neither fixture contains award, source, or operational detail.
+The first command reports the Cedar handoffs. The second emits the held pack,
+showing which constraints block promotion. The third demonstrates why
+same-year official totals are not a realization cohort. Cedar remains
+synthetic; the official baseline is a checksum-custodied derivation of the
+public ForeignAssistance.gov country file. Neither fixture contains award,
+source, or operational detail.
+
+Next:
+
+- Read the [semantic-program map](docs/program/SEMANTIC_PROGRAM.md) for the
+  complete eighteen-feature evidence chain.
+- Follow the Nepal evidence through the
+  [safeguard and grievance](docs/nepal-safeguard-grievance-readiness.md),
+  [outcome-reference](docs/nepal-outcome-reference.md), and
+  [result-chain audit](docs/nepal-result-chain-audit.md) notes.
+- Run `candidate-baseline`, `level2-baseline`, or `program-held-pack` to
+  inspect the candidate, quarterly comparison, or complete bounded handoff.
 
 ## Nepal Compact delivery candidate
 
@@ -245,3 +231,7 @@ Outcome-reference anchor: [MCC Open Data Catalog](https://data.mcc.gov/).
 ENVOY is public-aggregate research software. It performs no operational
 planning, partner selection, award action, country ranking, diplomatic advice,
 official scoring, savings claim, allocation, rate instruction, or release authorization.
+
+## License
+
+[MIT](LICENSE) — © 2026 Gio Della-Libera.
