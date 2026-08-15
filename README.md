@@ -1,7 +1,9 @@
 # ANCHOR
 
-**Retirement and Disability 2.0 — test whether an earned-benefit promise
-actually reaches people, remains adequate, and can be sustained.**
+**A benefit promise is only real when people can use it.**
+
+ANCHOR is Retirement and Disability 2.0: a way to test whether an earned
+benefit actually reaches people, remains adequate, and can be sustained.
 
 Retirement and disability systems are usually described with benefit formulas
 and trust-fund totals. Those numbers matter, but they do not answer the whole
@@ -34,6 +36,9 @@ ANCHOR prevents a shortcut across this chain. Faster service does not prove
 adequacy. Lower participation is not savings. A balanced ledger does not show
 who bears the adjustment. A peer-country number is context, not a target. A
 research result cannot allocate spending or set a tax rate.
+
+The transferable principle is simple: never let one healthy aggregate stand in
+for the public promise it cannot prove.
 
 ## What works today
 
@@ -124,7 +129,11 @@ It reconciles 68.5 million beneficiaries, $1.4714 trillion in 2024 benefits,
 and $7.4 billion in administration. Those aggregates establish scale; they do
 not establish cohort adequacy.
 
-## Try the product
+## Start here
+
+Install the pinned Rust 1.95.0 toolchain, then run one bounded example before
+reading the full program record. The first command tests access and service;
+the second keeps adequacy separate; the third shows the held external handoff.
 
 Assess the fictional service path:
 
@@ -212,3 +221,7 @@ benefit calculator, actuarial certification, legal opinion, individual
 eligibility decision, savings claim, rate instruction, or public release. Its
 public evidence corpus is deliberately small; its cohort, scenario,
 accounting, alternative, delivery, and handoff demonstrations are synthetic.
+
+## License
+
+[MIT](LICENSE) — © 2026 Gio Della-Libera.
