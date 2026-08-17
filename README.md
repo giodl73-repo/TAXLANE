@@ -157,6 +157,16 @@ cargo run --quiet -- program-held-pack fixtures/synthetic/claims-semantic-progra
 - [VHA rural-veteran demographics](https://www.ruralhealth.va.gov/aboutus/rural-veterans.asp)
 - [Congress.gov actions](https://www.congress.gov/bill/119th-congress/house-bill/2137/all-actions)
 
+## Reuse boundary
+
+COVENANT is intentionally a specialist aggregate research lab, not a shared
+policy engine or portfolio library. Its continuity, claims, authority, and
+rights-floor types remain domain-owned. Other repositories may reuse the
+evidence-gating method and consume bounded findings, but should not depend on
+COVENANT crates or treat its schema as a generic policy contract. Reconsider
+extraction only when a named downstream adopter requires the same stable schema
+across at least two policy domains.
+
 ## Boundary
 
 COVENANT uses public aggregate or explicitly synthetic evidence. It is research
