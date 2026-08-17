@@ -226,6 +226,16 @@ and [MCC FY2026 Business Forecast](https://www.mcc.gov/resources/doc/report-busi
 
 Outcome-reference anchor: [MCC Open Data Catalog](https://data.mcc.gov/).
 
+## Reuse boundary
+
+ENVOY is intentionally a specialist aggregate research lab, not a shared
+policy engine or portfolio library. Its delivery-chain, safeguard, attribution,
+authority, and diplomatic-boundary types remain domain-owned. Other
+repositories may reuse the evidence-gating method and consume bounded findings,
+but should not depend on ENVOY crates or treat its schema as a generic policy
+contract. Reconsider extraction only when a named downstream adopter requires
+the same stable schema across at least two policy domains.
+
 ## Boundary
 
 ENVOY is public-aggregate research software. It performs no operational
