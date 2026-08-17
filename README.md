@@ -156,6 +156,16 @@ cargo run --quiet -- program-held-pack fixtures/synthetic/calfresh-semantic-prog
 - [CDSS FY2025-26 Hearing Data Report](https://www.cdss.ca.gov/Portals/9/SHD/SHD%20Hearing%20Data%20Summary%20Report%20FY%202025-2026.pdf)
 - [CDSS work and community-engagement requirements](https://www.cdss.ca.gov/inforesources/calfresh/abawd)
 
+## Reuse boundary
+
+LIFELINE is intentionally a specialist aggregate research lab, not a shared
+policy engine or portfolio library. Its household-resource, benefit,
+eligibility-boundary, and rights-floor types remain domain-owned. Other
+repositories may reuse the evidence-gating method and consume bounded findings,
+but should not depend on LIFELINE crates or treat its schema as a generic policy
+contract. Reconsider extraction only when a named downstream adopter requires
+the same stable schema across at least two policy domains.
+
 ## Boundary
 
 LIFELINE uses public aggregate or explicitly synthetic evidence. It is research
