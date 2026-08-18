@@ -176,6 +176,21 @@ into policy by itself. Savings are not realized until delivery evidence proves
 them, and any future budget adjustment must be reconsidered as outcomes and
 pain change.
 
+## Reuse boundary
+
+ANCHOR is intentionally a specialist retirement-and-disability evidence
+product, not a general benefits, actuarial, eligibility, or policy library. Its
+crates, fixtures, cohort semantics, adequacy thresholds, and held
+`LaneEvidencePack` candidate remain product-owned. The Taxlane handoff is
+explicitly non-admitted, so it is not a downstream adoption record; no external
+manifest or consumer-owned compatibility test protects an ANCHOR contract.
+
+Reuse the evidence discipline and no-authority pattern by adaptation, not by
+embedding ANCHOR's domain models. A direct contract should graduate only after
+a named external admission process pins a versioned aggregate schema and proves
+privacy, rights, actuarial, migration, and rollback boundaries in the consumer
+repository.
+
 ## Trust and validation
 
 ANCHOR is governed by VTRACE and reviewed through actuarial, disability-access,
