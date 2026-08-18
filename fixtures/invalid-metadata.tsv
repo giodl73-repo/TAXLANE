@@ -1,0 +1,3 @@
+stage	entered	completed	median_days	rural_access_bps	continuity_bps	appeal_protected	clinical_safety_pass
+referral	10000	9200	7	9000	9400	true	true
+intake	9200	7900	21	8400	8800	true	true

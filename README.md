@@ -31,6 +31,17 @@ Run the fictional Cedar cohort to see the core continuity screen:
 cargo run --quiet -- analyze fixtures/cedar-veteran-continuity.tsv
 ```
 
+Retained proof:
+
+```powershell
+cargo test proof_rejects_fixture_without_custody_metadata
+cargo run --quiet -- analyze fixtures\invalid-metadata.tsv
+```
+
+The Cedar fixture is the accepted result. The invalid fixture returns the
+structured `fixture must declare source_id and evidence_label` failure, so
+uncustodied evidence cannot enter analysis.
+
 The aggregate fixture starts with 10,000 referred veterans and reaches 6,800
 completed outcomes. Its largest loss occurs at intake, while rural access falls
 to 72%. Faster processing alone therefore cannot be called a successful

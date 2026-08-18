@@ -116,6 +116,15 @@ fn parse(input: &str) -> Result<Vec<Stage>, String> {
     Ok(rows)
 }
 
+fn has_custody_metadata(input: &str, key: &str) -> bool {
+    let prefix = format!("# {key}=");
+    input
+        .lines()
+        .take_while(|line| line.trim().is_empty() || line.starts_with('#'))
+        .filter_map(|line| line.strip_prefix(&prefix))
+        .any(|value| !value.trim().is_empty())
+}
+
 fn analyze(rows: &[Stage]) -> Analysis {
     let first = &rows[0];
     let last = &rows[rows.len() - 1];
@@ -173,7 +182,8 @@ fn run(args: &[String]) -> Result<String, String> {
         );
     };
     let input = fs::read_to_string(path).map_err(|error| format!("{path}: {error}"))?;
-    if !input.contains("# source_id=") || !input.contains("# evidence_label=") {
+    if !has_custody_metadata(&input, "source_id") || !has_custody_metadata(&input, "evidence_label")
+    {
         return Err("fixture must declare source_id and evidence_label".into());
     }
     if command.starts_with("program-") {
@@ -237,6 +247,28 @@ mod tests {
     fn rejects_broken_handoff() {
         let changed = FIXTURE.replace("intake\t9200", "intake\t9100");
         assert!(parse(&changed).is_err());
+    }
+
+    #[test]
+    fn proof_rejects_fixture_without_custody_metadata() {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("fixtures")
+            .join("invalid-metadata.tsv");
+        let error = run(&["analyze".to_string(), path.display().to_string()]).unwrap_err();
+        assert_eq!(error, "fixture must declare source_id and evidence_label");
+    }
+
+    #[test]
+    fn custody_metadata_must_be_leading_and_nonempty() {
+        assert!(!has_custody_metadata("# source_id=\n", "source_id"));
+        assert!(!has_custody_metadata(
+            "stage\tentered\n# source_id=late",
+            "source_id"
+        ));
+        assert!(has_custody_metadata(
+            "# source_id=VA-VBA-ABR-2025\nstage\tentered",
+            "source_id"
+        ));
     }
 
     #[test]
