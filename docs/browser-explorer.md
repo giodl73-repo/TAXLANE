@@ -1,5 +1,7 @@
 # Household resource path explorer
 
+Open the [live explorer](https://giodl73-repo.github.io/LIFELINE/).
+
 The browser task uses the same Rust `parse`/`analyze` library as `lifeline
 analyze`, compiled as a WASM module and run in a worker. The UI plots annual
 earnings, benefits and combined resources at the supplied steps, then reports
@@ -60,4 +62,5 @@ its first deployment; a successful local build is not a live-release receipt.
   worker calculation about 0.20 ms. These are environment-specific observations,
   not production performance claims.
 
-Publication and hosted-validation receipts belong in the local wave record.
+The first exact-main build/deploy and live-browser receipts are recorded in
+the [local wave](../context/waves/2026-10-23-browser-path/README.md).

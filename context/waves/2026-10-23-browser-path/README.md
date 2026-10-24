@@ -37,5 +37,22 @@ with no unsafe Rust or JavaScript reimplementation. Integer conversion/sum and
 participation multiplication are checked/widened. One pre-existing clippy
 owned-string comparison was repaired for the strict CI gate.
 
-Publication: pending hosted PR checks and an explicit release receipt. Native
-official/program evidence and held-pack authority flags are unchanged.
+## First public release
+
+Owner continuation authorized merging and publishing the separately scoped
+browser task. [PR #1](https://github.com/giodl73-repo/LIFELINE/pull/1) merged at
+`c31d1c8ddf62b01380d8d127ca130d0490375272`.
+[Exact-main run 40042844311](https://github.com/giodl73-repo/LIFELINE/actions/runs/40042844311)
+passed build, native/browser validation and deployment after workflow-based
+Pages hosting was enabled. The repository homepage points to the explorer.
+
+Live Windows Chromium 1243 verified the $2,000 Cedar cliff, 75% minimum share,
+an edited path with no resource cliff but an independent rights hold, keyboard
+execution, result JSON download, reset and 390px mobile width. WASM and LICENSE
+returned HTTP 200; no page JavaScript errors. Hosted desktop/mobile screenshots
+were inspected. The Linux site is 73,913 bytes and WASM is 55,874 bytes.
+
+This release publishes only the synthetic aggregate browser task. Native
+official/program evidence and held-pack authority flags are unchanged. A
+documentation-only follow-up adds the live route; exact subsequent default-head
+deployment and the portfolio snapshot are recorded separately by TRACKER.
