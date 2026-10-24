@@ -11,3 +11,13 @@ covenant-program = { path = "crates/covenant-program" }
 
 [workspace]
 members = ["crates/covenant-claims", "crates/covenant-program"]
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

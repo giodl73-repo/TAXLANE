@@ -13,6 +13,21 @@ safety independently. Repo-local review roles make the workflow AI-first:
 repeated critique becomes replayable product behavior rather than a one-time
 assessment.
 
+## Browser comparison
+
+[Open the editable synthetic workbench](https://giodl73-repo.github.io/COVENANT/).
+Find where a fictional veteran cohort loses continuity between referral, intake, decision and handoff. Faster flow still has to preserve rural access, appeal and clinical safety.
+All computation runs locally in a worker using the same Rust parser and
+assessment as the CLI. Inputs are neither uploaded nor stored. Try an adverse
+constraint, compare with the reset example, and download the results.
+No VA performance claim, clinical advice, claims adjudication or eligibility decision.
+
+Build: `python tools/build-pages.py` (Rust 1.95.0 with the WASM target).
+Verify: `cargo test --locked --workspace --all-targets`, strict Clippy,
+`npm ci`, `npx playwright install chromium`, `npm test`.
+See [WP-WEB-001](docs/vtrace/WP_WEB_001.md) for the accepted boundary.
+
+
 ## Principle: follow handoffs; do not average them away
 
 A funded program, completed referral, or faster average does not prove
