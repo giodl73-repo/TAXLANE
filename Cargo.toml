@@ -5,6 +5,9 @@ edition = "2021"
 license = "MIT"
 description = "Rights-bounded household benefit continuity analysis"
 
+[lib]
+crate-type = ["rlib", "cdylib"]
+
 [workspace]
 members = ["crates/lifeline-calfresh", "crates/lifeline-program"]
 

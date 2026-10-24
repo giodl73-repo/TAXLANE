@@ -74,7 +74,7 @@ fn analyze(fields: &BTreeMap<String, Field>) -> Result<ObservationReadiness, Str
         candidate_coded_rows: number(fields, "candidate_coded_rows", "rows")?,
         full_recertification_cycles: number(fields, "full_recertification_cycles", "cycles")?,
     };
-    if result.latest_operations_month >= "2026-06".to_owned()
+    if result.latest_operations_month.as_str() >= "2026-06"
         && result.postimplementation_operations_rows == 0
     {
         return Err("postimplementation operations month requires observed rows".into());

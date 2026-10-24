@@ -1,5 +1,11 @@
 # LIFELINE
 
+The [household resource explorer](docs/browser-explorer.md) now builds a local
+Rust/WASM browser task: edit synthetic aggregate earnings/benefit rows, inspect
+resource cliffs, retain separate rights/access measures and download results.
+See its build commands and validation evidence; publication status is recorded
+in the [browser wave](context/waves/2026-10-23-browser-path/README.md).
+
 **Income Security 2.0 — show where earning more can leave a household with
 less, without calling lost benefits savings.**
 
