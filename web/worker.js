@@ -1,0 +1,2 @@
+import init,{compare_remedies} from './pkg/bastion_web.js';
+try{await init();self.postMessage({type:'ready'});self.onmessage=({data})=>{try{if(typeof data.input!=='string')throw Error('Expected synthetic fixture text');const canonical=compare_remedies(data.input);self.postMessage({type:'result',id:data.id,canonical});}catch(error){self.postMessage({type:'error',id:data.id,message:String(error)});}};}catch(error){self.postMessage({type:'fatal',message:String(error)});}

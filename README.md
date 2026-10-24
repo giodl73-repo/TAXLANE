@@ -208,15 +208,38 @@ and family, independent-test, alliance, classification, safety, law, numeracy,
 citation, editorial, and stakeholder roles. Missing or stale evidence is held,
 never converted to zero. Dissent and null results remain visible.
 
-The repository pins Rust 1.95.0 and uses no third-party Rust dependencies.
+The repository pins Rust 1.95.0. Native semantic cores use no third-party Rust
+dependencies; the browser delivery adapter pins wasm-bindgen 0.2.127.
 
 ```powershell
 cargo +1.95.0 test --locked --offline --workspace --all-targets
 ```
 
-Expected result on this branch: **47 passed, 0 failed**—16 review-kernel tests,
+Expected result on this branch: **49 passed, 0 failed**—16 review-kernel tests,
 5 tests for each of the first two product slices, and 21 tests for SEM-003
-through SEM-012.
+through SEM-012, plus two browser-adapter tests.
+
+## Browser remedy comparison
+
+[Open BASTION](https://giodl73-repo.github.io/BASTION/) to compare the three
+fictional support remedies, edit bounded observations, and try missing evidence
+or a safety regression. Nine facets, resources, lead time and transition burden
+remain visible. No remedy is selected and all action authorities remain false.
+The worker calls the unchanged SEM-002 parser, assessor and canonical serializer.
+The site includes source, fixtures, WASM, dependency notices and build provenance.
+
+```sh
+python tools/build-pages.py
+npm ci
+npx playwright install chromium
+npm test
+```
+
+Install the pinned wasm32 target and wasm-bindgen-cli 0.2.127 first. Hosted CI
+checks a pinned binding-generator download before use. Six actual-WASM browser
+cases include native canonical-byte parity, missing/stale and safety holds,
+editing/download/reset, failure, keyboard and mobile. See
+[WP-WEB-001](docs/vtrace/WP_WEB_001.md) for the accepted software scope.
 
 ## What remains
 
