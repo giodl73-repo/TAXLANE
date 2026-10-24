@@ -1,6 +1,6 @@
 # WP-WEB-001 — Synthetic service and adequacy browser comparison
 
-Status: `implemented; local exit evidence recorded; publication pending`, 2026-10-23.
+Status: `implemented; first publication verified`, 2026-10-23.
 
 Owner direction: “go”, following the proposed ANCHOR synthetic browser task.
 This package extends the delivery surface of accepted WP-SEM-001 and
@@ -86,4 +86,4 @@ All Parliament, editorial, assurance and stakeholder lenses retain the dispositi
 and named defers above. There is no critical/major actionable finding in this
 bounded surface. No independent panel, official research release, source-spine
 completion, fiscal admission or public-policy validation is claimed. Publication
-and exact-artifact verification remain a separate next deliverable.
+and exact-artifact verification are recorded separately in the wave release receipt.

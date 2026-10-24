@@ -12,3 +12,6 @@ was changed. Review findings and defers are in WP-WEB-001. CI uses a checksum-pi
 wasm-bindgen 0.2.127 release binary, avoiding an unbounded build-tool compilation.
 The only new Rust runtime dependency is the pinned safe binding adapter and its
 locked transitive dependencies; workspace unsafe prohibition remains enforced.
+
+The first merged deployment is live and byte-verified; see [RELEASE.md](RELEASE.md).
+The software publication does not advance official research or fiscal authority.
