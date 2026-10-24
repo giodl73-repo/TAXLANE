@@ -11,3 +11,13 @@ members = ["crates/envoy-nepal-compact", "crates/envoy-program"]
 [dependencies]
 envoy-nepal-compact = { path = "crates/envoy-nepal-compact" }
 envoy-program = { path = "crates/envoy-program" }
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

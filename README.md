@@ -20,6 +20,21 @@ for delivery, delivery for benefit, and lower spending for success. ENVOY
 keeps those claims separate so researchers can identify the next evidence
 needed without issuing an award, diplomatic instruction, or country ranking.
 
+## Browser comparison
+
+[Open the editable synthetic workbench](https://giodl73-repo.github.io/ENVOY/).
+Compare a fictional assistance portfolio from obligation through disbursement, verified output and durable outcome. Keep local ownership, diversion and do-no-harm constraints separate.
+All computation runs locally in a worker using the same Rust parser and
+assessment as the CLI. Inputs are neither uploaded nor stored. Try an adverse
+constraint, compare with the reset example, and download the results.
+No country ranking, award decision, diplomatic instruction, operational plan or official outcome claim.
+
+Build: `python tools/build-pages.py` (Rust 1.95.0 with the WASM target).
+Verify: `cargo test --locked --workspace --all-targets`, strict Clippy,
+`npm ci`, `npx playwright install chromium`, `npm test`.
+See [WP-WEB-001](docs/vtrace/WP_WEB_001.md) for the accepted boundary.
+
+
 ## Start here
 
 Run the synthetic realization screen first, then compare it with the official
