@@ -14,6 +14,7 @@ test('real WASM reproduces Cedar and exports the Rust result',async({page})=>{
   const result=JSON.parse(await fs.readFile(await (await pending).path(),'utf8'));
   expect(result.rows[3].resources).toBe(36000);expect(result.rows[3].resource_change).toBe(-2000);
   expect(result.analysis.largest_cliff_dollars).toBe(2000);expect(result.rate_change_allowed).toBe(false);
+  const provenance=await (await page.request.get('/LIFELINE/provenance.json')).json();expect(provenance.commit).toMatch(/^[0-9a-f]{40}$/);
   expect(errors).toEqual([]);
 });
 

@@ -17,6 +17,10 @@ def main():
         shutil.copy2(ROOT / "web" / name, output / name)
     shutil.copy2(ROOT / "fixtures/cedar-benefit-path.tsv", output / "cedar.tsv")
     shutil.copy2(ROOT / "LICENSE", output / "LICENSE")
+    def capture(*args):
+        return subprocess.check_output(args, cwd=ROOT, text=True, encoding="utf-8").strip()
+    provenance = {"commit": capture("git", "rev-parse", "HEAD"), "dirty": bool(capture("git", "status", "--porcelain")), "rust": capture("rustc", "--version"), "source": "https://github.com/giodl73-repo/LIFELINE", "synthetic": True}
+    (output / "provenance.json").write_text(json.dumps(provenance, indent=2), encoding="utf-8")
     (output / ".nojekyll").touch()
     size = sum(p.stat().st_size for p in output.rglob("*") if p.is_file())
     if size >= 5_000_000:
