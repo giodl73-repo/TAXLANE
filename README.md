@@ -20,6 +20,21 @@ before anyone has shown that people received timely, contestable, rights-
 compliant resolution. TRIBUNAL makes that missing evidence visible without
 making an individual justice decision.
 
+## Browser comparison
+
+[Open the editable synthetic workbench](https://giodl73-repo.github.io/TRIBUNAL/).
+Compare fictional aggregate caseflow with counsel, victim notice, liberty and disparity. A faster docket cannot stand in for rights-compliant justice.
+All computation runs locally in a worker using the same Rust parser and
+assessment as the CLI. Inputs are neither uploaded nor stored. Try an adverse
+constraint, compare with the reset example, and download the results.
+No legal advice, risk score, sentencing, detention, prosecution, adjudication or individual justice decision.
+
+Build: `python tools/build-pages.py` (Rust 1.95.0 with the WASM target).
+Verify: `cargo test --locked --workspace --all-targets`, strict Clippy,
+`npm ci`, `npx playwright install chromium`, `npm test`.
+See [WP-WEB-001](docs/vtrace/WP_WEB_001.md) for the accepted boundary.
+
+
 ## Start here
 
 Run the synthetic caseflow screen first, then compare it with the official

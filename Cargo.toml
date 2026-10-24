@@ -11,3 +11,13 @@ members = ["crates/tribunal-judgeships", "crates/tribunal-program"]
 [dependencies]
 tribunal-judgeships = { path = "crates/tribunal-judgeships" }
 tribunal-program = { path = "crates/tribunal-program" }
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
