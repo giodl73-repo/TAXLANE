@@ -1,4 +1,4 @@
-name: TRIBUNAL synthetic comparison
+name: TRIBUNAL caseflow workbenches
 on:
   pull_request:
   push:

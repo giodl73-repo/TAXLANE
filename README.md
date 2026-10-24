@@ -9,8 +9,9 @@ and disparity as independent floors. Its portable principle is simple:
 **throughput earns promotion only after rights do**.
 
 That rule changes how ordinary court statistics are read. TRIBUNAL's official
-AOUSC replay preserves a **+554-case statistical adjustment** rather than
-forcing published toplines into a false identity. In the synthetic Cedar
+AOUSC replay preserves signed reconciliation residuals rather than forcing
+published toplines into a false identity. Its legacy +554 mixed-unit diagnostic
+is not a valid combined workload total; the browser keeps each segment separate. In the synthetic Cedar
 example, 10,800 of 12,000 matters terminate, yet weak counsel access, victim
 notice, and liberty measures keep the result held. More movement is evidence;
 it is not automatically better justice.
@@ -19,6 +20,19 @@ The stakes are practical: capacity proposals can otherwise look successful
 before anyone has shown that people received timely, contestable, rights-
 compliant resolution. TRIBUNAL makes that missing evidence visible without
 making an individual justice decision.
+
+## Inspect official court workload
+
+[Open the official explorer](https://giodl73-repo.github.io/TRIBUNAL/#aousc-source).
+Select one of four frozen AOUSC national segments for the year ending March 31,
+2025. Shared Rust preserves reported counts, pending change and signed
+reconciliation residual. Cases and criminal defendants stay separate. Residuals
+are unexplained by this table, not identified errors. Rights, delay, detention,
+notice, disparity, safety, costs and savings remain unknown.
+
+Original HTML and capture SHA-256 ship with the browser. Run
+`python tools/aousc_source.py` to verify all 16 derived cells, dates and source
+qualifications offline. See [WP-WEB-002](docs/vtrace/WP_WEB_002.md).
 
 ## Browser comparison
 

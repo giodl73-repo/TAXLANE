@@ -1,0 +1,12 @@
+{
+  "source_id": "AOUSC-FJCS-2025-TOPLINES",
+  "url": "https://www.uscourts.gov/data-news/reports/statistical-reports/federal-judicial-caseload-statistics/judicial-caseload-indicators-federal-judicial-caseload-statistics-2025",
+  "resolved_url": "https://www.uscourts.gov/data-news/reports/statistical-reports/federal-judicial-caseload-statistics/judicial-caseload-indicators-federal-judicial-caseload-statistics-2025",
+  "captured_at": "2026-10-24T19:22:41.390583+00:00",
+  "sha256": "13175c1796218d70df3ae111b4c258f22313ef0fb845dc1130a1fc98658a9c07",
+  "bytes": 227973,
+  "fixture": "fixtures/official/aousc-fjcs-2025-caseflow.tsv",
+  "extraction": "HTML table cells: 2024 pending; 2025 filed, terminated, pending. Four separate segments. No mixed-unit total.",
+  "period": "12 months ending 2025-03-31",
+  "boundary": "Appeals exclude Federal Circuit; criminal defendants include transfers. No unique-person or rights outcome inference."
+}

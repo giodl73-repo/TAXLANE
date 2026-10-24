@@ -23,6 +23,9 @@ pub fn evaluate_tsv(input: &str) -> Result<String, String> {
     if input.len() > MAX_INPUT_BYTES {
         return Err("Use at most 64 KiB of synthetic aggregate rows".into());
     }
+    if let Some(segment) = input.strip_prefix("aousc-source:") {
+        return crate::official::source_segment(segment);
+    }
     let lines: Vec<_> = input
         .lines()
         .filter(|line| !line.is_empty() && !line.starts_with('#'))

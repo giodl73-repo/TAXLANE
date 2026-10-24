@@ -13,7 +13,7 @@ function sourceLinks(){
   $('taxlane').href=`https://giodl73-repo.github.io/TAXLANE/#evidence-${config.lane}`;
   $('wasm').href=`pkg/${config.name}.wasm`;
 }
-document.title=`${config.brand} · ${config.entity} comparison`;
+document.title=`${config.brand} · Federal court caseflow`;
 $('brand').textContent=config.brand;$('title').textContent=config.title;$('lede').textContent=config.lede;$('boundary').textContent=`Synthetic aggregate demonstration. ${config.boundary}`;
 sourceLinks();
 function render(current,baseline){

@@ -3,3 +3,6 @@
 .chart-row{margin:24px 0}.bar-row{margin:10px 0;font-size:14px}.bar{height:12px;min-width:2px;background:#17685c;margin:6px 0;border-radius:2px}.bar-1{background:#c57535}th small,td small{display:block;font-weight:400;max-width:460px;color:var(--muted);font-size:12px}.metric-rows th{min-width:220px}
 
 .metrics-table{min-width:0;table-layout:fixed}.metrics-table th:first-child{width:50%}.metrics-table td{width:25%;overflow-wrap:anywhere}@media(max-width:600px){.metrics-table{font-size:12px}.metrics-table td,.metrics-table th{padding:10px 6px}.metrics-table th small,.metrics-table td small{font-size:10px}.metrics-table th:first-child{width:46%}.metrics-table td{width:27%}}
+
+select{font:inherit;max-width:100%;padding:10px;color:var(--ink);background:white;border:1px solid var(--muted)}
+#source-status{min-height:2em;font-weight:600}

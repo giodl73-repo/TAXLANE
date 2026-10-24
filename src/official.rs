@@ -148,3 +148,84 @@ mod tests {
         assert!(parse(&changed).is_err());
     }
 }
+
+/// Frozen-source selection; arbitrary official counts are never accepted here.
+pub fn source_segment(segment: &str) -> Result<String, String> {
+    let (label, unit, qualification) = match segment {
+        "appeals" => (
+            "U.S. Courts of Appeals",
+            "cases",
+            "Excludes the U.S. Court of Appeals for the Federal Circuit",
+        ),
+        "district_civil" => (
+            "U.S. District Courts: civil",
+            "cases",
+            "National federal district civil workload",
+        ),
+        "district_criminal_defendants" => (
+            "U.S. District Courts: criminal",
+            "defendants",
+            "Includes transfers; defendant workload is not unique people",
+        ),
+        "bankruptcy" => (
+            "U.S. Bankruptcy Courts",
+            "cases",
+            "National federal bankruptcy workload",
+        ),
+        _ => return Err("Select exactly one of the four frozen AOUSC segments".into()),
+    };
+    let rows = parse(include_str!(
+        "../fixtures/official/aousc-fjcs-2025-caseflow.tsv"
+    ))?;
+    let row = rows
+        .iter()
+        .find(|row| row.segment == segment)
+        .ok_or("Frozen segment missing")?;
+    let residual = adjustment(row);
+    let change = row.pending_end - row.pending_start;
+    Ok(format!(
+        r#"{{"schema":"tribunal.aousc-source.v1","source_id":"AOUSC-FJCS-2025-TOPLINES","evidence":"frozen official aggregate","segment":"{segment}","label":"{label}","unit":"{unit}","qualification":"{qualification}","period":"12 months ending 2025-03-31","pending_start_date":"2024-03-31","pending_end_date":"2025-03-31","pending_start":{},"filed":{},"terminated":{},"pending_end":{},"pending_change":{change},"reconciliation_residual":{residual},"residual_is_identified_error":false,"combined_total":null,"unobserved":{{"counsel_access":null,"victim_notice":null,"delay":null,"detention":null,"disparity":null,"safety":null,"rights_quality":null,"cost":null,"savings":null}},"authority":{{"individual_decision":false,"outcome":false,"recommendation":false,"savings":false,"allocation":false,"rate_change":false,"taxlane_admission":false}}}}"#,
+        row.pending_start, row.filed, row.terminated, row.pending_end
+    ))
+}
+
+#[cfg(test)]
+mod source_tests {
+    use super::*;
+    #[test]
+    fn each_signed_residual_uses_shared_native_reconciliation() {
+        for (segment, residual) in [
+            ("appeals", 315),
+            ("district_civil", 579),
+            ("district_criminal_defendants", -249),
+            ("bankruptcy", -91),
+        ] {
+            let result = source_segment(segment).unwrap();
+            assert!(result.contains(&format!("\"reconciliation_residual\":{residual}")));
+            assert!(result.contains("\"combined_total\":null"));
+            assert!(result.contains("\"rights_quality\":null"));
+            assert!(result.contains("\"taxlane_admission\":false"));
+            assert_eq!(
+                crate::browser::evaluate_tsv(&format!("aousc-source:{segment}")).unwrap(),
+                result
+            );
+        }
+    }
+    #[test]
+    fn query_cannot_supply_counts_people_or_mixed_unit_total() {
+        for segment in [
+            "",
+            "all",
+            "appeals\n",
+            "appeals:0",
+            "person_name",
+            "district_civil,bankruptcy",
+            "<script>",
+        ] {
+            assert!(source_segment(segment).is_err());
+        }
+        assert!(
+            crate::browser::evaluate_tsv(&format!("aousc-source:{}", "x".repeat(65_536))).is_err()
+        );
+    }
+}
