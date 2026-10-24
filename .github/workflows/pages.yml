@@ -1,4 +1,4 @@
-name: Household resource explorer
+name: SNAP and household resource explorers
 on:
   pull_request:
   push:
@@ -29,9 +29,13 @@ jobs:
           cargo test --locked --workspace --all-targets
           cargo clippy --locked --workspace --all-targets -- -D warnings
           cargo run --locked --quiet --bin lifeline -- analyze fixtures/cedar-benefit-path.tsv
+      - name: Install pinned source verifier
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r tools/requirements-source.txt
       - name: Build actual WASM
         timeout-minutes: 3
         run: |
+          cargo clippy --locked --lib --target wasm32-unknown-unknown -- -D warnings
           python tools/build-pages.py
       - name: Install locked browser test packages
         timeout-minutes: 3

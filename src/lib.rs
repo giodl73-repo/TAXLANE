@@ -1,6 +1,7 @@
 //! Shared aggregate benefit-path arithmetic used by the native CLI and browser.
 
 pub mod browser;
+pub mod official;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Step {

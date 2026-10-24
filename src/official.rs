@@ -181,3 +181,89 @@ mod tests {
         assert!(parse(&changed).is_err());
     }
 }
+
+fn year_json(row: &Year) -> String {
+    let residual = row.total_costs_thousand_dollars as i64
+        - row.benefits_thousand_dollars as i64
+        - row.other_costs_thousand_dollars as i64;
+    format!(
+        r#"{{"fiscal_year":{},"average_monthly_participation_thousands":{},"average_monthly_benefit_cents_per_person":{},"benefits_thousand_dollars":{},"other_costs_thousand_dollars":{},"total_costs_thousand_dollars":{},"accounting_residual_thousand_dollars":{residual}}}"#,
+        row.fiscal_year,
+        row.participation_thousands,
+        row.average_benefit_cents,
+        row.benefits_thousand_dollars,
+        row.other_costs_thousand_dollars,
+        row.total_costs_thousand_dollars
+    )
+}
+
+/// Closed selection over the existing frozen official fixture, never user counts.
+pub fn source_comparison(query: &str) -> Result<String, String> {
+    let (start_index, end_index) = match query {
+        "2024:2025" => (0, 1),
+        "2025:2024" => (1, 0),
+        "2024:2024" => (0, 0),
+        "2025:2025" => (1, 1),
+        _ => return Err("Select FY2024 or FY2025 for each comparison year".into()),
+    };
+    let rows = parse(include_str!(
+        "../fixtures/official/usda-fns-snap-2024-2025.tsv"
+    ))?;
+    let start = &rows[start_index];
+    let end = &rows[end_index];
+    let comparison = analyze(&[start.clone(), end.clone()]);
+    Ok(format!(
+        r#"{{"schema":"lifeline.snap-source.v1","source_id":"USDA-FNS-SNAP-ANNUAL-2025","source_data_as_of":"2026-07-10","evidence":"frozen official national aggregate","subject_to_revision":true,"price_basis":"nominal dollars by fiscal year","participation_basis":"average monthly participants in thousands; not annual unique people","benefit_basis":"average monthly benefit per person, in cents; not an entitlement","other_costs_basis":"Federal share of State administration, Nutrition Education, Employment and Training, and other Federal costs; not administration alone","ratio_rounding":"integer basis points truncated toward zero","start":{},"end":{},"comparison":{},"not_assessed":{{"eligible_population":null,"takeup":null,"household_adequacy":null,"notice":null,"appeal":null,"access":null,"efficiency":null,"causal_effect":null,"public_savings":null}},"authority":{{"eligibility_decision":false,"benefit_decision":false,"individual_decision":false,"recommendation":false,"savings":false,"allocation":false,"rate_change":false,"taxlane_admission":false}}}}"#,
+        year_json(start),
+        year_json(end),
+        baseline_json(&comparison)
+    ))
+}
+
+#[cfg(test)]
+mod source_tests {
+    use super::*;
+    #[test]
+    fn forward_reverse_and_same_year_share_native_arithmetic() {
+        for (query, change) in [
+            ("2024:2025", 673),
+            ("2025:2024", -673),
+            ("2024:2024", 0),
+            ("2025:2025", 0),
+        ] {
+            let result = source_comparison(query).unwrap();
+            assert!(result.contains(&format!("\"participation_change_thousands\":{change}")));
+            assert!(result.contains("\"takeup\":null"));
+            assert!(result.contains("\"taxlane_admission\":false"));
+            assert_eq!(
+                crate::browser::evaluate_tsv(&format!("snap-source:{query}")).unwrap(),
+                result
+            );
+        }
+    }
+    #[test]
+    fn preserves_source_rounding_residual_instead_of_forcing_identity() {
+        let result = source_comparison("2024:2025").unwrap();
+        assert!(result.contains("\"accounting_residual_thousand_dollars\":-10"));
+        assert!(result.contains("\"accounting_residual_thousand_dollars\":0"));
+        assert!(
+            result.contains("\"ratio_rounding\":\"integer basis points truncated toward zero\"")
+        );
+    }
+    #[test]
+    fn source_query_cannot_change_counts_or_infer_eligibility() {
+        for query in [
+            "",
+            "2026:2025",
+            "2024:2025:0",
+            "2024:2025\n",
+            "person_name",
+            "<script>",
+        ] {
+            assert!(source_comparison(query).is_err());
+        }
+        assert!(
+            crate::browser::evaluate_tsv(&format!("snap-source:{}", "x".repeat(65_536))).is_err()
+        );
+    }
+}

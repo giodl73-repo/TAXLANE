@@ -25,6 +25,9 @@ pub fn evaluate_tsv(input: &str) -> Result<String, String> {
     if input.len() > MAX_INPUT_BYTES {
         return Err("Use at most 64 KiB of aggregate example rows".into());
     }
+    if let Some(query) = input.strip_prefix("snap-source:") {
+        return crate::official::source_comparison(query);
+    }
     let lines: Vec<_> = input
         .lines()
         .filter(|line| !line.is_empty() && !line.starts_with('#'))
@@ -62,7 +65,10 @@ pub fn evaluate_tsv(input: &str) -> Result<String, String> {
 
 pub fn response(input: &str) -> String {
     match evaluate_tsv(input) {
-        Ok(result) => format!("{{\"ok\":true,\"result\":{result}}}"),
+        Ok(result) => format!(
+            "{{\"ok\":true,\"canonical\":{},\"result\":{result}}}",
+            quote(&result)
+        ),
         Err(error) => format!("{{\"ok\":false,\"error\":{}}}", quote(&error)),
     }
 }

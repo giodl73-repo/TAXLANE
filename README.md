@@ -1,5 +1,14 @@
 # LIFELINE
 
+Try the [official SNAP comparison](https://giodl73-repo.github.io/LIFELINE/#snap-source):
+compare frozen FY2024/FY2025 national monthly participation/benefits and annual
+nominal costs in either direction or against the same year. Shared Rust keeps
+source rounding residuals, revision labels, distinct cost categories and unknown
+eligibility/take-up/adequacy visible. Original PDF, SHA-256 and verified derived
+rows ship with Pages. Run `python tools/snap_source.py` after installing the
+hash-pinned build-only `tools/requirements-source.txt`. No eligibility or benefit
+decision, savings, recommendation or fiscal admission follows.
+
 Try the [live household resource explorer](https://giodl73-repo.github.io/LIFELINE/):
 edit synthetic aggregate earnings/benefit rows, inspect
 resource cliffs, retain separate rights/access measures and download results.

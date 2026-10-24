@@ -2,7 +2,7 @@ use std::env;
 use std::fs;
 use std::process::ExitCode;
 
-mod official;
+use lifeline::official;
 
 use lifeline::{analysis_json, analyze, held_pack_json, parse};
 
@@ -14,6 +14,9 @@ fn run(args: &[String]) -> Result<String, String> {
         );
     };
     let input = fs::read_to_string(path).map_err(|error| format!("{path}: {error}"))?;
+    if command == "browser" {
+        return lifeline::browser::evaluate_tsv(&input);
+    }
     if !input.contains("# source_id=") || !input.contains("# evidence_label=") {
         return Err("fixture must declare source_id and evidence_label".into());
     }

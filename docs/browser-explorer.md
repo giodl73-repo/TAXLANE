@@ -64,3 +64,15 @@ its first deployment; a successful local build is not a live-release receipt.
 
 The first exact-main build/deploy and live-browser receipts are recorded in
 the [local wave](../context/waves/2026-10-23-browser-path/README.md).
+
+## Frozen official comparison follow-through
+
+WP-WEB-002 adds a separate national SNAP comparison. Its four closed year pairs
+use the existing official native parser and analysis in shared Rust. Build-time
+`python tools/snap_source.py` verifies the original July 10, 2026 PDF hash and
+FY2024/FY2025 rows using pinned pypdf 6.11.0 (layout extraction, exact Decimal
+conversion). No PDF parser is shipped to the browser. Install with
+`python -m pip install --require-hashes --only-binary=:all: -r tools/requirements-source.txt`.
+The existing synthetic path's behavior and original four browser cases remain.
+Monthly participation/benefit averages and annual nominal costs are not a
+household resource path, eligibility rule, service outcome or savings estimate.
