@@ -6,3 +6,5 @@
 
 select{font:inherit;max-width:100%;padding:10px;color:var(--ink);background:white;border:1px solid var(--muted)}
 #source-status{min-height:2em;font-weight:600}
+
+#source-results table{min-width:0;table-layout:fixed}#source-results th,#source-results td{width:50%;overflow-wrap:anywhere}
