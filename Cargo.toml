@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/anchor-review", "crates/anchor-service-slice", "crates/anchor-adequacy-slice", "crates/anchor-program"]
+members = ["crates/anchor-review", "crates/anchor-service-slice", "crates/anchor-adequacy-slice", "crates/anchor-program", "crates/anchor-web"]
 default-members = ["crates/anchor-review", "crates/anchor-service-slice", "crates/anchor-adequacy-slice", "crates/anchor-program"]
 resolver = "3"
 

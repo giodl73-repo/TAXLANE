@@ -42,6 +42,21 @@ for the public promise it cannot prove.
 
 ## What works today
 
+[Open the synthetic browser comparison](https://giodl73-repo.github.io/ANCHOR/)
+to compare all eleven service facets and six adequacy facets across three
+fictional cohorts. Edit aggregate examples, try missing evidence, and download
+the results. The same Rust cores execute locally as WebAssembly in a worker;
+inputs are neither uploaded nor stored. The two examples are distinct synthetic
+demonstrations, not linked records or individual benefit estimates.
+
+Browser verification: `npm ci`, `npx playwright install chromium`, then
+`python tools/build-pages.py` and `npm test`. Install the WASM target and
+`wasm-bindgen-cli` **0.2.127** first; the workflow uses a checksum-pinned upstream
+binary. Native verification remains `cargo fmt --all --check`,
+`cargo test --locked --workspace --all-targets`, and
+`cargo clippy --locked --workspace --all-targets -- -D warnings`.
+See [WP-WEB-001](docs/vtrace/WP_WEB_001.md) for scope and release evidence.
+
 ANCHOR now provides twelve executable, bounded semantic features:
 
 - a fictional cohort service-path assessment covering notice, claims,

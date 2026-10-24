@@ -25,4 +25,7 @@ definition-normalized peers, and a held non-admitted Taxlane candidate. These
 slices do not complete or waive the canonical source-spine work packages
 below. No general public corpus, person record, official policy recommendation,
 benefit change, realized savings claim, Taxlane admission, allocation, rate
-change, or public release.
+change, or official release authority. WP-WEB-001 separately permits software
+publication of the synthetic SEM-001/002 browser comparison, with local-only
+computation and explicit research boundaries. It confers none of the held
+corpus, policy, fiscal, admission, allocation, or rate authorities.
