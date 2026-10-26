@@ -2,8 +2,6 @@ use std::env;
 use std::fs;
 use std::process::ExitCode;
 
-mod official;
-
 use covenant::*;
 
 fn run(args: &[String]) -> Result<String, String> {

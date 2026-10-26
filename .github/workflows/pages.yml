@@ -1,4 +1,4 @@
-name: COVENANT synthetic comparison
+name: COVENANT obligation and continuity workbenches
 on:
   pull_request:
   push:
@@ -30,6 +30,9 @@ jobs:
           cargo test --locked --workspace --all-targets
           cargo clippy --locked --workspace --all-targets -- -D warnings
           cargo run --locked --quiet -- analyze fixtures/cedar-veteran-continuity.tsv
+      - name: Install pinned source verifier
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r tools/requirements-source.txt
       - name: Build actual WASM
         timeout-minutes: 3
         run: |

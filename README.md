@@ -13,6 +13,23 @@ safety independently. Repo-local review roles make the workflow AI-first:
 repeated critique becomes replayable product behavior rather than a one-time
 assessment.
 
+## Inspect frozen VBA obligations
+
+[Open the FY2025 source explorer](https://giodl73-repo.github.io/COVENANT/#abr-source).
+Select any of six program categories and reconcile selected/unselected amounts
+to $225,541 million. Shared Rust keeps the full source denominator, truncated
+shares, empty-selection state and unknown service outcomes visible. These are
+obligations, not cash outlays or total VA spending. Insurance and home loans
+retain the source's footnotes. Original report SHA-256 matches the historical
+fixture. Pages ships a labelled page-7 preview and links the full 12.6 MB report
+at the exact released repository commit. No clinical, claims, eligibility or
+fiscal authority follows. See [WP-WEB-002](docs/vtrace/WP_WEB_002.md).
+
+Install the hash-pinned build-only PDF verifier with
+`python -m pip install --require-hashes --only-binary=:all: -r tools/requirements-source.txt`.
+Run `python tools/abr_source.py` offline to verify original/preview hashes, six
+amounts, total, FY/page and the three source footnotes.
+
 ## Browser comparison
 
 [Open the editable synthetic workbench](https://giodl73-repo.github.io/COVENANT/).
@@ -91,7 +108,7 @@ For the full executable sequence, see the
 | Surface | Concrete evidence | What it does not establish |
 |---|---|---|
 | Cedar continuity screen | 10,000 synthetic referrals become 6,800 outcomes | VA performance or individual need |
-| VA program scale | FY2025 VBA benefits reconcile to $225.541B across six categories | Service quality, continuity, or savings |
+| VA program scale | FY2025 VBA program obligations reconcile to $225.541B across six categories | Service quality, continuity, or savings |
 | H.R. 2137 candidate | $173M service cost plus a -$145M pension/Medicaid interaction produces a $28M official net cost | Enactment, implementation, or efficiency |
 | Current claims and appeals baseline | 600,878 pending rating claims, 83.62% accuracy, and 212/260/870-day appeal paths | A bill effect or a matched rural cohort |
 | Synthetic semantic program | Scenarios, realization, accounting, alternatives, incidence, delivery, adaptation, and a held handoff | Candidate selection or public authority |

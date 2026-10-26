@@ -5,3 +5,5 @@ VA-VBA-CLAIMS-2026-07-27	Veterans Benefits Administration	2026-07-27	https://www
 VA-BVA-AMA-WAITS-2026-03-31	Board of Veterans Appeals	2026-03-31	https://department.va.gov/board-of-veterans-appeals/decision-wait-times/veteran-choices-for-type-of-board-appeal-influences-wait-times/	docket-specific average days pending for veteran and dependent AMA appeals	wait depends on review choice and is not a completion-time distribution or candidate effect
 VA-ORH-RURAL-FY2025	VHA Office of Rural Health	FY2025	https://www.ruralhealth.va.gov/aboutus/rural-veterans.asp	rural and highly rural VHA enrollment context	VHA enrollment is not a matched VBA claims or appeals cohort
 GOVINFO-HR2137-REPORTED-2026-05-04	U.S. Government Publishing Office	formally reported in House 2026-05-04; checked 2026-07-31	https://www.govinfo.gov/app/details/BILLS-119hr2137rh	reported bill version H. Rept. 119-633 and current legislative-stage custody	formal House reporting is not chamber passage enactment appropriation implementation or observed effect
+
+# Original/preview custody: data/abr/custody.json; offline seven-value/footnote verification: python tools/abr_source.py

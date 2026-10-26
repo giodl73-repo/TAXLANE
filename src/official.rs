@@ -144,3 +144,107 @@ mod tests {
         assert_eq!(result.reconciliation_difference_millions, 41);
     }
 }
+
+/// Select a subset of frozen official rows; no externally supplied amounts.
+pub fn source_selection(query: &str) -> Result<String, String> {
+    let fixture = include_str!("../fixtures/official/va-vba-abr-2025-program-scale.tsv");
+    let rows = parse(fixture)?;
+    let published = metadata_number(fixture, "published_total_millions")?;
+    let baseline = analyze(&rows, published);
+    if baseline.reconciliation_difference_millions != 0 {
+        return Err("Frozen VBA program total does not reconcile".into());
+    }
+    let ids: Vec<_> = if query.is_empty() {
+        Vec::new()
+    } else {
+        query.split(',').collect()
+    };
+    if ids.len() > 6 {
+        return Err("Select at most six unique frozen program IDs".into());
+    }
+    let mut seen = std::collections::BTreeSet::new();
+    for id in &ids {
+        if !rows.iter().any(|row| row.name == *id) || !seen.insert(*id) {
+            return Err("Select only unique IDs from the six frozen VBA categories".into());
+        }
+    }
+    let selected: u64 = rows
+        .iter()
+        .filter(|row| seen.contains(row.name.as_str()))
+        .map(|row| row.obligations_millions)
+        .sum();
+    let unselected = published - selected;
+    let share = selected * 10_000 / published;
+    let source_rows = rows
+        .iter()
+        .map(|row| {
+            format!(
+                r#"{{"program":"{}","obligations_millions":{},"share_bps":{},"selected":{}}}"#,
+                row.name,
+                row.obligations_millions,
+                row.obligations_millions * 10_000 / published,
+                seen.contains(row.name.as_str())
+            )
+        })
+        .collect::<Vec<_>>()
+        .join(",");
+    Ok(format!(
+        r#"{{"schema":"covenant.abr-source.v1","source_id":"VA-VBA-ABR-2025","evidence":"frozen official aggregate","fiscal_year":2025,"price_basis":"FY2025 nominal dollars","unit":"millions of dollars obligated","cash_outlays":false,"source_page":7,"insurance_scope":"VI&I only","home_loan_scope":"Housing, Liquidating and NADL","table_basis_changed_in":2023,"ratio_rounding":"integer basis points truncated down; full published total denominator","source_baseline":{},"rows":[{source_rows}],"selection":{{"programs":{},"obligations_millions":{selected},"unselected_obligations_millions":{unselected},"share_bps":{share},"empty":{}}},"unobserved":{{"continuity":null,"wait":null,"accuracy":null,"appeals":null,"rural_access":null,"clinical_safety":null,"need":null,"caregiver_burden":null,"public_savings":null}},"authority":{{"clinical_decision":false,"claims_adjudication":false,"eligibility_decision":false,"policy_recommendation":false,"individual_decision":false,"savings":false,"allocation":false,"rate_change":false,"taxlane_admission":false}}}}"#,
+        baseline_json(&baseline),
+        ids.len(),
+        ids.is_empty()
+    ))
+}
+
+#[cfg(test)]
+mod source_tests {
+    use super::*;
+    #[test]
+    fn subset_and_empty_keep_full_source_denominator_and_unknown_outcomes() {
+        for (query, amount, share) in [
+            ("compensation", 199_720, 8855),
+            ("education,insurance", 14_188, 629),
+            ("", 0, 0),
+        ] {
+            let result = source_selection(query).unwrap();
+            assert!(result.contains(&format!(
+                "\"obligations_millions\":{amount},\"unselected_obligations_millions\":{}",
+                225_541 - amount
+            )));
+            assert!(result.contains(&format!("\"share_bps\":{share},\"empty\":")));
+            assert!(result.contains("\"clinical_safety\":null"));
+            assert!(result.contains("\"taxlane_admission\":false"));
+            assert_eq!(
+                crate::browser::evaluate_tsv(&format!("abr-source:{query}")).unwrap(),
+                result
+            );
+        }
+    }
+    #[test]
+    fn full_selection_reconciles_and_is_order_independent() {
+        let a="compensation,pension_and_burial,education,insurance,home_loan_guaranty,veteran_readiness_and_employment";
+        let b = a.split(',').rev().collect::<Vec<_>>().join(",");
+        assert_eq!(source_selection(a), source_selection(&b));
+        assert!(source_selection(a)
+            .unwrap()
+            .contains("\"share_bps\":10000,\"empty\":false"));
+        assert!(source_selection("").unwrap().contains("\"empty\":true"));
+    }
+    #[test]
+    fn source_query_rejects_unknown_duplicate_unsafe_and_oversized_content() {
+        for query in [
+            "all",
+            "compensation,compensation",
+            "compensation\n",
+            "insurance:0",
+            "person_name",
+            "<script>",
+            ",",
+        ] {
+            assert!(source_selection(query).is_err());
+        }
+        assert!(
+            crate::browser::evaluate_tsv(&format!("abr-source:{}", "x".repeat(65_536))).is_err()
+        );
+    }
+}
