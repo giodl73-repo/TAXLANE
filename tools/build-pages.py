@@ -2,6 +2,7 @@
 import json
 import shutil
 import subprocess
+import hashlib
 from abr_source import verify
 from pathlib import Path
 
@@ -37,11 +38,14 @@ def main():
     for file in ['custody.json','page-7.png','SOURCE-NOTICE.txt']:
         shutil.copy2(ROOT/'data/abr'/file,dest/'abr'/file)
     shutil.copy2(ROOT/'fixtures/official/va-vba-abr-2025-program-scale.tsv',dest/'abr/programs.tsv')
+    original_name='2025-abr-'+hashlib.sha256((ROOT/'data/abr/2025-abr.pdf').read_bytes()).hexdigest()[:12]+'.pdf'
+    shutil.copy2(ROOT/'data/abr/2025-abr.pdf',dest/'abr'/original_name)
     shutil.copy2(ROOT/'LICENSE',dest/'LICENSE')
-    provenance={'commit':output('git','rev-parse','HEAD').strip(),'dirty':bool(output('git','status','--porcelain').strip()),'rust':output('rustc','--version').strip(),'source':f'https://github.com/giodl73-repo/{brand}','synthetic_task':True,'official_source':'VA-VBA-ABR-2025','source_custody':'abr/custody.json','original_report_url':f'https://raw.githubusercontent.com/giodl73-repo/{brand}/'+output('git','rev-parse','HEAD').strip()+'/data/abr/2025-abr.pdf','runtime_dependencies_added':[]}
+    provenance={'commit':output('git','rev-parse','HEAD').strip(),'dirty':bool(output('git','status','--porcelain').strip()),'rust':output('rustc','--version').strip(),'source':f'https://github.com/giodl73-repo/{brand}','synthetic_task':True,'official_source':'VA-VBA-ABR-2025','source_custody':'abr/custody.json','original_report_url':f'https://giodl73-repo.github.io/{brand}/abr/{original_name}','runtime_dependencies_added':[]}
     (dest/'provenance.json').write_text(json.dumps(provenance,indent=2),encoding='utf-8');(dest/'.nojekyll').touch()
     size=sum(p.stat().st_size for p in dest.rglob('*') if p.is_file())
-    if size>=5_000_000:raise ValueError('Browser artifact exceeds 5 MB')
-    print(f'{brand} Pages: {size:,} bytes')
+    original_bytes=(dest/'abr'/original_name).stat().st_size
+    if size-original_bytes>=5_000_000 or original_bytes>=15_000_000 or size>=20_000_000:raise ValueError('Interactive/original/complete artifact exceeds separate 5/15/20 MB budgets')
+    print(f'{brand} Pages: {size:,} bytes; interactive {size-original_bytes:,}; optional original {original_bytes:,}')
 
 if __name__=='__main__':main()

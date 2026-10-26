@@ -21,8 +21,10 @@ to $225,541 million. Shared Rust keeps the full source denominator, truncated
 shares, empty-selection state and unknown service outcomes visible. These are
 obligations, not cash outlays or total VA spending. Insurance and home loans
 retain the source's footnotes. Original report SHA-256 matches the historical
-fixture. Pages ships a labelled page-7 preview and links the full 12.6 MB report
-at the exact released repository commit. No clinical, claims, eligibility or
+fixture. Pages ships a labelled page-7 preview and the full public VA report as an
+optional 12.6 MB content-addressed download. The repository remains private.
+Interactive files stay below 5 MB; optional original and total artifact have
+separate 15 MB and 20 MB caps. No clinical, claims, eligibility or
 fiscal authority follows. See [WP-WEB-002](docs/vtrace/WP_WEB_002.md).
 
 Install the hash-pinned build-only PDF verifier with

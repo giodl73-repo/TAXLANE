@@ -88,3 +88,26 @@ commands and synthetic continuity/floors remain independent.
 Hosted PR/default deployment, exact live artifacts, original full-report hash
 at released source commit, and Veterans keyboard roundtrip remain separate
 release checks before TRACKER snapshot.
+
+## Accepted delivery correction before follow-up implementation
+
+2026-10-26: Live original-report retrieval returned anonymous HTTP 404. The
+repository is private; the earlier assumption of public source was incorrect.
+Keep repository privacy unchanged. This successor changes only public-source
+report delivery: copy the already-public VA report into Pages as an optional,
+content-addressed PDF download, with its historical SHA-256 in custody. Include
+it in exact-artifact verification. No private Rust source is newly published.
+
+Budget separately: interactive files excluding this optional original <5 MB;
+original PDF <15 MB; complete Pages artifact <20 MB. The report is fetched only
+when requested; the initial task keeps its small bundle and labelled preview.
+Update provenance/link/notes and browser checks to require anonymous HTTP 200,
+size and original hash. Re-run all hosted/browser gates and live artifact checks.
+
+Implementing-agent role-lens acceptance: citation/scope/privacy pass this public
+VA document-only correction without repository-visibility or private-source
+publication. Numeracy and clinical/rights/authority dispositions are unchanged.
+The broken source link blocks release closure until corrected and verified.
+No user permission is required for this correction within the authorized public
+source/browser task. This revision supersedes earlier public-repository-link
+and whole-artifact 5 MB statements; initial interactive budget remains 5 MB.

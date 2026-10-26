@@ -7,9 +7,11 @@ rights or imply VA endorsement. COVENANT software licenses remain separate.
 
 page-7.png is a labelled rendering of original PDF page 7, not a replacement
 report or modified financial table. Original/preview SHA-256 values are separate.
-The full report is 12.6 MB and stays in repository source; the browser links its
-exact release commit. Pages keeps the interactive bundle below 5 MB by shipping
-only the preview, custody and verified aggregate fixture.
+The repository remains private. The full 12.6 MB public VA report is included
+in Pages as an optional content-addressed download, alongside the preview and
+custody. It is excluded from the <5 MB interactive bundle budget; the original
+PDF is capped at 15 MB and the complete Pages artifact at 20 MB. No private
+Rust source is newly published.
 
 Obligations are legally binding commitments, not outlays. Table basis changed
 in 2023. Insurance includes VI&I only; Home Loan Guaranty includes Housing,

@@ -40,3 +40,8 @@ commands and synthetic continuity/floors remain independent.
 Hosted PR/default deployment, exact live artifacts, original full-report hash
 at released source commit, and Veterans keyboard roundtrip remain separate
 release checks before TRACKER snapshot.
+
+Release correction: original report link failed anonymously because the repo
+is private. WP-WEB-002 successor accepts the public VA PDF as an optional,
+content-addressed Pages download under separate interactive/original/total
+budgets. Repository visibility remains unchanged; all gates re-run.

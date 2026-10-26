@@ -16,5 +16,5 @@
   "insurance_scope": "Veterans Insurance and Indemnities (VI&I) only",
   "home_loan_scope": "Housing, Liquidating and Native American Direct Loan (NADL)",
   "reporting_basis_change": "table changed from outlays to obligations in 2023",
-  "artifact_boundary": "Full original PDF is linked at exact released repository commit; Pages ships preview, custody and verified fixture"
+  "artifact_boundary": "Optional original PDF is included in the Pages artifact under a content-addressed filename; interactive <5 MB, original <15 MB, total <20 MB. Repository remains private."
 }
