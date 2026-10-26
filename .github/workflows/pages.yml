@@ -1,4 +1,4 @@
-name: Synthetic cohort workbench
+name: SSA and cohort workbenches
 on:
   pull_request:
   push:

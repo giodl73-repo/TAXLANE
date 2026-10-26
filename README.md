@@ -40,6 +40,22 @@ research result cannot allocate spending or set a tax rate.
 The transferable principle is simple: never let one healthy aggregate stand in
 for the public promise it cannot prove.
 
+## Inspect the official scale
+
+[Open the frozen SSA explorer](https://giodl73-repo.github.io/ANCHOR/#ssa-source).
+Select December 2024 beneficiaries, annual 2024 payments/administration, or
+December average monthly benefits. Shared native Rust replays the admitted
+SEM-003 mini-corpus without turning national scale into cohort adequacy,
+service quality, solvency, individual benefits or savings. Source rounding,
+derived administration ratio and distinct time bases stay visible.
+
+Original SSA HTML response bytes (plain-text download), SHA-256 custody, source
+notice and the existing admitted fixture ship with Pages. The offline
+`python tools/ssa_source.py` verifier checks eight quantities and period labels.
+The page certification date is April 1, 2026; the legacy fixture's March 30
+publication date is not independently verified by this page. Native `current`
+means admitted, not current-day freshness. See [WP-WEB-002](docs/vtrace/WP_WEB_002.md).
+
 ## What works today
 
 [Open the synthetic browser comparison](https://giodl73-repo.github.io/ANCHOR/)
@@ -214,15 +230,16 @@ rights, numeracy, citation, editorial, and stakeholder roles. Missing or stale
 evidence is held, never converted to zero. Dissent and null results remain
 visible.
 
-The repository pins Rust 1.95.0 and uses no third-party Rust dependencies.
+The repository pins Rust 1.95.0. Native assessment crates use no third-party
+Rust dependencies; the browser adapter uses pinned wasm-bindgen 0.2.127.
 
 ```powershell
 cargo +1.95.0 test --locked --offline --workspace --all-targets
 ```
 
-Expected result on this branch: **43 passed, 0 failed**—12 review-kernel tests,
-5 tests for each of the first two product slices, and 21 tests for SEM-003
-through SEM-012.
+Expected result on this branch: **48 passed, 0 failed**—12 review-kernel tests,
+5 tests for each of the first two product slices, 23 tests for SEM-003 through
+SEM-012 including source queries, and 3 browser-adapter tests.
 
 ## What remains
 

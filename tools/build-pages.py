@@ -2,6 +2,7 @@
 import json
 import shutil
 import subprocess
+from ssa_source import verify
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,6 +13,7 @@ def output(*args):
 
 
 def main():
+    verify()
     version = output("wasm-bindgen", "--version").strip()
     if version != "wasm-bindgen 0.2.127":
         raise ValueError(f"Unexpected binding generator: {version}")
@@ -26,6 +28,14 @@ def main():
     cache = ROOT / ".cache"
     cache.mkdir(exist_ok=True)
     (cache / "native-results.json").write_text(json.dumps(reference), encoding="utf-8")
+    source_refs=[]
+    for view in ['beneficiaries','payments','monthly-benefits']:
+        query='ssa-source:'+view
+        path=cache/'source-query.txt';path.write_bytes(query.encode())
+        source_refs.append({'input':query,'canonical':output('cargo','run','--locked','--quiet','-p','anchor-program','--','ssa-source',str(path))})
+    (cache/'source-results.json').write_text(json.dumps(source_refs),encoding='utf-8')
+    shutil.copytree(ROOT/'data/ssa',dest/'ssa',dirs_exist_ok=True)
+    shutil.copy2(ROOT/'fixtures/public/ssa-2025-highlights.fixture',dest/'ssa/admitted.fixture')
     subprocess.run(["cargo", "build", "--locked", "--release", "--target", "wasm32-unknown-unknown", "-p", "anchor-web"], cwd=ROOT, check=True)
     metadata = json.loads(output("cargo", "metadata", "--no-deps", "--format-version", "1"))
     wasm = Path(metadata["target_directory"]) / "wasm32-unknown-unknown/release/anchor_web.wasm"
@@ -41,7 +51,7 @@ def main():
         "commit": output("git", "rev-parse", "HEAD").strip(),
         "dirty": bool(output("git", "status", "--porcelain").strip()),
         "rust": output("rustc", "--version").strip(), "bindings": version,
-        "source": "https://github.com/giodl73-repo/ANCHOR", "synthetic": True,
+        "source": "https://github.com/giodl73-repo/ANCHOR", "synthetic_task": True, "official_source": "ssa-annual-statistical-supplement-2025-highlights", "source_custody": "ssa/custody.json",
     }
     (dest / "provenance.json").write_text(json.dumps(provenance, indent=2), encoding="utf-8")
     (dest / ".nojekyll").touch()

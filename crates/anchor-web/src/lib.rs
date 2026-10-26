@@ -62,3 +62,32 @@ mod tests {
         assert!(assess_adequacy(&format!("{ADEQUACY}\nperson_name=example")).is_err());
     }
 }
+
+/// Returns the frozen SSA explorer's unchanged native canonical JSON.
+///
+/// # Errors
+/// Rejects unrecognized or oversized closed source queries.
+#[cfg_attr(target_arch = "wasm32", wasm_bindgen)]
+pub fn explore_source(input: &str) -> Result<String, String> {
+    anchor_program::sem003::explore(input)
+}
+
+#[cfg(test)]
+mod source_adapter_tests {
+    use super::*;
+    #[test]
+    fn source_adapter_is_native_and_rejects_unknown_or_oversized_queries() {
+        for query in [
+            "ssa-source:beneficiaries",
+            "ssa-source:payments",
+            "ssa-source:monthly-benefits",
+        ] {
+            assert_eq!(
+                explore_source(query),
+                anchor_program::sem003::explore(query)
+            );
+        }
+        assert!(explore_source("person_name=example").is_err());
+        assert!(explore_source(&"x".repeat(65_537)).is_err());
+    }
+}

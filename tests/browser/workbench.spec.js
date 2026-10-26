@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 
 async function ready(page) {
   await page.goto('/ANCHOR/');
-  await expect(page.getByRole('status')).toContainText('Comparison ready');
+  await expect(page.locator('#status')).toContainText('Comparison ready');
 }
 
 test('executing WASM returns byte-identical native JSON for both fixtures',async({page})=>{
@@ -32,7 +32,7 @@ test('executing WASM returns byte-identical native JSON for both fixtures',async
 test('held/null evidence stays visible, download retains it, edits clear stale results',async({page})=>{
   await ready(page);
   await page.getByRole('button',{name:'Try missing evidence'}).click();
-  await expect(page.getByRole('status')).toContainText('Comparison ready');
+  await expect(page.locator('#status')).toContainText('Comparison ready');
   await expect(page.locator('#service-rows')).toContainText('No observation');
   await expect(page.locator('#service-rows')).toContainText('Evidence: stale');
   await expect(page.locator('#distribution-rows tr').first()).toContainText('25,000');
@@ -45,9 +45,9 @@ test('held/null evidence stays visible, download retains it, edits clear stale r
   await expect(page.locator('#results')).toBeHidden();
   await expect(page.locator('#download')).toBeDisabled();
   await page.getByRole('button',{name:'Compare examples'}).click();
-  await expect(page.getByRole('status')).toContainText('Cannot compare');
+  await expect(page.locator('#status')).toContainText('Cannot compare');
   await page.getByRole('button',{name:'Reset examples'}).click();
-  await expect(page.getByRole('status')).toContainText('Comparison ready');
+  await expect(page.locator('#status')).toContainText('Comparison ready');
 });
 
 test('service-only adequacy changes and oversized input fail without old results',async({page})=>{
@@ -56,11 +56,11 @@ test('service-only adequacy changes and oversized input fail without old results
   const original=await page.locator('#adequacy-input').inputValue();
   await page.locator('#adequacy-input').fill(original.replace('service_only.poverty-protection=current:8500','service_only.poverty-protection=current:9000'));
   await page.getByRole('button',{name:'Compare examples'}).click();
-  await expect(page.getByRole('status')).toContainText('service-only comparator changed adequacy');
+  await expect(page.locator('#status')).toContainText('service-only comparator changed adequacy');
   await expect(page.locator('#results')).toBeHidden();
   await page.locator('#adequacy-input').fill('x'.repeat(65537));
   await page.getByRole('button',{name:'Compare examples'}).click();
-  await expect(page.getByRole('status')).toContainText('exceeds 64 KiB');
+  await expect(page.locator('#status')).toContainText('exceeds 64 KiB');
 });
 
 test('valid edited service evidence changes Rust results while adequacy stays separate',async({page})=>{
@@ -69,7 +69,7 @@ test('valid edited service evidence changes Rust results while adequacy stays se
   const original=await page.locator('#service-input').inputValue();
   await page.locator('#service-input').fill(original.replace('baseline.disability.accommodation_bps=current:7000','baseline.disability.accommodation_bps=current:9000'));
   await page.getByRole('button',{name:'Compare examples'}).click();
-  await expect(page.getByRole('status')).toContainText('Comparison ready');
+  await expect(page.locator('#status')).toContainText('Comparison ready');
   await expect(page.locator('#service-summary')).toContainText('8 facets improved');
   await expect(page.locator('#adequacy-summary')).toContainText('0 adequacy observations changed');
 });
@@ -77,8 +77,8 @@ test('valid edited service evidence changes Rust results while adequacy stays se
 test('loading and worker failure are explicit',async({page})=>{
   await page.route('**/*.wasm',async route=>{await new Promise(resolve=>setTimeout(resolve,400));await route.abort();});
   await page.goto('/ANCHOR/');
-  await expect(page.getByRole('status')).toContainText('Loading Rust');
-  await expect(page.getByRole('status')).toContainText('Unable to load Rust WebAssembly');
+  await expect(page.locator('#status')).toContainText('Loading Rust');
+  await expect(page.locator('#status')).toContainText('Unable to load Rust WebAssembly');
   await expect(page.locator('#results')).toBeHidden();
   await expect(page.locator('#compare')).toBeDisabled();
 });
@@ -88,7 +88,7 @@ test('keyboard, narrow screen, source and artifact links under project prefix',a
   await page.setViewportSize({width:390,height:844});
   await ready(page);
   await page.locator('#compare').focus();await page.keyboard.press('Tab');await expect(page.locator('#reset')).toBeFocused();await page.keyboard.press('Enter');
-  await expect(page.getByRole('status')).toContainText('Comparison ready');
+  await expect(page.locator('#status')).toContainText('Comparison ready');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   for(const path of ['pkg/anchor_web_bg.wasm','provenance.json','LICENSE','THIRD-PARTY-LICENSES.txt','cohort-service-path.fixture','cohort-adequacy-distribution.fixture']) {
     expect((await page.request.get(`/ANCHOR/${path}`)).ok()).toBe(true);

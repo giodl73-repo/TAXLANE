@@ -118,6 +118,7 @@ impl Document {
 pub fn run(delivery: &str, input: &str) -> Result<String, String> {
     match delivery {
         "sem-003" => sem003::run(input),
+        "ssa-source" => sem003::explore(input),
         "sem-004" => sem004::run(input),
         "sem-005" => sem005::run(input),
         "sem-006" => sem006::run(input),

@@ -1,0 +1,16 @@
+{
+  "source_id": "ssa-annual-statistical-supplement-2025-highlights",
+  "url": "https://www.ssa.gov/policy/docs/statcomps/supplement/2025/highlights.html",
+  "captured_at": "2026-10-26T14:30:41.735781+00:00",
+  "capture_method": "Chromium successful HTTP 200 response body; plain urllib HTTP returned 403",
+  "sha256": "4244a45d5a3739864f025e14ec822050f3d5dd5f86a0036d68f0eb5a3947266b",
+  "bytes": 22717,
+  "data_period": "December 2024 stocks/monthly averages; calendar-year 2024 payments and administration",
+  "source_page_certified": "2026-04-01",
+  "legacy_fixture_publication_date": "2026-03-30",
+  "legacy_date_verified_as_publication": false,
+  "rounding": "Source beneficiary counts in millions to one decimal; payment/admin billions to one decimal; monthly benefits whole dollars",
+  "fixture": "fixtures/public/ssa-2025-highlights.fixture",
+  "extraction": "HTMLParser closed sections and Decimal exact unit conversion; eight numeric quantities",
+  "scope": "Frozen historical source; native current evidence label is admission status, not current-day freshness"
+}

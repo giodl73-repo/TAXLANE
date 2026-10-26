@@ -560,3 +560,10 @@ physical baseline, allocates all fixed logical components and interfaces, and
 declares an exhaustive deny-by-default dependency policy. It intentionally
 stops before manifests, directories, packages, APIs, tests, generators,
 work-package execution, release, or repository actions.
+
+## WP-WEB-002 delivery edge
+
+The accepted frozen SSA browser package adds the internal anchor-web ->
+anchor-program edge solely to replay SEM-003 source selection. No cross-repo
+Rust dependency, admission contract, reusable policy engine or canonical
+source-spine hold is introduced or advanced. Existing native semantics remain.

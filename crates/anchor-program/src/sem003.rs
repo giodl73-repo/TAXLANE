@@ -111,3 +111,74 @@ mod tests {
         assert!(first.contains("\"taxlane_action\":false"));
     }
 }
+
+/// Selects a frozen source view without admitting user-provided aggregate values.
+///
+/// # Errors
+/// Rejects oversized or unknown queries; preserves the native admission errors.
+pub fn explore(query: &str) -> Result<String, String> {
+    if query.len() > 65_536 {
+        return Err("Source query exceeds 64 KiB".into());
+    }
+    let view = match query {
+        "ssa-source:beneficiaries" => "beneficiaries",
+        "ssa-source:payments" => "payments",
+        "ssa-source:monthly-benefits" => "monthly-benefits",
+        _ => return Err("Select one of the three frozen SSA views".into()),
+    };
+    let fixture = include_str!("../../../fixtures/public/ssa-2025-highlights.fixture");
+    let native = run(fixture)?;
+    let doc = Document::parse(fixture)?;
+    let oasi = doc.u64("oasi_admin_millions")?;
+    let di = doc.u64("di_admin_millions")?;
+    Ok(format!(
+        concat!(
+            "{{\"schema\":\"anchor.ssa-source.v1\",\"view\":\"{view}\",",
+            "\"evidence\":\"frozen official aggregate\",\"snapshot_period\":\"December 2024\",",
+            "\"annual_period\":\"calendar year 2024\",\"source_page_certified\":\"2026-04-01\",",
+            "\"legacy_metadata_note\":\"native publication_date 2026-03-30 is not verified by this page; native current means admitted, not current-day data\",",
+            "\"rounding\":\"source counts in millions and annual dollar billions to one decimal; monthly dollars rounded whole\",",
+            "\"ratio_rounding\":\"derived integer basis points truncated down, using rounded source amounts\",",
+            "\"native\":{native},\"administration_millions\":{{\"oasi\":{oasi},\"di\":{di}}},",
+            "\"unobserved\":{{\"adequacy\":null,\"access\":null,\"timeliness\":null,\"accuracy\":null,\"disability_rights\":null,\"appeals\":null,\"cohort_distribution\":null,\"solvency\":null,\"public_savings\":null}},",
+            "\"authority\":{{\"individual_decision\":false,\"benefit_change\":false,\"policy_recommendation\":false,\"fiscal_projection\":false,\"savings\":false,\"allocation\":false,\"rate_change\":false,\"taxlane_admission\":false,\"research_release\":false}}}}"
+        ),
+        view = view,
+        native = native.trim_end(),
+        oasi = oasi,
+        di = di
+    ))
+}
+
+#[cfg(test)]
+mod browser_source_tests {
+    use super::*;
+    #[test]
+    fn views_replay_original_native_aggregate_without_promoting_freshness_or_rights() {
+        let native = run(include_str!(
+            "../../../fixtures/public/ssa-2025-highlights.fixture"
+        ))
+        .unwrap();
+        for view in ["beneficiaries", "payments", "monthly-benefits"] {
+            let result = explore(&format!("ssa-source:{view}")).unwrap();
+            assert!(result.contains(native.trim_end()));
+            assert!(result.contains("\"source_page_certified\":\"2026-04-01\""));
+            assert!(result.contains("\"solvency\":null"));
+            assert!(result.contains("\"research_release\":false"));
+        }
+    }
+    #[test]
+    fn source_queries_cannot_change_counts_or_introduce_people() {
+        for query in [
+            "",
+            "ssa-source:all",
+            "ssa-source:payments\n",
+            "ssa-source:payments:0",
+            "person_name=example",
+            "ssa-source:<script>",
+        ] {
+            assert!(explore(query).is_err());
+        }
+        assert!(explore(&"x".repeat(65_537)).is_err());
+    }
+}

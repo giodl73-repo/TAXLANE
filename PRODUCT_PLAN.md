@@ -29,3 +29,9 @@ change, or official release authority. WP-WEB-001 separately permits software
 publication of the synthetic SEM-001/002 browser comparison, with local-only
 computation and explicit research boundaries. It confers none of the held
 corpus, policy, fiscal, admission, allocation, or rate authorities.
+
+WP-WEB-002 separately permits bounded software publication of the existing
+SEM-003 SSA mini-corpus as three frozen source views, with original response
+custody, explicit legacy-date/admission-state limits and unknown cohort/service/
+rights/solvency evidence. This does not expand corpus admission, advance canonical
+source-spine holds, or confer policy, individual, fiscal or research-release authority.
