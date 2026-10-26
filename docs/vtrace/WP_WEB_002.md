@@ -86,3 +86,11 @@ basis. Preserve that basis in browser metadata, visible context, source custody
 and verification; do not imply a current-price GDP ratio. The native historical
 SEM-011 format remains unchanged. This is accepted source-context clarification,
 with no monetary conversion or new readiness claim.
+
+Live exit finding: two worker instances can have delayed intercepted WASM requests.
+The failure/restart test unregistered its route after the first failure while a
+second handler was still active, causing `Route is already handled`. Wait for all
+active handlers with `unrouteAll({behavior: 'wait'})` before restart. This is an
+implementing-agent test/oversight finding, not waived: repeat hosted and final
+live gates and snapshot only their corrected commit. Source/application behavior
+and accepted financial/authority boundaries are unchanged.
