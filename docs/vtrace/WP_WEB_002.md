@@ -61,3 +61,12 @@ fmt/check/strict native and WASM Clippy, eleven actual-WASM browser cases and
 inspected desktop/mobile layouts. Role fixed point is recorded in the local wave;
 no independent panel or candidate/fiscal promotion claimed. Hosted/live gates
 remain separate before TRACKER snapshot.
+
+## Native source-label closure
+
+Final review found that legacy official replay hardcodes historical custody and
+could accept the new fixture. Reject that new source ID from both legacy official
+commands and direct it to version-aware regional-browser. A regression test
+retains historical commands and rejects both mislabelled capture paths. No browser
+contract or capture changes; final native count is 49. This closes a source-label
+finding before TRACKER snapshot; repeat hosted/live checks for the final release.

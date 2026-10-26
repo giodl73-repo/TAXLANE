@@ -38,3 +38,9 @@ Next: hosted PR gates, clean default-branch Pages deployment, artifact/live byte
 checks and TAXLANE INT keyboard roundtrip. Rollback via child revert/redeployment
 and a separate TRACKER pointer snapshot. Source/data notice excludes third-party
 data from the software MIT grant; original publisher attribution is retained.
+
+Final source-custody finding: the old native serializers hardcode historical
+labels. New captured fixtures are now rejected from both legacy official commands
+with a version-aware command route. Historical behavior is preserved and a
+regression test raises the native count to 49. This correction is published before
+TRACKER snapshot; final artifact/live receipts must name the corrected commit.

@@ -110,6 +110,12 @@ fn held_pack_json(result: &Baseline) -> String {
 }
 
 pub fn run(command: &str, input: &str) -> Result<String, String> {
+    if input
+        .lines()
+        .any(|line| line == "# source_id=FA-GOV-COUNTRY-2026-10-26")
+    {
+        return Err("This capture requires the version-aware regional-browser command; legacy official replay retains historical custody labels".into());
+    }
     if !input.contains("# evidence_label=official_aggregate") {
         return Err("official command requires evidence_label=official_aggregate".into());
     }
@@ -223,6 +229,16 @@ pub fn regional_explorer(query: &str) -> Result<String, String> {
 mod regional_tests {
     use super::*;
     const ALL: &str = "east_asia_and_oceania,europe_and_eurasia,middle_east_and_north_africa,south_and_central_asia,sub_saharan_africa,western_hemisphere,world";
+    #[test]
+    fn legacy_commands_cannot_mislabel_the_new_capture() {
+        for command in ["official-baseline", "official-held-pack"] {
+            assert!(run(command, CAPTURED)
+                .unwrap_err()
+                .contains("regional-browser"));
+            assert!(run(command, HISTORICAL).is_ok());
+        }
+    }
+
     #[test]
     fn captured_replay_preserves_the_one_dollar_difference() {
         let h = analyze(&parse(HISTORICAL).unwrap());
