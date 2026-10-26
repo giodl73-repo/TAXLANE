@@ -162,3 +162,154 @@ mod tests {
         assert!(parse(&changed).is_err());
     }
 }
+
+const HISTORICAL: &str = include_str!("../fixtures/official/foreignassistance-fy2024-regions.tsv");
+const CAPTURED: &str =
+    include_str!("../fixtures/official/foreignassistance-fy2024-regions-2026-10-26.tsv");
+
+fn financial_summary(rows: &[Region]) -> String {
+    // The existing native assessment owns sums, signed differences and ratios.
+    // Empty user selections are distinct from a missing source fixture.
+    if rows.is_empty() {
+        return "{\"regions\":0,\"obligations_dollars\":0,\"disbursements_dollars\":0,\"difference_dollars\":0,\"ratio_bps\":null,\"above_obligation_regions\":0}".into();
+    }
+    let r = analyze(rows);
+    format!("{{\"regions\":{},\"obligations_dollars\":{},\"disbursements_dollars\":{},\"difference_dollars\":{},\"ratio_bps\":{},\"above_obligation_regions\":{}}}",r.regions,r.obligations_dollars,r.disbursements_dollars,r.same_year_difference_dollars,r.same_year_ratio_bps,r.regions_disbursements_above_obligations)
+}
+
+/// Closed selectors over two immutable regional derivations; no money input.
+pub fn regional_explorer(query: &str) -> Result<String, String> {
+    if query.len() > crate::browser::MAX_INPUT_BYTES {
+        return Err("Regional query exceeds 64 KiB".into());
+    }
+    let parts: Vec<_> = query.split(':').collect();
+    if parts.len() != 3 || parts[0] != "regional-source" {
+        return Err("Use regional-source:<historical|captured>:<region IDs>".into());
+    }
+    let (fixture, capture, source_id, raw_available) = match parts[1] {
+        "historical" => (HISTORICAL, "2026-07-30", "FA-GOV-COUNTRY-2026-07-30", false),
+        "captured" => (CAPTURED, "2026-10-26", "FA-GOV-COUNTRY-2026-10-26", true),
+        _ => return Err("Choose historical or captured vintage".into()),
+    };
+    let rows = parse(fixture)?;
+    let ids: Vec<_> = if parts[2].is_empty() {
+        vec![]
+    } else {
+        parts[2].split(',').collect()
+    };
+    if ids.len() > rows.len() {
+        return Err("Choose at most seven source regions".into());
+    }
+    for (i, id) in ids.iter().enumerate() {
+        if !rows.iter().any(|row| row.name == *id) || ids[..i].contains(id) {
+            return Err("Choose unique known source regions; no custom values".into());
+        }
+    }
+    let selected: Vec<_> = rows
+        .iter()
+        .filter(|r| ids.contains(&r.name.as_str()))
+        .cloned()
+        .collect();
+    let complement: Vec<_> = rows
+        .iter()
+        .filter(|r| !ids.contains(&r.name.as_str()))
+        .cloned()
+        .collect();
+    let points = rows.iter().map(|r| format!("{{\"id\":\"{}\",\"selected\":{},\"obligations_dollars\":{},\"disbursements_dollars\":{},\"difference_dollars\":{},\"ratio_bps\":{},\"disbursements_above_obligations\":{}}}",r.name,ids.contains(&r.name.as_str()),r.obligations_dollars,r.disbursements_dollars,r.obligations_dollars-r.disbursements_dollars,ratio_bps(r),r.disbursements_dollars>r.obligations_dollars)).collect::<Vec<_>>().join(",");
+    Ok(format!("{{\"schema\":\"envoy.regional-source.v1\",\"evidence\":\"frozen public regional financial aggregates\",\"source_id\":\"{source_id}\",\"fiscal_year\":2024,\"capture_date\":\"{capture}\",\"unit\":\"current US dollars\",\"raw_capture_available\":{raw_available},\"empty_selection\":{},\"baseline\":{},\"selected\":{},\"complement\":{},\"rows\":[{points}],\"cross_capture_difference\":{{\"region\":\"sub_saharan_africa\",\"field\":\"disbursements_dollars\",\"captured_minus_historical_dollars\":-1,\"cause\":null}},\"world_is_global_subtotal\":false,\"difference_is_unspent_balance\":false,\"ratio_is_cohort_realization\":false,\"financial_execution_is_outcome\":false,\"observations\":{{\"verified_output\":null,\"durable_outcome\":null,\"local_incidence\":null,\"local_partnership\":null,\"diversion\":null,\"safeguards\":null,\"do_no_harm\":null,\"public_savings\":null}},\"authority\":{{\"award\":false,\"diplomatic\":false,\"operational\":false,\"country_ranking\":false,\"candidate_recommendation\":false,\"savings\":false,\"allocation\":false,\"rate_change\":false,\"taxlane_admission\":false}}}}",selected.is_empty(),financial_summary(&rows),financial_summary(&selected),financial_summary(&complement)))
+}
+
+#[cfg(test)]
+mod regional_tests {
+    use super::*;
+    const ALL: &str = "east_asia_and_oceania,europe_and_eurasia,middle_east_and_north_africa,south_and_central_asia,sub_saharan_africa,western_hemisphere,world";
+    #[test]
+    fn captured_replay_preserves_the_one_dollar_difference() {
+        let h = analyze(&parse(HISTORICAL).unwrap());
+        let c = analyze(&parse(CAPTURED).unwrap());
+        assert_eq!(h.obligations_dollars, c.obligations_dollars);
+        assert_eq!(h.disbursements_dollars - c.disbursements_dollars, 1);
+        assert_eq!(c.disbursements_dollars, 71_576_179_506);
+        assert_eq!(c.regions_disbursements_above_obligations, 2);
+        let full = regional_explorer(&format!("regional-source:captured:{ALL}")).unwrap();
+        assert!(full.contains(&format!(
+            "\"selected\":{}",
+            financial_summary(&parse(CAPTURED).unwrap())
+        )));
+        assert!(full.contains("\"raw_capture_available\":true"));
+    }
+    #[test]
+    fn selected_and_complement_reconcile_for_every_subset() {
+        for fixture in [HISTORICAL, CAPTURED] {
+            let rows = parse(fixture).unwrap();
+            let full = analyze(&rows);
+            for mask in 0..128 {
+                let (a, b): (Vec<_>, Vec<_>) = rows
+                    .iter()
+                    .enumerate()
+                    .partition(|(i, _)| mask & (1 << i) != 0);
+                assert_eq!(
+                    a.iter().map(|(_, r)| r.obligations_dollars).sum::<i64>()
+                        + b.iter().map(|(_, r)| r.obligations_dollars).sum::<i64>(),
+                    full.obligations_dollars
+                );
+                assert_eq!(
+                    a.iter().map(|(_, r)| r.disbursements_dollars).sum::<i64>()
+                        + b.iter().map(|(_, r)| r.disbursements_dollars).sum::<i64>(),
+                    full.disbursements_dollars
+                );
+                let ids = a
+                    .iter()
+                    .map(|(_, r)| r.name.as_str())
+                    .collect::<Vec<_>>()
+                    .join(",");
+                let query = format!(
+                    "regional-source:{}:{ids}",
+                    if fixture == HISTORICAL {
+                        "historical"
+                    } else {
+                        "captured"
+                    }
+                );
+                assert!(regional_explorer(&query).is_ok());
+            }
+        }
+    }
+    #[test]
+    fn empty_and_above_obligation_selections_do_not_infer_outcomes() {
+        let empty = regional_explorer("regional-source:captured:").unwrap();
+        assert!(empty.contains("\"empty_selection\":true"));
+        assert!(empty.contains("\"ratio_bps\":null"));
+        let pair =
+            regional_explorer("regional-source:captured:world,south_and_central_asia").unwrap();
+        let rows = parse(CAPTURED)
+            .unwrap()
+            .into_iter()
+            .filter(|r| r.name == "world" || r.name == "south_and_central_asia")
+            .collect::<Vec<_>>();
+        assert!(analyze(&rows).same_year_ratio_bps > 10_000);
+        assert!(analyze(&rows).same_year_difference_dollars < 0);
+        assert!(pair.contains("\"public_savings\":null"));
+        assert!(pair.contains("\"taxlane_admission\":false"));
+        assert!(pair.contains("\"difference_is_unspent_balance\":false"));
+        assert_eq!(
+            pair,
+            regional_explorer("regional-source:captured:south_and_central_asia,world").unwrap()
+        );
+    }
+    #[test]
+    fn selector_is_closed_and_bounded() {
+        for q in [
+            "regional-source:now:world",
+            "regional-source:captured:world,world",
+            "regional-source:captured:WORLD",
+            "regional-source:captured:world,",
+            "regional-source:captured:world:1",
+            "regional-source:captured:unsafe\"",
+            "regional-source:captured:person=Example",
+        ] {
+            assert!(regional_explorer(q).is_err(), "{q}");
+        }
+        assert!(regional_explorer(&"x".repeat(65_537)).is_err());
+    }
+}

@@ -70,7 +70,12 @@ pub fn evaluate_tsv(input: &str) -> Result<String, String> {
     Ok(format!("{{\"schema\":\"envoy.browser.v1\",\"evidence\":\"editable synthetic aggregate scenario\",\"analysis\":{},\"rows\":[{}],\"authority\":{{\"individual_decision\":false,\"official_outcome\":false,\"savings\":false,\"allocation\":false,\"rate_change\":false}}}}", analysis, points.join(",")))
 }
 pub fn response(input: &str) -> String {
-    match evaluate_tsv(input) {
+    let evaluation = if input.starts_with("regional-source:") {
+        crate::official::regional_explorer(input)
+    } else {
+        evaluate_tsv(input)
+    };
+    match evaluation {
         Ok(result) => format!(
             "{{\"ok\":true,\"canonical\":{},\"result\":{result}}}",
             quote(&result)

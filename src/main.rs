@@ -2,8 +2,6 @@ use std::env;
 use std::fs;
 use std::process::ExitCode;
 
-mod official;
-
 use envoy::*;
 
 fn run(args: &[String]) -> Result<String, String> {
@@ -14,6 +12,9 @@ fn run(args: &[String]) -> Result<String, String> {
         );
     };
     let input = fs::read_to_string(path).map_err(|error| format!("{path}: {error}"))?;
+    if command == "regional-browser" {
+        return official::regional_explorer(input.trim_end());
+    }
     if command == "browser" {
         return browser::evaluate_tsv(&input);
     }

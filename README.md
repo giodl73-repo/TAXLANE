@@ -20,6 +20,41 @@ for delivery, delivery for benefit, and lower spending for success. ENVOY
 keeps those claims separate so researchers can identify the next evidence
 needed without issuing an award, diplomatic instruction, or country ranking.
 
+## Frozen FY2024 regional financial explorer
+
+[Explore the regional source evidence](https://giodl73-repo.github.io/ENVOY/#regional-source).
+Select any subset of seven source buckets in either the historical July 30,
+2026 derivation or the verified October 26, 2026 capture. Shared Rust computes
+selected/complement totals, signed differences and truncated same-year ratios.
+World is a source bucket, not a global subtotal. Two buckets have disbursements
+above obligations; these transactions are not matched obligation cohorts.
+Differences are not unspent balances and ratios are not delivery or outcomes.
+
+The new raw CSV is preserved unchanged, checked offline with standard-library
+Decimal and available as an optional Pages download. FY2024 Sub-Saharan Africa
+disbursements are one dollar below the historical derivation; the cause is not
+established. Historical original bytes were not recovered, so their recorded
+checksum is not presented as a reproduced capture. See
+[custody](data/foreign-assistance/custody.json) and
+[publisher/data notice](data/foreign-assistance/NOTICE.txt).
+
+No outcome, local incidence, partnership, diversion, safeguards, do-no-harm or
+savings measure is inferred. No country ranking, diplomatic, operational, award,
+allocation, rate or TAXLANE admission authority follows. The fictional task below
+remains independent. ENVOY's repository is private; source links require existing
+authorized access. The public browser and its public source data need no login.
+
+```powershell
+python tools/verify-regional-source.py
+cargo run --quiet -- regional-browser <query-file.txt>
+```
+
+Query file: `regional-source:captured:world,south_and_central_asia`.
+Use `historical` for the older derivation; an empty final field selects no regions.
+The CLI and WASM worker call the same official parser and assessment; no new
+Rust or JavaScript runtime dependency. [WP-WEB-002](docs/vtrace/WP_WEB_002.md)
+records the accepted capture, selection, reconciliation and publication boundary.
+
 ## Browser comparison
 
 [Open the editable synthetic workbench](https://giodl73-repo.github.io/ENVOY/).

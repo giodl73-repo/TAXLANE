@@ -1,4 +1,4 @@
-name: ENVOY synthetic comparison
+name: ENVOY assistance workbenches
 on:
   pull_request:
   push:
@@ -25,11 +25,13 @@ jobs:
       - name: Validate the native shared core
         run: |
           rustup show
+          python tools/verify-regional-source.py
           cargo fmt --all --check
           cargo check --locked --workspace --all-targets
           cargo test --locked --workspace --all-targets
           cargo clippy --locked --workspace --all-targets -- -D warnings
           cargo run --locked --quiet -- analyze fixtures/cedar-assistance-realization.tsv
+          cargo run --locked --quiet -- official-baseline fixtures/official/foreignassistance-fy2024-regions.tsv
       - name: Build actual WASM
         timeout-minutes: 3
         run: |
