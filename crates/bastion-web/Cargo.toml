@@ -9,6 +9,7 @@ publish.workspace = true
 crate-type = ["rlib", "cdylib"]
 
 [dependencies]
+bastion-program = { path = "../bastion-program" }
 bastion-remedy-slice = { path = "../bastion-remedy-slice" }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]

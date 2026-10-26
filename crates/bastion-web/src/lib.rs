@@ -23,6 +23,15 @@ pub fn compare_remedies(input: &str) -> Result<String, String> {
     bastion_remedy_slice::run(input)
 }
 
+/// Returns canonical native context for one frozen public expenditure entry.
+///
+/// # Errors
+/// Rejects queries outside the closed 64 KiB selector contract.
+#[cfg_attr(target_arch = "wasm32", wasm_bindgen)]
+pub fn explore_nato(input: &str) -> Result<String, String> {
+    bastion_program::sem011::explore(input)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

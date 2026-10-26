@@ -1,4 +1,4 @@
-name: Synthetic support remedy workbench
+name: BASTION expenditure and remedy workbenches
 on:
   pull_request:
   push:
@@ -24,12 +24,15 @@ jobs:
           cache: npm
       - name: Validate native workspace
         run: |
+          python -m pip install --require-hashes -r tools/requirements-source.txt
+          python tools/verify-nato-source.py
           rustup show
           cargo fmt --all --check
           cargo check --locked --workspace --all-targets
           cargo test --locked --workspace --all-targets
           cargo clippy --locked --workspace --all-targets -- -D warnings
           cargo doc --locked --workspace --no-deps
+          cargo run --locked --quiet -p bastion-program --bin bastion-program -- sem-011 fixtures/public/nato-defence-expenditure-2025.fixture
       - name: Install pinned binding generator
         timeout-minutes: 3
         run: |

@@ -215,9 +215,47 @@ dependencies; the browser delivery adapter pins wasm-bindgen 0.2.127.
 cargo +1.95.0 test --locked --offline --workspace --all-targets
 ```
 
-Expected result on this branch: **49 passed, 0 failed**—16 review-kernel tests,
-5 tests for each of the first two product slices, and 21 tests for SEM-003
+Expected result on this branch: **52 passed, 0 failed**—16 review-kernel tests,
+5 tests for each of the first two product slices, and 24 tests for SEM-003
 through SEM-012, plus two browser-adapter tests.
+
+## Frozen NATO expenditure explorer
+
+[Explore the frozen public expenditure context](https://giodl73-repo.github.io/BASTION/#nato-source).
+Choose one comparison entry against the United States, or clear the selection.
+The shared SEM-011 Rust core retains all six GDP-share observations, signed
+basis-point gaps and four US category shares. GDP and US defence expenditure
+are different denominators. The categories sum to 99.99% with a -1 basis-point
+rounding residual; source values remain unnormalized. Country and aggregate
+entries overlap and are not additive. The report is diagnostic context, not a
+readiness comparison, spending target, procurement recommendation or savings.
+
+The original 17-page NATO PDF is preserved unedited and verified offline with
+pinned build-only pypdf. Table 3 is on page 9, Table 8a on 14, and Table 8b on 15;
+the historical fixture's shorthand omitted 8b. All ten values, estimates,
+information cutoff and reporting qualifications are checked. The PDF establishes
+a June 3, 2025 information cutoff; the fixture's August 28 publication date is
+not independently established by those bytes. See [custody](data/nato/custody.json)
+and [publisher notice](data/nato/NOTICE.txt). The optional full PDF ships on Pages
+inside the 5 MB budget, but the task never fetches it.
+
+Readiness, safety, suppliers, personnel burden, delivery, lifecycle affordability,
+causal effects and savings remain null. No spending target, procurement,
+force-employment, operational, ranking, fiscal or admission authority follows.
+The synthetic remedies below remain separate. Repository visibility remains
+private: Rust source links require existing authorized access, while the public
+portable browser and public publisher report need no account.
+
+```powershell
+python -m pip install --require-hashes -r tools/requirements-source.txt
+python tools/verify-nato-source.py
+cargo +1.95.0 run --locked --offline -q -p bastion-program --bin bastion-program -- nato-source <query-file>
+```
+
+Query file content: `nato-source:nato-europe-canada`. Other selectors are `france`,
+`united-kingdom`, `canada`, `nato-total` and `none`. No shares can be edited.
+[WP-WEB-002](docs/vtrace/WP_WEB_002.md) records the accepted source/software
+boundary; no canonical source-spine or research gate is waived.
 
 ## Browser remedy comparison
 
@@ -281,3 +319,6 @@ non-software content is licensed CC BY-NC 4.0 (copyright Gio Della-Libera);
 commercial use of that content requires separate written permission.
 Third-party material remains under its own terms.
 See [LICENSE](./LICENSE) for the complete notice.
+
+Table 3 GDP shares retain the report's 2021-price basis, distinct from a current-
+price budget-to-GDP calculation. The browser exposes this reporting qualification.

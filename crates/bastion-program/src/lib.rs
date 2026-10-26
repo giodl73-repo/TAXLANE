@@ -126,6 +126,7 @@ pub fn run(delivery: &str, input: &str) -> Result<String, String> {
         "sem-009" => sem009::run(input),
         "sem-010" => sem010::run(input),
         "sem-011" => sem011::run(input),
+        "nato-source" => sem011::explore(input.trim_end()),
         "sem-012" => sem012::run(input),
         _ => Err(format!("unknown delivery: {delivery}")),
     }

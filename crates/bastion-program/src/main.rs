@@ -3,7 +3,7 @@ use std::{env, fs, process};
 fn main() {
     let args: Vec<String> = env::args().collect();
     if args.len() != 3 {
-        eprintln!("usage: bastion-program <sem-003..sem-012> <fixture>");
+        eprintln!("usage: bastion-program <sem-003..sem-012|nato-source> <fixture>");
         process::exit(2);
     }
     let input = fs::read_to_string(&args[2]).unwrap_or_else(|error| {

@@ -1,0 +1,40 @@
+{
+  "source_url": "https://www.nato.int/content/dam/nato/webready/documents/finance/def-exp-2025-en.pdf",
+  "captured_at_utc": "2026-10-26T18:23:23.469614+00:00",
+  "raw_file": "def-exp-2025-701525731cae.pdf",
+  "raw_bytes": 4185609,
+  "raw_sha256": "701525731cae28cccc329e18116382d592feb4aa40a1264978f526d1fe0afede",
+  "pages": 17,
+  "table3_page": 9,
+  "table8a_page": 14,
+  "table8b_page": 15,
+  "information_cutoff": "2025-06-03",
+  "data_period": 2025,
+  "estimate": true,
+  "fixture_publication_date": "2025-08-28",
+  "fixture_publication_date_verified_by_pdf": false,
+  "fixture_sha256": "6e2e090ee7c2855b6321ff2d0c14499205a76c028b5efc001f4456c4b426139a",
+  "historical_table_reference_limit": "fixture shorthand names Tables 3 and 8a; infrastructure and other actually use 8b",
+  "original_bytes_unedited": true,
+  "gdp_share_bps": {
+    "us": 322,
+    "france": 205,
+    "united-kingdom": 240,
+    "canada": 201,
+    "nato-europe-canada": 227,
+    "nato-total": 276
+  },
+  "us_category_bps": {
+    "equipment": 2969,
+    "personnel": 2731,
+    "infrastructure": 187,
+    "other": 4112
+  },
+  "category_sum_bps": 9999,
+  "category_residual_bps": -1,
+  "group_overlap": "NATO Europe and Canada overlaps country entries; NATO total also includes the US; never add these rows",
+  "publisher_terms_url": "https://www.nato.int/en/about-us/official-texts-and-resources/use-of-nato-content-and-brand",
+  "publisher_terms_checked": "2026-10-26",
+  "reuse_context": "Objective noncommercial research with explicit publisher credit; no sale, advertising, promotional use or NATO endorsement; publisher may request removal.",
+  "gdp_price_basis": "2021 prices (Table 3)"
+}

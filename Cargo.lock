@@ -22,6 +22,7 @@ version = "0.1.0"
 name = "bastion-web"
 version = "0.1.0"
 dependencies = [
+ "bastion-program",
  "bastion-remedy-slice",
  "wasm-bindgen",
 ]
