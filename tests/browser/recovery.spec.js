@@ -53,3 +53,25 @@ test('constructor failures stay explicit and both engines recover independently'
  await expect(page.locator('#download')).toBeDisabled();await expect(page.locator('#nato-download')).toBeDisabled();await page.evaluate(()=>{window.__reject=false;});await page.locator('#nato-restart').click();await expect(page.locator('#nato-status')).toContainText('Expenditure comparison ready');await expect(page.locator('#results')).toBeHidden();
  await page.locator('#retry').click();await expect(page.locator('#status')).toContainText('Comparison ready');expect(await downloaded(page)).toBe(refs()['readiness-remedies'].canonical);expect(errors).toEqual([]);
 });
+
+
+test('editing during initialization keeps the loading deadline and retries the preserved native result',async({page})=>{
+
+ await page.addInitScript(()=>{
+  const NativeWorker=window.Worker,nativeTimer=window.setTimeout.bind(window);window.__stallMain=true;window.__mainLoading=false;
+  window.Worker=class extends NativeWorker{
+   constructor(...args){super(...args);this.__main=new Error().stack.includes('/app.js');}
+   set onmessage(handler){super.onmessage=event=>{if(this.__main&&window.__stallMain)return;handler(event);};}
+  };
+  window.setTimeout=(fn,ms,...args)=>{if(window.__stallMain&&ms===15000&&new Error().stack.includes('/app.js')){window.__mainLoading=true;return nativeTimer(fn,2000,...args);}return nativeTimer(fn,ms,...args);};
+ });
+ await page.goto(base);await page.waitForFunction(()=>window.__mainLoading);await page.locator('#editor summary').click();
+ const draft=refs()['browser-missing'].input;await page.locator('#input').fill(draft);
+
+ await expect(page.locator('#status')).toContainText('WebAssembly loading timed out');
+ await expect(page.locator('#compare')).toBeDisabled();await expect(page.locator('#results')).toBeHidden();await expect(page.locator('#download')).toBeDisabled();
+ await page.evaluate(()=>{window.__stallMain=false;});await page.locator('#retry').focus();await page.keyboard.press('Enter');
+ await expect(page.locator('#status')).toContainText('Comparison ready');
+ await expect(page.locator('#input')).toHaveValue(draft);
+ expect(await downloaded(page)).toBe(refs()['browser-missing'].canonical);
+});

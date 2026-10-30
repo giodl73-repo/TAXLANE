@@ -4,8 +4,8 @@ const percent=value=>value===null?'Held / not established':`${new Intl.NumberFor
 const observed=(o,isPercent=false)=>o.state==='current'?(isPercent?percent(o.value):String(o.value)):`${o.state} · held${o.value===null?'':` (${isPercent?percent(o.value):o.value} observation)`}`;
 let worker,ready=false,timer,revision=0,examples,result,canonical,attempt=0,downloads,draftEdited=false;
 function status(text){$('status').textContent=text;}
-function invalidate(text){revision++;clearTimeout(timer);result=null;canonical=null;$('results').hidden=true;$('download').disabled=true;if(text)status(text);}
-function fatal(text){attempt++;ready=false;downloads?.abort();worker?.terminate();invalidate(text+(/[.!?]$/.test(text)?' ':'. ')+'Retry the comparison when you are ready.');for(const id of ['compare','reset','missing','safety'])$(id).disabled=true;$('retry').hidden=false;$('retry').disabled=false;}
+function invalidate(text){revision++;if(ready)clearTimeout(timer);result=null;canonical=null;$('results').hidden=true;$('download').disabled=true;if(text)status(text);}
+function fatal(text){clearTimeout(timer);attempt++;ready=false;downloads?.abort();worker?.terminate();invalidate(text+(/[.!?]$/.test(text)?' ':'. ')+'Retry the comparison when you are ready.');for(const id of ['compare','reset','missing','safety'])$(id).disabled=true;$('retry').hidden=false;$('retry').disabled=false;}
 function render(data){
  $('baseline').textContent=`Baseline floor: ${percent(data.baseline.readiness_floor_bps)} · ${label(data.baseline.posture)} · bottleneck: ${data.baseline.bottlenecks.map(label).join(', ')||'not established'}. Held facets: ${data.baseline.held_facets.map(label).join(', ')||'none'}.`;
  $('remedies').replaceChildren(...data.remedies.map(remedy=>{const article=node('article');article.className='remedy';article.dataset.id=remedy.id;article.append(node('h3',label(remedy.id)),node('p',`Model floor: ${percent(remedy.readiness_floor_bps)} · ${label(remedy.posture)}. Floor change: ${remedy.floor_change_bps===null?'Held':`${remedy.floor_change_bps} bps`}.`),node('p',`Bottlenecks: ${remedy.bottlenecks.map(label).join(', ')||'not established'}. Held facets: ${remedy.held_facets.map(label).join(', ')||'none'}. Safety regression: ${remedy.safety_regression?'Yes — held':'No detected regression'}.`),node('p',`Resource index: ${observed(remedy.resource_index)} · Lead time: ${observed(remedy.lead_time_days)} days · Transition burden: ${observed(remedy.transition_burden_bps,true)}.`));return article;}));
@@ -18,7 +18,7 @@ $('input').addEventListener('input',()=>{draftEdited=true;invalidate('Inputs cha
 for(const [id,index]of [['reset',0],['missing',1],['safety',2]])$(id).addEventListener('click',()=>{$('input').value=examples[index];compare();});
 $('download').addEventListener('click',()=>{if(!result)return;const url=URL.createObjectURL(new Blob([canonical],{type:'application/json'})),a=node('a');a.href=url;a.download='bastion-synthetic-remedies.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 async function start(){
- const generation=++attempt;ready=false;downloads?.abort();worker?.terminate();invalidate('Loading Rust WebAssembly…');
+ const generation=++attempt;clearTimeout(timer);ready=false;downloads?.abort();worker?.terminate();invalidate('Loading Rust WebAssembly…');
  for(const id of ['compare','reset','missing','safety'])$(id).disabled=true;
  $('retry').hidden=true;$('retry').disabled=true;downloads=new AbortController();
  try{

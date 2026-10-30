@@ -278,8 +278,8 @@ npm test
 ```
 
 Install the pinned wasm32 target and wasm-bindgen-cli 0.2.127 first. Hosted CI
-checks a pinned binding-generator download before use. Seventeen actual-WASM browser
-cases cover both workbenches: twelve existing cases and five recovery cases with
+checks a pinned binding-generator download before use. Eighteen actual-WASM browser
+cases cover both workbenches: twelve original cases and six recovery cases with
 canonical-byte parity, missing/stale and safety holds, editing/download/reset,
 constructor/fixture/engine failure, stale callbacks, keyboard and mobile. See
 [WP-WEB-001](docs/vtrace/WP_WEB_001.md) for the accepted software scope.
@@ -327,3 +327,7 @@ See [LICENSE](./LICENSE) for the complete notice.
 
 Table 3 GDP shares retain the report's 2021-price basis, distinct from a current-
 price budget-to-GDP calculation. The browser exposes this reporting qualification.
+
+Editing a draft during engine initialization keeps its fifteen-second loading
+deadline active, so a stalled engine still exposes Retry. See
+[WP-WEB-003](docs/vtrace/WP_WEB_003.md) for the bounded recovery contract.
