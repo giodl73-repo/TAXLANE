@@ -93,6 +93,6 @@ test('keyboard, narrow screen, source and artifact links under project prefix',a
   for(const path of ['pkg/anchor_web_bg.wasm','provenance.json','LICENSE','THIRD-PARTY-LICENSES.txt','cohort-service-path.fixture','cohort-adequacy-distribution.fixture']) {
     expect((await page.request.get(`/ANCHOR/${path}`)).ok()).toBe(true);
   }
-  await expect(page.getByRole('link',{name:'Source',exact:true})).toHaveAttribute('href','https://github.com/giodl73-repo/ANCHOR');
+  await expect(page.getByRole('link',{name:'Private source ↗',exact:true})).toHaveAttribute('href','https://github.com/giodl73-repo/ANCHOR');
   expect(errors).toEqual([]);
 });
