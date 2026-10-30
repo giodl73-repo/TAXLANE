@@ -22,6 +22,14 @@ def main():
     def capture(*args):
         return subprocess.check_output(args, cwd=ROOT, text=True, encoding="utf-8").strip()
     cache=ROOT/'.cache';cache.mkdir(exist_ok=True)
+    cedar=(ROOT/'fixtures/cedar-benefit-path.tsv').read_text(encoding='utf-8')
+    edited=cedar.replace('30000\t6000','30000\t10000').replace('true\ttrue','false\ttrue')
+    if edited==cedar:raise ValueError('Recovery reference edit no longer matches Cedar')
+    path_refs=[]
+    for text in [cedar,edited]:
+        query_path=cache/'path-query.tsv';query_path.write_bytes(text.encode('utf-8'))
+        path_refs.append({'input':text,'canonical':capture('cargo','run','--locked','--quiet','--bin','lifeline','--','browser',str(query_path))})
+    (cache/'path-native-results.json').write_text(json.dumps(path_refs),encoding='utf-8')
     refs=[]
     for query in ['2024:2025','2025:2024','2024:2024','2025:2025']:
         source_input='snap-source:'+query

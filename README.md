@@ -17,6 +17,10 @@ decision, savings, recommendation or fiscal admission follows.
 Try the [live household resource explorer](https://giodl73-repo.github.io/LIFELINE/):
 edit synthetic aggregate earnings/benefit rows, inspect
 resource cliffs, retain separate rights/access measures and download results.
+Retry a failed download or engine without reloading or replacing the current
+draft, including empty input. Reset Cedar remains a separate explicit reset.
+Draft rows can still be edited/downloaded while the engine is unavailable; SNAP
+restart independently retains selected years. Drafts are not stored on reload.
 See its [build commands and validation evidence](docs/browser-explorer.md); publication status is recorded
 in the [browser wave](context/waves/2026-10-23-browser-path/README.md).
 

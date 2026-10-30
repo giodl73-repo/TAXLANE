@@ -1,14 +1,15 @@
 const $=id=>document.getElementById(id);
 const dollars=value=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(value);
-let worker,example='',ready=false,request=0,result=null,timer;
+let worker,example=null,ready=false,request=0,result=null,timer,attempt=0,downloads,draftEdited=false;
 function clearResult(){result=null;$('results').hidden=true;$('download').disabled=true;}
 function error(message){clearResult();$('error').textContent=message;$('error').hidden=false;$('status').textContent='No current result. Correct the example and compare again.';}
-function invalidate(){request++;clearTimeout(timer);clearResult();$('error').hidden=true;$('status').textContent='Rows changed. Compare again to calculate the current result.';}
+function fatal(message){attempt++;request++;clearTimeout(timer);ready=false;downloads?.abort();worker?.terminate();error(message);$('run').disabled=true;$('retry').hidden=false;$('retry').disabled=false;$('status').textContent=example===null?'Example unavailable. Retry comparison to keep your draft.':'Engine unavailable. Retry comparison to keep your draft, or explicitly reset Cedar.';}
+function invalidate(){request++;clearTimeout(timer);clearResult();$('error').hidden=true;$('status').textContent=ready?'Rows changed. Compare again to calculate the current result.':'Rows changed. Retry comparison to calculate the current draft.';}
 function evaluate(){
   if(!ready)return;
   clearResult();$('error').hidden=true;const id=++request;
   $('status').textContent='Comparing aggregate paths…';
-  clearTimeout(timer);timer=setTimeout(()=>{worker.terminate();ready=false;error('Calculation timed out. Reset the example to restart the engine.');},10000);
+  clearTimeout(timer);timer=setTimeout(()=>fatal('Calculation timed out. Retry the comparison to restart the engine.'),10000);
   worker.postMessage({type:'evaluate',id,input:$('input').value});
 }
 function plot(rows){
@@ -31,22 +32,35 @@ function render(data){
   $('rows').replaceChildren(...data.rows.map(row=>{const tr=document.createElement('tr');for(const key of ['earnings','benefits','resources','resource_change']){const td=document.createElement('td');td.textContent=row[key]===null?'—':dollars(row[key]);if(key==='resource_change'&&row[key]<0)td.className='drop';tr.append(td);}return tr;}));
   plot(data.rows);$('status').textContent='Compared with the shared Rust core · synthetic aggregate scenario';
 }
-function start(){
-  if(worker)worker.terminate();ready=false;
+async function start(){
+  const generation=++attempt;ready=false;downloads?.abort();worker?.terminate();invalidate();$('error').hidden=true;
+  $('status').textContent='Loading the local Rust engine…';$('run').disabled=true;$('retry').hidden=true;$('retry').disabled=true;
+  $('input').disabled=false;$('source-download').disabled=false;downloads=new AbortController();
+  try{
+  if(example===null){
+    const response=await fetch(new URL('cedar.tsv',import.meta.url),{signal:AbortSignal.any([downloads.signal,AbortSignal.timeout(10000)])});
+    if(!response.ok)throw Error(`Example download failed (${response.status})`);const loaded=await response.text();
+    if(generation!==attempt)return;example=loaded;if(!draftEdited)$('input').value=example;
+  }
+  if(generation!==attempt)return;$('reset').disabled=false;
   worker=new Worker(new URL('worker.js',import.meta.url),{type:'module'});
   worker.onmessage=({data})=>{
+    if(generation!==attempt)return;
     if(data.type==='ready'){ready=true;$('input').disabled=false;$('run').disabled=false;$('source-download').disabled=false;evaluate();return;}
+    if(data.type==='error'&&data.id===undefined){fatal(`The Rust worker could not load: ${data.error}`);return;}
     if(data.id!==undefined&&data.id!==request)return;
     clearTimeout(timer);
-    if(data.type==='result'&&data.ok)render(data.result);else error(data.error||'The engine could not calculate this path.');
+    if(data.type==='result'&&data.ok){try{render(data.result);}catch{fatal('Invalid calculation response. Retry the comparison.');}}else error(data.error||'The engine could not calculate this path.');
   };
-  worker.onerror=()=>{clearTimeout(timer);ready=false;error('The Rust worker could not load. Reset to retry, or use the research/source links.');};
-  timer=setTimeout(()=>{worker.terminate();error('Engine loading timed out. Reset to retry or use the research links.');},10000);
+  worker.onerror=()=>{if(generation===attempt)fatal('The Rust worker could not load. Retry the comparison or use the research/source links.');};
+  timer=setTimeout(()=>{if(generation===attempt)fatal('Engine loading timed out. Retry the comparison or use the research links.');},10000);
   worker.postMessage({type:'init'});
+  }catch(error){if(generation===attempt)fatal(`The example could not load or the engine could not start: ${error.message}`);}
 }
 function download(body,name,type){const url=URL.createObjectURL(new Blob([body],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-$('input').oninput=invalidate;$('run').onclick=evaluate;
+$('input').oninput=()=>{draftEdited=true;invalidate();};$('run').onclick=evaluate;
 $('reset').onclick=()=>{invalidate();$('input').value=example;if(ready)evaluate();else start();};
 $('source-download').onclick=()=>download($('input').value,'lifeline-hypothetical-rows.tsv','text/tab-separated-values');
 $('download').onclick=()=>{if(result)download(JSON.stringify(result,null,2),'lifeline-resource-path.json','application/json');};
-try{const response=await fetch(new URL('cedar.tsv',import.meta.url));if(!response.ok)throw Error();example=await response.text();$('input').value=example;$('reset').disabled=false;start();}catch{error('The example could not load. Reload to retry or read the committed fixture below.');}
+$('retry').onclick=start;
+start();

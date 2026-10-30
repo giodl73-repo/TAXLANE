@@ -22,6 +22,12 @@ downloads are independent. No eligible households means take-up is unassessed,
 not an observed zero. All browser paths retain synthetic/hypothetical status;
 source-looking comments cannot promote a user scenario into official evidence.
 
+WP-WEB-003 adds draft-preserving Retry separately from Reset Cedar. Initial
+fixture loading has a ten-second deadline; a failed load never seeds over edited
+or empty input. Row download is independent of engine readiness. SNAP restart
+retains its year pair, and obsolete workers cannot restore stale results. This
+adds no storage, network submission, rule or source/eligibility interpretation.
+
 ## Reproduce
 
 Rust 1.95.0, `wasm32-unknown-unknown`, Node 22 and Python 3.12+ are the build

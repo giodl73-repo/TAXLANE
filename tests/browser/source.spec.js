@@ -36,7 +36,7 @@ test('original PDF is byte exact and revision monthly annual and other-cost dist
 });
 
 test('official WASM failure clears results and restart recovers independently',async({page})=>{
- await page.route('**/pkg/lifeline.wasm',async route=>{await new Promise(resolve=>setTimeout(resolve,400));await route.fulfill({status:503,body:'unavailable'});});await page.goto(path);await expect(page.locator('#snap-status')).toContainText('Loading official-source Rust');await expect(page.locator('#snap-status')).toContainText('download failed');await expect(page.locator('#snap-results')).toBeHidden();await expect(page.locator('#source-compare')).toBeDisabled();await expect(page.locator('#snap-download')).toBeDisabled();await page.unroute('**/pkg/lifeline.wasm');await page.locator('#source-retry').click();await expect(page.locator('#snap-status')).toContainText('Official comparison ready');
+ await page.route('**/pkg/lifeline.wasm',async route=>{await new Promise(resolve=>setTimeout(resolve,400));await route.fulfill({status:503,body:'unavailable'});});await page.goto(path);await expect(page.locator('#snap-status')).toContainText('Loading official-source Rust');await expect(page.locator('#snap-status')).toContainText('download failed');await expect(page.locator('#snap-results')).toBeHidden();await expect(page.locator('#source-compare')).toBeDisabled();await expect(page.locator('#snap-download')).toBeDisabled();await page.unrouteAll({behavior:'wait'});await page.locator('#source-retry').click();await expect(page.locator('#snap-status')).toContainText('Official comparison ready');
 });
 
 test('keyboard and mobile preserve both source values and independent synthetic task',async({page})=>{
