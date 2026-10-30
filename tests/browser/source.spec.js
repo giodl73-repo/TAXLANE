@@ -32,7 +32,7 @@ test('raw HTML hash source notice and legacy date boundary are explicit',async({
 });
 
 test('official loading failure disables stale output and restart recovers',async({page})=>{
- await page.route('**/*.wasm',async route=>{await new Promise(resolve=>setTimeout(resolve,400));await route.fulfill({status:503,body:'unavailable'});});await page.goto(path);await expect(page.locator('#source-status')).toContainText('Loading official-source');await expect(page.locator('#source-status')).toContainText('Unable to load official');await expect(page.locator('#source-results')).toBeHidden();await expect(page.locator('#source-run')).toBeDisabled();await page.unroute('**/*.wasm');await page.locator('#source-retry').click();await expect(page.locator('#source-status')).toContainText('Official view ready');
+ await page.route('**/*.wasm',async route=>{await new Promise(resolve=>setTimeout(resolve,400));await route.fulfill({status:503,body:'unavailable'});});await page.goto(path);await expect(page.locator('#source-status')).toContainText('Loading official-source');await expect(page.locator('#source-status')).toContainText('Unable to load official');await expect(page.locator('#source-results')).toBeHidden();await expect(page.locator('#source-run')).toBeDisabled();await page.unrouteAll({behavior:'wait'});await page.locator('#source-retry').click();await expect(page.locator('#source-status')).toContainText('Official view ready');
 });
 
 test('keyboard mobile and separate synthetic facets stay usable',async({page})=>{
