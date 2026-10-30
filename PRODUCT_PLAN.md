@@ -26,3 +26,7 @@ candidate. These slices do not complete or waive the canonical source-spine
 work packages below. No real force, operational recommendation, procurement
 decision, official request, realized savings claim, Taxlane admission,
 allocation, rate change, or release.
+
+Software publication remains bounded by WP-WEB-001/002. WP-WEB-003 extends only
+interface recovery: synthetic retry and guarded independent expenditure restart,
+with unchanged Rust calculations, fixtures, sources and all action authorities.

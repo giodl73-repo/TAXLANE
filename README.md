@@ -265,6 +265,10 @@ or a safety regression. Nine facets, resources, lead time and transition burden
 remain visible. No remedy is selected and all action authorities remain false.
 The worker calls the unchanged SEM-002 parser, assessor and canonical serializer.
 The site includes source, fixtures, WASM, dependency notices and build provenance.
+Retry a failed fixture download or engine without reloading or losing the draft,
+including held, safety-regression or empty input. Expenditure restart independently
+retains its comparison/none selection. Stale results/downloads remain unavailable
+until fresh Rust results succeed. Drafts are session-local and lost on page reload.
 
 ```sh
 python tools/build-pages.py
@@ -274,9 +278,10 @@ npm test
 ```
 
 Install the pinned wasm32 target and wasm-bindgen-cli 0.2.127 first. Hosted CI
-checks a pinned binding-generator download before use. Six actual-WASM browser
-cases include native canonical-byte parity, missing/stale and safety holds,
-editing/download/reset, failure, keyboard and mobile. See
+checks a pinned binding-generator download before use. Seventeen actual-WASM browser
+cases cover both workbenches: twelve existing cases and five recovery cases with
+canonical-byte parity, missing/stale and safety holds, editing/download/reset,
+constructor/fixture/engine failure, stale callbacks, keyboard and mobile. See
 [WP-WEB-001](docs/vtrace/WP_WEB_001.md) for the accepted software scope.
 
 ## What remains
