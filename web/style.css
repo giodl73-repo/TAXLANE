@@ -8,3 +8,6 @@ select{font:inherit;max-width:100%;padding:10px;color:var(--ink);background:whit
 #source-status{min-height:2em;font-weight:600}
 
 #source-results table{min-width:0;table-layout:fixed}#source-results th,#source-results td{width:50%;overflow-wrap:anywhere}
+
+/* Keep private-source navigation readable at narrow widths. */
+header{flex-wrap:wrap}header nav{flex-wrap:wrap}

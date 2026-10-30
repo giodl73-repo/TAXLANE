@@ -1,5 +1,10 @@
 # TRIBUNAL
 
+Source access: this repository is private; GitHub source/archive/research links
+require authorized access. The [public WASM demo](https://giodl73-repo.github.io/TRIBUNAL/)
+and its site-local downloads need no account. Owner, portable subset and review
+triggers: [access record](context/waves/2026-10-29-private-source-access/README.md).
+
 **Justice 2.0 — speed is not justice if rights are the thing being optimized
 away.**
 
