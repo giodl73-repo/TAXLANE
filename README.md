@@ -44,6 +44,10 @@ Find where a fictional veteran cohort loses continuity between referral, intake,
 All computation runs locally in a worker using the same Rust parser and
 assessment as the CLI. Inputs are neither uploaded nor stored. Try an adverse
 constraint, compare with the reset example, and download the results.
+Retry a failed synthetic download or engine without reloading or losing the draft,
+including an empty draft. Official-source restart independently retains program
+selection. Stale results/downloads remain unavailable until a fresh Rust result
+succeeds. Drafts stay session-local and are lost on a full page reload.
 No VA performance claim, clinical advice, claims adjudication or eligibility decision.
 
 Build: `python tools/build-pages.py` (Rust 1.95.0 with the WASM target).

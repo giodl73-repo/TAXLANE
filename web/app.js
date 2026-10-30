@@ -4,10 +4,10 @@ const number=value=>new Intl.NumberFormat('en-US',{maximumFractionDigits:3}).for
 const label=value=>value.replaceAll('_',' ').replaceAll('-',' ').replace(/^./,c=>c.toUpperCase());
 function node(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;}
 function format(value,unit){if(value===null||value===undefined)return 'Not observed';if(unit==='boolean')return value?'Constraint met':'Constraint not met';if(unit==='percent')return `${number(value/100)}%`;if(unit==='ratio')return number(value/1000);if(unit==='millions')return `$${number(value)}M`;return typeof value==='number'?`${number(value)}${unit==='text'?'':` ${unit}`}`:label(value);}
-let worker,ready=false,timer,revision=0,result=null,examples;
+let worker,ready=false,timer,revision=0,result=null,examples,attempt=0,downloads,draftEdited=false;
 function status(message){$('status').textContent=message;}
 function invalidate(message){revision++;result=null;$('results').hidden=true;$('download').disabled=true;clearTimeout(timer);if(message)status(message);}
-function fatal(message){ready=false;worker?.terminate();invalidate(message);for(const id of ['compare','reset','adverse'])$(id).disabled=true;}
+function fatal(message){attempt++;ready=false;downloads?.abort();worker?.terminate();invalidate(message+(/[.!?]$/.test(message)?' ':'. ')+'Retry the comparison when you are ready.');for(const id of ['compare','reset','adverse'])$(id).disabled=true;$('retry').hidden=false;$('retry').disabled=false;}
 function sourceLinks(){
   for(const link of document.querySelectorAll('[data-source]'))link.href=`https://github.com/giodl73-repo/${config.brand}`;
   $('taxlane').href=`https://giodl73-repo.github.io/TAXLANE/#evidence-${config.lane}`;
@@ -36,20 +36,31 @@ function render(current,baseline){
 function compare(){
  if(!ready)return;invalidate('Comparing locally in Rust WebAssembly…');
  const input=$('input').value;if(new TextEncoder().encode(input).length>65536){status('Input exceeds 64 KiB. Shorten the aggregate example and compare again.');return;}
- const id=revision;timer=setTimeout(()=>fatal('Calculation timed out. Reload to restart the worker.'),10000);
+ const id=revision;timer=setTimeout(()=>fatal('Calculation timed out.'),10000);
  worker.postMessage({type:'evaluate',id,input,baseline:examples[0]});
 }
-$('input').addEventListener('input',()=>invalidate('Inputs changed. Compare again to refresh results.'));
+$('input').addEventListener('input',()=>{draftEdited=true;invalidate('Inputs changed. Compare again to refresh results.');});
 $('compare').addEventListener('click',compare);
-$('reset').addEventListener('click',()=>{$('input').value=examples[0];compare();});
-$('adverse').addEventListener('click',()=>{$('input').value=examples[1];compare();});
+$('reset').addEventListener('click',()=>{draftEdited=true;$('input').value=examples[0];compare();});
+$('adverse').addEventListener('click',()=>{draftEdited=true;$('input').value=examples[1];compare();});
 $('download').addEventListener('click',()=>{if(!result)return;const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));const link=node('a');link.href=url;link.download=`${config.name}-synthetic-comparison.json`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
-try{
- examples=await Promise.all(['example.tsv','adverse.tsv'].map(async path=>{const response=await fetch(path,{signal:AbortSignal.timeout(10000)});if(!response.ok)throw Error(`Example download failed (${response.status})`);return response.text();}));
- $('input').value=examples[0];worker=new Worker(new URL('worker.js',import.meta.url),{type:'module'});
- timer=setTimeout(()=>fatal('Rust WebAssembly loading timed out. Reload to retry.'),15000);
- worker.onerror=()=>fatal('Unable to start Rust WebAssembly. Reload to retry.');
+async function start(){
+ const generation=++attempt;ready=false;downloads?.abort();worker?.terminate();invalidate('Loading Rust WebAssembly…');
+ for(const id of ['compare','reset','adverse'])$(id).disabled=true;
+ $('retry').disabled=true;$('retry').hidden=true;
+ downloads=new AbortController();
+ try{
+ if(!examples){
+  const loaded=await Promise.all(['example.tsv','adverse.tsv'].map(async path=>{const response=await fetch(path,{signal:AbortSignal.any([downloads.signal,AbortSignal.timeout(10000)])});if(!response.ok)throw Error(`Example download failed (${response.status})`);return response.text();}));
+  if(generation!==attempt)return;
+  examples=loaded;if(!draftEdited)$('input').value=examples[0];
+ }
+ if(generation!==attempt)return;
+ worker=new Worker(new URL('worker.js',import.meta.url),{type:'module'});
+ timer=setTimeout(()=>{if(generation===attempt)fatal('Rust WebAssembly loading timed out.');},15000);
+ worker.onerror=()=>{if(generation===attempt)fatal('Unable to start Rust WebAssembly.');};
  worker.onmessage=({data})=>{
+  if(generation!==attempt)return;
   if(data.type==='ready'){clearTimeout(timer);ready=true;for(const id of ['compare','reset','adverse'])$(id).disabled=false;compare();return;}
   if(data.type==='error'&&data.id===undefined){fatal(`Unable to load Rust WebAssembly: ${data.error}`);return;}
   if(data.id!==revision)return;clearTimeout(timer);
@@ -57,4 +68,7 @@ try{
   result={synthetic:true,current:data.result,baseline:data.baseline};render(data.result,data.baseline);status('Comparison ready · computed locally in Rust WebAssembly.');
  };
  worker.postMessage({type:'init'});
-}catch(error){fatal(`Unable to load examples: ${error.message}`);}
+ }catch(error){if(generation===attempt)fatal(`Unable to load examples or start the engine: ${error.message}`);}
+}
+$('retry').addEventListener('click',start);
+start();
