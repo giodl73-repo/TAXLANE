@@ -88,7 +88,7 @@ test('editing during initialization keeps the loading deadline and retries the e
  await page.addInitScript(()=>{
   const NativeWorker=window.Worker,nativeTimer=window.setTimeout.bind(window);window.__stallMain=true;window.__mainLoading=false;
   window.Worker=class extends NativeWorker{constructor(...args){super(...args);this.__main=new Error().stack.includes('/app.js');}postMessage(data,...args){if(this.__main&&window.__stallMain&&data.type==='init')return;return super.postMessage(data,...args);}};
-  window.setTimeout=(fn,ms,...args)=>{if(ms===15000&&new Error().stack.includes('/app.js')){window.__mainLoading=true;return nativeTimer(fn,1000,...args);}return nativeTimer(fn,ms,...args);};
+  window.setTimeout=(fn,ms,...args)=>{if(window.__stallMain&&ms===15000&&new Error().stack.includes('/app.js')){window.__mainLoading=true;return nativeTimer(fn,1000,...args);}return nativeTimer(fn,ms,...args);};
  });
  await page.goto(path);await page.waitForFunction(()=>window.__mainLoading);
  await page.locator('#editor summary').click();await page.locator('#input').fill(refs()[2].input);

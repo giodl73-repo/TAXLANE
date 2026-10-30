@@ -23,3 +23,8 @@ locked check, strict native/WASM Clippy, AOUSC custody (four segments / sixteen
 cells), actual WASM build, and all sixteen browser cases without retries. Three
 synthetic and four official native references regenerated. The new regression
 fails before the fix and passes after it without changing result assertions.
+
+The one-second injected deadline applies only to the deliberately stalled first
+attempt. Retry uses the normal fifteen-second deadline for real WASM loading,
+so network latency does not impose an artificial one-second recovery requirement.
+The before/after timeout and native result assertions are unchanged.
