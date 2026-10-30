@@ -27,6 +27,8 @@ fixture loading has a ten-second deadline; a failed load never seeds over edited
 or empty input. Row download is independent of engine readiness. SNAP restart
 retains its year pair, and obsolete workers cannot restore stale results. This
 adds no storage, network submission, rule or source/eligibility interpretation.
+Editing a draft while the engine loads keeps the initialization deadline active;
+only stale computation timers are canceled by edits after the engine is ready.
 
 ## Reproduce
 

@@ -6,6 +6,17 @@ const sourceRefs=()=>JSON.parse(readFileSync('.cache/source-results.json','utf8'
 async function downloaded(page,id='download'){const pending=page.waitForEvent('download');await page.locator('#'+id).click();return readFileSync(await(await pending).path(),'utf8');}
 async function compared(page){await expect(page.locator('#status')).toContainText('Compared with the shared Rust core');}
 
+test('editing while the engine initializes cannot cancel its loading deadline',async({page})=>{
+ await page.addInitScript(()=>{
+  const NativeWorker=window.Worker,nativeTimer=window.setTimeout.bind(window);window.__stallMain=true;let shortened=false;
+  window.Worker=class extends NativeWorker{constructor(...args){super(...args);this.__main=new Error().stack.includes('/app.js');}postMessage(data,...args){if(this.__main&&window.__stallMain&&data.type==='init')return;return super.postMessage(data,...args);}};
+  window.setTimeout=(fn,ms,...args)=>{if(!shortened&&ms===10000&&new Error().stack.includes('/app.js')){shortened=true;return nativeTimer(fn,1000,...args);}return nativeTimer(fn,ms,...args);};
+ });
+ await page.goto(base);await expect(page.locator('#status')).toContainText('Loading the local Rust engine');await page.locator('#input').fill(refs()[1].input);
+ await expect(page.locator('#error')).toContainText('Engine loading timed out');await expect(page.locator('#run')).toBeDisabled();await expect(page.locator('#results')).toBeHidden();
+ await page.evaluate(()=>{window.__stallMain=false;});await page.locator('#retry').click();await compared(page);await expect(page.locator('#input')).toHaveValue(refs()[1].input);expect(JSON.parse(await downloaded(page))).toEqual(JSON.parse(refs()[1].canonical));
+});
+
 test('fixture 503 retry retains edited draft and independent draft download while SNAP stays usable',async({page})=>{
  let fail=true;await page.route('**/LIFELINE/cedar.tsv',r=>fail?r.fulfill({status:503,body:'Unavailable'}):r.continue());
  await page.setViewportSize({width:390,height:844});await page.goto(base);await expect(page.locator('#error')).toContainText('Example download failed (503)');

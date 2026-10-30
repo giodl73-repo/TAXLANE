@@ -6,6 +6,9 @@ fixture fetch to 10 seconds. Seed only untouched input after first successful
 download. Abort obsolete fetches, terminate old workers, guard all callbacks,
 clear stale output/export and expose honest loading/failure states. Draft rows
 remain locally editable/downloadable while the engine is unavailable.
+Editing during initialization must not cancel its loading deadline. Input edits
+cancel stale calculation timers only after the engine is ready; restart/fatal
+paths explicitly clear obsolete initialization timers.
 
 SNAP restart preserves selected years and stays independent. Guard constructor,
 obsolete callback and render failure. No automatic retry loop or substitute

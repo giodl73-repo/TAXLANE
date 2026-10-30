@@ -4,7 +4,7 @@ let worker,example=null,ready=false,request=0,result=null,timer,attempt=0,downlo
 function clearResult(){result=null;$('results').hidden=true;$('download').disabled=true;}
 function error(message){clearResult();$('error').textContent=message;$('error').hidden=false;$('status').textContent='No current result. Correct the example and compare again.';}
 function fatal(message){attempt++;request++;clearTimeout(timer);ready=false;downloads?.abort();worker?.terminate();error(message);$('run').disabled=true;$('retry').hidden=false;$('retry').disabled=false;$('status').textContent=example===null?'Example unavailable. Retry comparison to keep your draft.':'Engine unavailable. Retry comparison to keep your draft, or explicitly reset Cedar.';}
-function invalidate(){request++;clearTimeout(timer);clearResult();$('error').hidden=true;$('status').textContent=ready?'Rows changed. Compare again to calculate the current result.':'Rows changed. Retry comparison to calculate the current draft.';}
+function invalidate(){request++;if(ready)clearTimeout(timer);clearResult();$('error').hidden=true;$('status').textContent=ready?'Rows changed. Compare again to calculate the current result.':'Rows changed. Retry comparison to calculate the current draft.';}
 function evaluate(){
   if(!ready)return;
   clearResult();$('error').hidden=true;const id=++request;
@@ -33,7 +33,7 @@ function render(data){
   plot(data.rows);$('status').textContent='Compared with the shared Rust core · synthetic aggregate scenario';
 }
 async function start(){
-  const generation=++attempt;ready=false;downloads?.abort();worker?.terminate();invalidate();$('error').hidden=true;
+  const generation=++attempt;ready=false;downloads?.abort();worker?.terminate();clearTimeout(timer);invalidate();$('error').hidden=true;
   $('status').textContent='Loading the local Rust engine…';$('run').disabled=true;$('retry').hidden=true;$('retry').disabled=true;
   $('input').disabled=false;$('source-download').disabled=false;downloads=new AbortController();
   try{
