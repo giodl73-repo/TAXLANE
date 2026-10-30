@@ -2,15 +2,17 @@ const $ = id => document.getElementById(id);
 const number = value => new Intl.NumberFormat('en-US').format(value);
 const label = value => value.replaceAll('-', ' ').replace(/^./, c => c.toUpperCase());
 const status = message => { $('status').textContent = message; };
-let worker, timer, ready = false, revision = 0, result = null, examples;
+let worker, timer, ready = false, revision = 0, result = null, examples, attempt = 0, downloads;
+const edited = new Set();
 const encoder = new TextEncoder();
 function clearResults(message) {
   revision++; result = null; $('results').hidden = true; $('download').disabled = true;
   clearTimeout(timer); if(message) status(message);
 }
 function fail(message) {
-  ready = false; worker?.terminate(); clearResults(message);
+  attempt++; ready = false; downloads?.abort(); worker?.terminate(); clearResults(message+(/[.!?]$/.test(message)?' ':'. ')+'Retry the comparison when you are ready.');
   $('compare').disabled = true; $('reset').disabled = true; $('held').disabled = true;
+  $('retry').hidden = false; $('retry').disabled = false;
 }
 function node(tag, text, className) {
   const element = document.createElement(tag); if(text !== undefined) element.textContent = text;
@@ -56,10 +58,10 @@ function compare() {
   const service = $('service-input').value, adequacy = $('adequacy-input').value;
   if([service,adequacy].some(input => encoder.encode(input).byteLength > 65536)) {status('Input exceeds 64 KiB. Shorten the synthetic example and compare again.');return;}
   const id = revision;
-  timer = setTimeout(() => fail('Calculation timed out. Reload to restart the worker.'), 10000);
+  timer = setTimeout(() => fail('Calculation timed out.'), 10000);
   worker.postMessage({id,service,adequacy});
 }
-for(const id of ['service-input','adequacy-input']) $(id).addEventListener('input', () => clearResults('Inputs changed. Compare again to refresh results.'));
+for(const id of ['service-input','adequacy-input']) $(id).addEventListener('input', () => {edited.add(id);clearResults('Inputs changed. Compare again to refresh results.');});
 $('compare').addEventListener('click',compare);
 $('reset').addEventListener('click', () => { $('service-input').value=examples[0];$('adequacy-input').value=examples[1];compare(); });
 $('held').addEventListener('click', () => {
@@ -71,21 +73,33 @@ $('download').addEventListener('click', () => {
   const url=URL.createObjectURL(new Blob([JSON.stringify({synthetic:true,service:JSON.parse(result.service),adequacy:JSON.parse(result.adequacy)},null,2)],{type:'application/json'}));
   const link=node('a');link.href=url;link.download='anchor-synthetic-comparison.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
-try {
-  examples=await Promise.all(['cohort-service-path.fixture','cohort-adequacy-distribution.fixture'].map(async path => {
-    const response=await fetch(path,{signal:AbortSignal.timeout(10000)});if(!response.ok) throw new Error(`Fixture load failed (${response.status})`);return response.text();
-  }));
-  $('service-input').value=examples[0];$('adequacy-input').value=examples[1];
+async function start() {
+  const generation=++attempt;ready=false;downloads?.abort();worker?.terminate();clearResults('Loading Rust WebAssembly…');
+  for(const id of ['compare','reset','held']) $(id).disabled=true;
+  $('retry').hidden=true;$('retry').disabled=true;downloads=new AbortController();
+  try {
+  if(!examples) {
+    const loaded=await Promise.all(['cohort-service-path.fixture','cohort-adequacy-distribution.fixture'].map(async path => {
+      const response=await fetch(path,{signal:AbortSignal.any([downloads.signal,AbortSignal.timeout(10000)])});if(!response.ok) throw new Error(`Fixture load failed (${response.status})`);return response.text();
+    }));
+    if(generation!==attempt)return;examples=loaded;
+    for(const [index,id] of ['service-input','adequacy-input'].entries())if(!edited.has(id))$(id).value=examples[index];
+  }
+  if(generation!==attempt)return;
   worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});
-  timer=setTimeout(()=>fail('WebAssembly loading timed out. Reload to retry.'),15000);
-  worker.onerror=()=>fail('Unable to start Rust WebAssembly. Reload to retry.');
+  timer=setTimeout(()=>{if(generation===attempt)fail('WebAssembly loading timed out.');},15000);
+  worker.onerror=()=>{if(generation===attempt)fail('Unable to start Rust WebAssembly.');};
   worker.onmessage=({data})=>{
+    if(generation!==attempt)return;
     if(data.type==='ready') {clearTimeout(timer);ready=true;for(const id of ['compare','reset','held']) $(id).disabled=false;compare();return;}
     if(data.type==='fatal') {fail(`Unable to load Rust WebAssembly: ${data.message}`);return;}
     if(data.id!==revision) return;
     clearTimeout(timer);
     if(data.type==='error') {clearResults(`Cannot compare: ${data.message}`);return;}
     try {const service=JSON.parse(data.service),adequacy=JSON.parse(data.adequacy);render(service,adequacy);result=data;status('Comparison ready · computed locally in Rust WebAssembly.');}
-    catch {fail('Invalid calculation response. Reload to retry.');}
+    catch {fail('Invalid calculation response.');}
   };
-} catch(error) {fail(`Unable to load examples: ${error.message}`);}
+  } catch(error) {if(generation===attempt)fail(`Unable to load examples or start the engine: ${error.message}`);}
+}
+$('retry').addEventListener('click',start);
+start();

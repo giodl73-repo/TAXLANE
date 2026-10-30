@@ -35,3 +35,7 @@ SEM-003 SSA mini-corpus as three frozen source views, with original response
 custody, explicit legacy-date/admission-state limits and unknown cohort/service/
 rights/solvency evidence. This does not expand corpus admission, advance canonical
 source-spine holds, or confer policy, individual, fiscal or research-release authority.
+
+WP-WEB-003 extends only the existing software interface: independent paired-draft
+retry and guarded SSA restart, retaining all WP-WEB-001/002 input/result/source
+boundaries. No new Rust assessment, source admission, record linkage or authority.

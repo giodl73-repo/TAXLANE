@@ -69,6 +69,10 @@ fictional cohorts. Edit aggregate examples, try missing evidence, and download
 the results. The same Rust cores execute locally as WebAssembly in a worker;
 inputs are neither uploaded nor stored. The two examples are distinct synthetic
 demonstrations, not linked records or individual benefit estimates.
+Retry a failed fixture download or engine without reloading. Service and adequacy
+drafts, including empty drafts, survive independently; SSA restart retains its
+selected view. Stale outputs/downloads stay unavailable until fresh Rust results
+succeed. Drafts remain session-local and are lost on a full page reload.
 
 Browser verification: `npm ci`, `npx playwright install chromium`, then
 `python tools/build-pages.py` and `npm test`. Install the WASM target and
