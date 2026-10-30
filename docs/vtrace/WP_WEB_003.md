@@ -25,3 +25,12 @@ read and applied. Pass for this bounded interface change: no judicial or fiscal
 claim, source data or aggregate assessment changes. No independent panel claimed.
 Native all-target tests and README example are mandatory before commit; build,
 browser and hosted release evidence belong in the child wave and TRACKER receipts.
+
+
+Initialization deadline follow-up: editor input remains available while starting,
+but must not cancel the fifteen-second engine-loading deadline. Only a ready
+engine's obsolete calculation timer is canceled by edits. Fatal failure and
+explicit restart cancel their own obsolete timer. A regression stalls only the
+synthetic worker init, shortens its test deadline to one second, edits the draft,
+requires visible timeout/Retry and then compares the preserved draft with actual
+WASM and the same native reference. Production stays fifteen seconds.

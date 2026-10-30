@@ -82,3 +82,19 @@ test('retry preserves an empty draft and ignores replies from the terminated wor
  await page.locator('#reset').click();await expect(page.locator('#status')).toContainText('Comparison ready');
  expect((await exported(page)).current).toEqual(JSON.parse(refs()[0].canonical));
 });
+
+
+test('editing during initialization keeps the loading deadline and retries the edited native result',async({page})=>{
+ await page.addInitScript(()=>{
+  const NativeWorker=window.Worker,nativeTimer=window.setTimeout.bind(window);window.__stallMain=true;window.__mainLoading=false;
+  window.Worker=class extends NativeWorker{constructor(...args){super(...args);this.__main=new Error().stack.includes('/app.js');}postMessage(data,...args){if(this.__main&&window.__stallMain&&data.type==='init')return;return super.postMessage(data,...args);}};
+  window.setTimeout=(fn,ms,...args)=>{if(ms===15000&&new Error().stack.includes('/app.js')){window.__mainLoading=true;return nativeTimer(fn,1000,...args);}return nativeTimer(fn,ms,...args);};
+ });
+ await page.goto(path);await page.waitForFunction(()=>window.__mainLoading);
+ await page.locator('#editor summary').click();await page.locator('#input').fill(refs()[2].input);
+ await expect(page.locator('#status')).toContainText('Rust WebAssembly loading timed out');
+ await expect(page.locator('#compare')).toBeDisabled();await expect(page.locator('#results')).toBeHidden();await expect(page.locator('#download')).toBeDisabled();
+ await page.evaluate(()=>{window.__stallMain=false;});await page.locator('#retry').focus();await page.keyboard.press('Enter');
+ await expect(page.locator('#status')).toContainText('Comparison ready');await expect(page.locator('#input')).toHaveValue(refs()[2].input);
+ expect((await exported(page)).current).toEqual(JSON.parse(refs()[2].canonical));
+});
