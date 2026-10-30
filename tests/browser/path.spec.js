@@ -46,7 +46,7 @@ test('invalid and oversized rows clear stale results and recover',async({page})=
 test('missing WASM gives a research route and a reset can retry',async({page})=>{
   await page.route('**/pkg/lifeline.wasm',route=>route.fulfill({status:503,body:'unavailable'}));
   await page.goto('/LIFELINE/');await expect(page.locator('#error')).toContainText('download failed');
-  await expect(page.getByRole('link',{name:'Research & sources'})).toBeVisible();
+  await expect(page.getByRole('link',{name:'Private source'})).toBeVisible();
   await expect(page.locator('#download')).toBeDisabled();
   await page.unroute('**/pkg/lifeline.wasm');await page.locator('#reset').click();
   await expect(page.locator('#largest')).toHaveText('$2,000');

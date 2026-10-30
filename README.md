@@ -1,5 +1,10 @@
 # LIFELINE
 
+Source access: this repository is private; GitHub source/archive/research links
+require authorized access. The [public WASM demo](https://giodl73-repo.github.io/LIFELINE/)
+and its site-local downloads need no account. Owner, portable subset and review
+triggers: [access record](context/waves/2026-10-29-private-source-access/README.md).
+
 Try the [official SNAP comparison](https://giodl73-repo.github.io/LIFELINE/#snap-source):
 compare frozen FY2024/FY2025 national monthly participation/benefits and annual
 nominal costs in either direction or against the same year. Shared Rust keeps
