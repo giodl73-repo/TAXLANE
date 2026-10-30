@@ -46,6 +46,10 @@ Compare fictional aggregate caseflow with counsel, victim notice, liberty and di
 All computation runs locally in a worker using the same Rust parser and
 assessment as the CLI. Inputs are neither uploaded nor stored. Try an adverse
 constraint, compare with the reset example, and download the results.
+If a download or Rust engine fails, retry that workbench in place. Synthetic
+drafts and the selected official segment survive; stale results and downloads
+stay unavailable until a fresh Rust result succeeds. Each workbench retries
+independently. Drafts remain session-local and are lost on a full page reload.
 No legal advice, risk score, sentencing, detention, prosecution, adjudication or individual justice decision.
 
 Build: `python tools/build-pages.py` (Rust 1.95.0 with the WASM target).
