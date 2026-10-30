@@ -23,3 +23,12 @@ independent panel or clinical/source promotion claimed. Before commit: native
 all-target tests and README example. Before snapshot: source verifier, actual
 WASM parity, HTTP/WASM/constructor failure, draft/selection preservation, stale
 callback rejection, keyboard/mobile, full old/new suite and exact hosted release.
+
+
+Initialization deadline follow-up: edits while the engine starts must retain
+its fifteen-second loading deadline. Cancel obsolete calculation timers only
+once ready; fatal failure and restart explicitly clear their own timers. The
+regression suppresses synthetic ready replies only, uses a two-second deadline
+for that deliberately stalled attempt, edits the draft, requires timeout/Retry,
+then retries actual WASM with its production deadline and native result parity.
+No source worker is stalled. Existing inputs/results and source boundaries hold.
