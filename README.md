@@ -62,6 +62,10 @@ Compare a fictional assistance portfolio from obligation through disbursement, v
 All computation runs locally in a worker using the same Rust parser and
 assessment as the CLI. Inputs are neither uploaded nor stored. Try an adverse
 constraint, compare with the reset example, and download the results.
+Retry a failed synthetic download or engine in place without losing the current
+draft, including an empty draft. Regional restart independently retains capture
+and region choices. Stale results/downloads stay unavailable until a fresh Rust
+result succeeds. Drafts remain session-local and are lost on a full page reload.
 No country ranking, award decision, diplomatic instruction, operational plan or official outcome claim.
 
 Build: `python tools/build-pages.py` (Rust 1.95.0 with the WASM target).
