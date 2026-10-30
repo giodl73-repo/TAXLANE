@@ -287,3 +287,7 @@ non-software content is licensed CC BY-NC 4.0 (copyright Gio Della-Libera);
 commercial use of that content requires separate written permission.
 Third-party material remains under its own terms.
 See [LICENSE](./LICENSE) for the complete notice.
+
+Editing a draft during engine initialization keeps its fifteen-second loading
+deadline active, so a stalled engine still exposes Retry. See
+[WP-WEB-003](docs/vtrace/WP_WEB_003.md) for the bounded recovery contract.

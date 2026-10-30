@@ -70,3 +70,24 @@ test('constructor failures stay explicit and both workbenches recover independen
  await page.evaluate(()=>{window.__reject=false;});await page.locator('#source-retry').click();await expect(page.locator('#source-status')).toContainText('Official view ready');await expect(page.locator('#results')).toBeHidden();
  await page.locator('#retry').click();await expect(page.locator('#status')).toContainText('Comparison ready');const result=await exported(page);expect(result.service).toEqual(JSON.parse(native().service));expect(result.adequacy).toEqual(JSON.parse(native().adequacy));expect(errors).toEqual([]);
 });
+
+
+for(const field of ['service','adequacy'])test(`editing ${field} during initialization keeps the loading deadline and retries native results`,async({page})=>{
+
+ await page.addInitScript(()=>{
+  const NativeWorker=window.Worker,nativeTimer=window.setTimeout.bind(window);window.__stallMain=true;window.__mainLoading=false;
+  window.Worker=class extends NativeWorker{
+   constructor(...args){super(...args);this.__main=new Error().stack.includes('/app.js');}
+   set onmessage(handler){super.onmessage=event=>{if(this.__main&&window.__stallMain)return;handler(event);};}
+  };
+  window.setTimeout=(fn,ms,...args)=>{if(window.__stallMain&&ms===15000&&new Error().stack.includes('/app.js')){window.__mainLoading=true;return nativeTimer(fn,2000,...args);}return nativeTimer(fn,ms,...args);};
+ });
+ await page.goto(path);await page.waitForFunction(()=>window.__mainLoading);await page.locator('#inputs summary').click();
+ const draft=(field==='service'?service():adequacy()).trimEnd();await page.locator('#'+field+'-input').fill(draft);
+
+ await expect(page.locator('#status')).toContainText('WebAssembly loading timed out');
+ await expect(page.locator('#compare')).toBeDisabled();await expect(page.locator('#results')).toBeHidden();await expect(page.locator('#download')).toBeDisabled();
+ await page.evaluate(()=>{window.__stallMain=false;});await page.locator('#retry').focus();await page.keyboard.press('Enter');
+ await expect(page.locator('#status')).toContainText('Comparison ready');
+ await expect(page.locator('#'+field+'-input')).toHaveValue(draft);const result=await exported(page);expect(result.service).toEqual(JSON.parse(native().service));expect(result.adequacy).toEqual(JSON.parse(native().adequacy));
+});

@@ -7,10 +7,10 @@ const edited = new Set();
 const encoder = new TextEncoder();
 function clearResults(message) {
   revision++; result = null; $('results').hidden = true; $('download').disabled = true;
-  clearTimeout(timer); if(message) status(message);
+  if(ready) clearTimeout(timer); if(message) status(message);
 }
 function fail(message) {
-  attempt++; ready = false; downloads?.abort(); worker?.terminate(); clearResults(message+(/[.!?]$/.test(message)?' ':'. ')+'Retry the comparison when you are ready.');
+  clearTimeout(timer); attempt++; ready = false; downloads?.abort(); worker?.terminate(); clearResults(message+(/[.!?]$/.test(message)?' ':'. ')+'Retry the comparison when you are ready.');
   $('compare').disabled = true; $('reset').disabled = true; $('held').disabled = true;
   $('retry').hidden = false; $('retry').disabled = false;
 }
@@ -74,7 +74,7 @@ $('download').addEventListener('click', () => {
   const link=node('a');link.href=url;link.download='anchor-synthetic-comparison.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 async function start() {
-  const generation=++attempt;ready=false;downloads?.abort();worker?.terminate();clearResults('Loading Rust WebAssembly…');
+  const generation=++attempt;clearTimeout(timer);ready=false;downloads?.abort();worker?.terminate();clearResults('Loading Rust WebAssembly…');
   for(const id of ['compare','reset','held']) $(id).disabled=true;
   $('retry').hidden=true;$('retry').disabled=true;downloads=new AbortController();
   try {

@@ -31,3 +31,12 @@ Exit: existing full native and browser gates plus paired-draft fixture failure,
 WASM/constructor failure, edited/empty draft retention, untouched-field seeding,
 stale callback rejection, selected SSA view, independent restart and keyboard/
 mobile. Verify exact deployed artifact and TAXLANE route before snapshot.
+
+
+Initialization deadline follow-up: edits while the engine starts must retain
+its fifteen-second loading deadline. Cancel obsolete calculation timers only
+once ready; fatal failure and restart explicitly clear their own timers. The
+regression suppresses synthetic ready replies only, uses a two-second deadline
+for that deliberately stalled attempt, edits the draft, requires timeout/Retry,
+then retries actual WASM with its production deadline and native result parity.
+No source worker is stalled. Existing inputs/results and source boundaries hold.
