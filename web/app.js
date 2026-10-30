@@ -6,8 +6,8 @@ function node(tag,text,cls){const el=document.createElement(tag);if(text!==undef
 function format(value,unit){if(value===null||value===undefined)return 'Not observed';if(unit==='boolean')return value?'Constraint met':'Constraint not met';if(unit==='percent')return `${number(value/100)}%`;if(unit==='ratio')return number(value/1000);if(unit==='millions')return `$${number(value)}M`;return typeof value==='number'?`${number(value)}${unit==='text'?'':` ${unit}`}`:label(value);}
 let worker,ready=false,timer,revision=0,result=null,examples,attempt=0,downloads,draftEdited=false;
 function status(message){$('status').textContent=message;}
-function invalidate(message){revision++;result=null;$('results').hidden=true;$('download').disabled=true;clearTimeout(timer);if(message)status(message);}
-function fatal(message){attempt++;ready=false;downloads?.abort();worker?.terminate();invalidate(message+(/[.!?]$/.test(message)?' ':'. ')+'Retry the comparison when you are ready.');for(const id of ['compare','reset','adverse'])$(id).disabled=true;$('retry').hidden=false;$('retry').disabled=false;}
+function invalidate(message){revision++;result=null;$('results').hidden=true;$('download').disabled=true;if(ready)clearTimeout(timer);if(message)status(message);}
+function fatal(message){clearTimeout(timer);attempt++;ready=false;downloads?.abort();worker?.terminate();invalidate(message+(/[.!?]$/.test(message)?' ':'. ')+'Retry the comparison when you are ready.');for(const id of ['compare','reset','adverse'])$(id).disabled=true;$('retry').hidden=false;$('retry').disabled=false;}
 function sourceLinks(){
   for(const link of document.querySelectorAll('[data-source]'))link.href=`https://github.com/giodl73-repo/${config.brand}`;
   $('taxlane').href=`https://giodl73-repo.github.io/TAXLANE/#evidence-${config.lane}`;
@@ -45,7 +45,7 @@ $('reset').addEventListener('click',()=>{draftEdited=true;$('input').value=examp
 $('adverse').addEventListener('click',()=>{draftEdited=true;$('input').value=examples[1];compare();});
 $('download').addEventListener('click',()=>{if(!result)return;const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));const link=node('a');link.href=url;link.download=`${config.name}-synthetic-comparison.json`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 async function start(){
- const generation=++attempt;ready=false;downloads?.abort();worker?.terminate();invalidate('Loading Rust WebAssembly…');
+ const generation=++attempt;clearTimeout(timer);ready=false;downloads?.abort();worker?.terminate();invalidate('Loading Rust WebAssembly…');
  for(const id of ['compare','reset','adverse'])$(id).disabled=true;
  $('retry').disabled=true;$('retry').hidden=true;
  downloads=new AbortController();

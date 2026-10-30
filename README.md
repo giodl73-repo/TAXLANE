@@ -299,3 +299,7 @@ official scoring, savings claim, allocation, rate instruction, or release author
 ## License
 
 [MIT](LICENSE) — © 2026 Gio Della-Libera.
+
+Editing a draft during engine initialization keeps its fifteen-second loading
+deadline active, so a stalled engine still exposes Retry. See
+[WP-WEB-003](docs/vtrace/WP_WEB_003.md) for the bounded recovery contract.

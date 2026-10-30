@@ -23,3 +23,12 @@ promotion or independent panel claimed. Validate native all-target tests and
 README example before commit; actual WASM, canonical parity, HTTP/WASM failure,
 edited/empty draft, late reply/error, independent restart, keyboard/mobile and
 hosted exact-release checks before the portfolio snapshot.
+
+
+Initialization deadline follow-up: edits while the engine starts must retain
+its fifteen-second loading deadline. Cancel obsolete calculation timers only
+once ready; fatal failure and restart explicitly clear their own timers. The
+regression suppresses synthetic ready replies only, uses a two-second deadline
+for that deliberately stalled attempt, edits the draft, requires timeout/Retry,
+then retries actual WASM with its production deadline and native result parity.
+No source worker is stalled. Existing inputs/results and source boundaries hold.
