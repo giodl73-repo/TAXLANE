@@ -1,1 +1,10 @@
 data/nato/*.pdf binary
+
+cargo-inputs/inputs.zip binary
+cargo-inputs/INPUT-MANIFEST.json binary
+build-inputs/*.whl binary
+build-inputs/INPUTS.json binary
+CARGO-NOTICES.txt binary
+PYTHON-NOTICES.txt binary
+notices/*-COMPONENTS-LICENSE.txt binary
+notices/rust-1.95.0-COPYRIGHT-library.html binary

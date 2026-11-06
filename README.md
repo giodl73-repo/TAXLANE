@@ -271,11 +271,28 @@ retains its comparison/none selection. Stale results/downloads remain unavailabl
 until fresh Rust results succeed. Drafts are session-local and lost on page reload.
 
 ```sh
-python tools/build-pages.py
+python tools/build-pages.py --inputs ../bastion-inputs --cargo-home ../bastion-cargo-home --target ../bastion-target --source-output ../bastion-private-source-artifacts
 npm ci
 npx playwright install chromium
 npm test
 ```
+
+Use a clean committed checkout or verified complete private source and new,
+separate input/home/private-artifact folders. Install Python 3.12+, Node 22,
+the pinned Rust toolchain/native linker/standard library, wasm32 target and
+wasm-bindgen-cli 0.2.127 first. The builder verifies original locked Rust sources
+and the original pinned pypdf wheel, restores owned offline Rust/Python inputs,
+and runs the unchanged PDF verifier in isolation. No pip, prepopulated Cargo
+cache or dependency fetching is required. Installed tools remain prerequisites.
+The default public runtime is `dist/BASTION`; private source/receiver/build inputs
+stay outside source and dist. Existing destinations are preserved; choose new
+runtime/input/home/source-output destinations for another build, and reuse a
+compiled target only explicitly. See [self-service](docs/self-service.md) and
+the revision-specific [public noJS guide](https://giodl73-repo.github.io/BASTION/build.html).
+The original optional PDF remains complete and is never fetched by computation.
+Original downloads already preserve exact native JSON bytes; the new inspection
+view makes that format visible. Stop/Retry retains independent drafts/selection.
+Source remains private and requires existing authorized access.
 
 Install the pinned wasm32 target and wasm-bindgen-cli 0.2.127 first. Hosted CI
 checks a pinned binding-generator download before use. Eighteen actual-WASM browser

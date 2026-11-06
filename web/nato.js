@@ -3,8 +3,8 @@ const names={'france':'France','united-kingdom':'United Kingdom','canada':'Canad
 const percent=bps=>`${(bps/100).toFixed(2)}%`;
 function node(tag,text){const el=document.createElement(tag);el.textContent=text;return el;}
 const actions=['apply','reset','aggregate','none'];let worker,ready=false,revision=0,timer,result,canonical,attempt=0;
-function invalidate(message){revision++;clearTimeout(timer);result=null;canonical=null;$('results').hidden=true;$('download').disabled=true;$('status').textContent=message;}
-function fail(message){attempt++;ready=false;worker?.terminate();invalidate(message);for(const id of actions)$(id).disabled=true;}
+function invalidate(message){revision++;if(ready)clearTimeout(timer);result=null;canonical=null;$('native-result').textContent='';$('results').hidden=true;$('download').disabled=true;$('status').textContent=message;}
+function fail(message){clearTimeout(timer);$('stop').disabled=true;attempt++;ready=false;worker?.terminate();invalidate(message);for(const id of actions)$(id).disabled=true;}
 function render(data){
  const selected=data.selected;$('selected').textContent=selected?`United States: ${percent(data.full.us_gdp_bps)} of GDP. ${names[selected.id]}: ${percent(selected.gdp_bps)} of GDP. Signed US minus entry: ${selected.us_gap_bps} basis points. Diagnostic context, not a target.`:'No comparison selected. Source observations remain present; no missing value is converted to zero.';
  const rows=[{id:'united-states',gdp_bps:data.full.us_gdp_bps,us_gap_bps:null},...data.full.peers];
@@ -17,13 +17,14 @@ function render(data){
 }
 function apply(){if(!ready)return;invalidate('Comparing expenditure context locally in Rust WebAssembly…');timer=setTimeout(()=>fail('Expenditure calculation timed out. Restart the engine.'),15000);worker.postMessage({task:'nato',id:revision,input:'nato-source:'+$('peer').value});}
 function choose(id){$('peer').value=id;apply();}
-function start(){const generation=++attempt;worker?.terminate();ready=false;$('peer').disabled=true;for(const id of actions)$(id).disabled=true;invalidate('Loading expenditure Rust WebAssembly…');
+function start(){const generation=++attempt;clearTimeout(timer);worker?.terminate();ready=false;$('stop').disabled=false;$('peer').disabled=true;for(const id of actions)$(id).disabled=true;invalidate('Loading expenditure Rust WebAssembly…');
  try{
   worker=new Worker(new URL('worker.js',import.meta.url),{type:'module'});timer=setTimeout(()=>{if(generation===attempt)fail('Expenditure engine loading timed out. Restart to retry.');},20000);
   worker.onerror=()=>{if(generation===attempt)fail('Unable to start expenditure Rust WebAssembly. Restart to retry.');};
-  worker.onmessage=({data})=>{if(generation!==attempt)return;if(data.type==='ready'){clearTimeout(timer);ready=true;$('peer').disabled=false;for(const id of actions)$(id).disabled=false;apply();return;}if(data.type==='fatal'){fail(`Unable to load expenditure Rust WebAssembly: ${data.message}`);return;}if(data.id!==revision)return;clearTimeout(timer);if(data.type==='error'){invalidate(`Cannot compare expenditure: ${data.message}`);return;}try{canonical=data.canonical;result=JSON.parse(canonical);render(result);$('status').textContent='Expenditure comparison ready · computed locally in Rust WebAssembly.';}catch(error){fail(`Cannot display expenditure: ${error.message}`);}};
+  worker.onmessage=({data})=>{if(generation!==attempt)return;if(data.type==='ready'){if(ready)return;clearTimeout(timer);ready=true;$('peer').disabled=false;for(const id of actions)$(id).disabled=false;apply();return;}if(data.type==='fatal'){fail(`Unable to load expenditure Rust WebAssembly: ${data.message}`);return;}if(data.id!==revision)return;clearTimeout(timer);if(data.type==='error'){invalidate(`Cannot compare expenditure: ${data.message}`);return;}try{canonical=data.canonical;result=JSON.parse(canonical);render(result);$('native-result').textContent=canonical;$('status').textContent='Expenditure comparison ready · computed locally in Rust WebAssembly.';}catch(error){fail(`Cannot display expenditure: ${error.message}`);}};
  }catch(error){if(generation===attempt)fail(`Unable to start expenditure Rust WebAssembly: ${error.message}. Restart to retry.`);}
 }
+$('stop').addEventListener('click',()=>fail('Expenditure comparison stopped. Restart to retry.'));
 $('peer').addEventListener('change',()=>invalidate('Selection changed. Apply to refresh the comparison.'));
 $('apply').addEventListener('click',apply);$('reset').addEventListener('click',()=>choose('france'));$('aggregate').addEventListener('click',()=>choose('nato-total'));$('none').addEventListener('click',()=>choose('none'));$('restart').addEventListener('click',start);
 $('download').addEventListener('click',()=>{if(!result)return;const url=URL.createObjectURL(new Blob([canonical],{type:'application/json'})),link=node('a','');link.href=url;link.download='bastion-nato-2025-context.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});start();

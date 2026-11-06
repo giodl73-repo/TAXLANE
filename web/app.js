@@ -4,8 +4,8 @@ const percent=value=>value===null?'Held / not established':`${new Intl.NumberFor
 const observed=(o,isPercent=false)=>o.state==='current'?(isPercent?percent(o.value):String(o.value)):`${o.state} · held${o.value===null?'':` (${isPercent?percent(o.value):o.value} observation)`}`;
 let worker,ready=false,timer,revision=0,examples,result,canonical,attempt=0,downloads,draftEdited=false;
 function status(text){$('status').textContent=text;}
-function invalidate(text){revision++;if(ready)clearTimeout(timer);result=null;canonical=null;$('results').hidden=true;$('download').disabled=true;if(text)status(text);}
-function fatal(text){clearTimeout(timer);attempt++;ready=false;downloads?.abort();worker?.terminate();invalidate(text+(/[.!?]$/.test(text)?' ':'. ')+'Retry the comparison when you are ready.');for(const id of ['compare','reset','missing','safety'])$(id).disabled=true;$('retry').hidden=false;$('retry').disabled=false;}
+function invalidate(text){revision++;if(ready)clearTimeout(timer);result=null;canonical=null;$('native-result').textContent='';$('results').hidden=true;$('download').disabled=true;if(text)status(text);}
+function fatal(text){clearTimeout(timer);attempt++;ready=false;downloads?.abort();worker?.terminate();invalidate(text+(/[.!?]$/.test(text)?' ':'. ')+'Retry the comparison when you are ready.');for(const id of ['compare','reset','missing','safety'])$(id).disabled=true;$('retry').hidden=false;$('retry').disabled=false;$('stop').disabled=true;}
 function render(data){
  $('baseline').textContent=`Baseline floor: ${percent(data.baseline.readiness_floor_bps)} · ${label(data.baseline.posture)} · bottleneck: ${data.baseline.bottlenecks.map(label).join(', ')||'not established'}. Held facets: ${data.baseline.held_facets.map(label).join(', ')||'none'}.`;
  $('remedies').replaceChildren(...data.remedies.map(remedy=>{const article=node('article');article.className='remedy';article.dataset.id=remedy.id;article.append(node('h3',label(remedy.id)),node('p',`Model floor: ${percent(remedy.readiness_floor_bps)} · ${label(remedy.posture)}. Floor change: ${remedy.floor_change_bps===null?'Held':`${remedy.floor_change_bps} bps`}.`),node('p',`Bottlenecks: ${remedy.bottlenecks.map(label).join(', ')||'not established'}. Held facets: ${remedy.held_facets.map(label).join(', ')||'none'}. Safety regression: ${remedy.safety_regression?'Yes — held':'No detected regression'}.`),node('p',`Resource index: ${observed(remedy.resource_index)} · Lead time: ${observed(remedy.lead_time_days)} days · Transition burden: ${observed(remedy.transition_burden_bps,true)}.`));return article;}));
@@ -20,7 +20,7 @@ $('download').addEventListener('click',()=>{if(!result)return;const url=URL.crea
 async function start(){
  const generation=++attempt;clearTimeout(timer);ready=false;downloads?.abort();worker?.terminate();invalidate('Loading Rust WebAssembly…');
  for(const id of ['compare','reset','missing','safety'])$(id).disabled=true;
- $('retry').hidden=true;$('retry').disabled=true;downloads=new AbortController();
+ $('retry').hidden=true;$('retry').disabled=true;$('stop').disabled=false;downloads=new AbortController();
  try{
   if(!examples){
    const loaded=await Promise.all(['readiness-remedies.fixture','browser-missing.fixture','browser-safety.fixture'].map(async file=>{const response=await fetch(file,{signal:AbortSignal.any([downloads.signal,AbortSignal.timeout(10000)])});if(!response.ok)throw Error(`Fixture failed (${response.status})`);return response.text();}));
@@ -30,8 +30,9 @@ async function start(){
   worker=new Worker(new URL('worker.js',import.meta.url),{type:'module'});
   timer=setTimeout(()=>{if(generation===attempt)fatal('Rust WebAssembly loading timed out.');},15000);
   worker.onerror=()=>{if(generation===attempt)fatal('Unable to start Rust WebAssembly.');};
-  worker.onmessage=({data})=>{if(generation!==attempt)return;if(data.type==='ready'){clearTimeout(timer);ready=true;for(const id of ['compare','reset','missing','safety'])$(id).disabled=false;compare();return;}if(data.type==='fatal'){fatal(`Unable to load Rust WebAssembly: ${data.message}`);return;}if(data.id!==revision)return;clearTimeout(timer);if(data.type==='error'){invalidate(`Cannot compare: ${data.message}`);return;}try{canonical=data.canonical;result=JSON.parse(canonical);render(result);status('Comparison ready · computed locally in Rust WebAssembly.');}catch(error){fatal(`Cannot display result: ${error.message}`);}};
+  worker.onmessage=({data})=>{if(generation!==attempt)return;if(data.type==='ready'){if(ready)return;clearTimeout(timer);ready=true;for(const id of ['compare','reset','missing','safety'])$(id).disabled=false;compare();return;}if(data.type==='fatal'){fatal(`Unable to load Rust WebAssembly: ${data.message}`);return;}if(data.id!==revision)return;clearTimeout(timer);if(data.type==='error'){invalidate(`Cannot compare: ${data.message}`);return;}try{canonical=data.canonical;result=JSON.parse(canonical);render(result);$('native-result').textContent=canonical;status('Comparison ready · computed locally in Rust WebAssembly.');}catch(error){fatal(`Cannot display result: ${error.message}`);}};
  }catch(error){if(generation===attempt)fatal(`Unable to load examples or start the engine: ${error.message}`);}
 }
+$('stop').addEventListener('click',()=>fatal('Comparison stopped.'));
 $('retry').addEventListener('click',start);
 start();

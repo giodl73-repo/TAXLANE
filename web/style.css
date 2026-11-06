@@ -3,3 +3,5 @@
 .remedy{padding:1rem 0;border-bottom:1px solid #ccd8d1}#input{width:100%;box-sizing:border-box}table{min-width:760px}header nav{display:flex;gap:1rem}.table-scroll{overflow-x:auto}article p{overflow-wrap:anywhere}
 
 select{font:inherit;max-width:100%;padding:10px;background:white;border:1px solid #526463}#nato-status{font-weight:600;min-height:2em}#nato-source{scroll-margin-top:20px}#nato-rows td,#nato-categories td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}#nato-rows small{display:block;font-weight:400;font-size:12px}
+
+pre{max-width:100%;overflow:auto;white-space:pre;font:12px/1.6 ui-monospace,monospace;padding:14px;background:#fff;border:1px solid #bfc9c5}.build-guide code,.build-guide li{overflow-wrap:anywhere}.build-guide dd{margin:8px 0 24px}

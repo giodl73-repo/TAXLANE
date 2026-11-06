@@ -1,0 +1,101 @@
+{
+  "records": [
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-02/00-receipt.json.gz",
+      "original_path": "C:\\src\\bastion-self-service-qualification-20261106\\original-baseline-v1\\receipt.json",
+      "original_bytes": 5731,
+      "original_sha256": "5f1ae2aaaa24e10a36449f4b2d07f5db2f09406ef619d665fe01421fcaa24db9",
+      "gzip_bytes": 1745,
+      "gzip_sha256": "d586a5b36b2194b271b4a9e1dfd5d1a02a646e293a183f5c814d9d0843c7d14d"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-02/01-browser-report.json.gz",
+      "original_path": "C:\\src\\bastion-self-service-qualification-20261106\\original-baseline-v1\\browser-report.json",
+      "original_bytes": 21127,
+      "original_sha256": "c745729b7f2ea2816501da340b3b83c6aa13c5c28c6486baac5824c1c76664a6",
+      "gzip_bytes": 2399,
+      "gzip_sha256": "f0cefda783834d945ae334e76172e81130860595d7056b3cacc9d41bb4be4956"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-02/02-receipt.json.gz",
+      "original_path": "C:\\src\\bastion-self-service-qualification-20261106\\original-response-matrix-v1\\receipt.json",
+      "original_bytes": 1083,
+      "original_sha256": "a768daf455b4cf4984ebe459e3b9c107ce46f57a8f7a1734dba38ec84f41aefa",
+      "gzip_bytes": 587,
+      "gzip_sha256": "b83de887b1a1df287fe831599317367b9f6d3845399ec9d7dfbb3a46edece2e3"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-02/03-controls.jsonl.gz",
+      "original_path": "C:\\src\\bastion-self-service-qualification-20261106\\original-response-matrix-v1\\controls.jsonl",
+      "original_bytes": 2270115,
+      "original_sha256": "7e66a9c923d5ffda4921808f96541d4d618626ad9e6546f9e0cff6f0010974b0",
+      "gzip_bytes": 21340,
+      "gzip_sha256": "c57e24436db3c7711715719567c6528fffa6c07b00bbce84e599fb0fd33e921e"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-02/04-native.jsonl.gz",
+      "original_path": "C:\\src\\bastion-self-service-qualification-20261106\\original-response-matrix-v1\\native.jsonl",
+      "original_bytes": 2241804,
+      "original_sha256": "e83ae5ac6410699f0ec7a55988c5591ad7e85ed615e76829b53d7cf8cd28783b",
+      "gzip_bytes": 24525,
+      "gzip_sha256": "c689668d669e7150a1aad67f9c1098fa10f5db5d493882d666c60aa47e7fb545"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-02/05-wasm-receipt.json.gz",
+      "original_path": "C:\\src\\bastion-self-service-qualification-20261106\\original-response-matrix-v1\\wasm-receipt.json",
+      "original_bytes": 465,
+      "original_sha256": "56e45f8043c7d828141290cb198ea24bd82df3690cda47b13031b6f3c1e427c6",
+      "gzip_bytes": 322,
+      "gzip_sha256": "0de6dde51e97e07975d8db9bed6ff999ca9948abce1b60ff9027924b99ed09df"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-02/06-receipt.json.gz",
+      "original_path": "C:\\src\\bastion-self-service-qualification-20261106\\original-actual-worker-v1\\receipt.json",
+      "original_bytes": 786,
+      "original_sha256": "1116c15d403b2277c1203c614c5966a393707e932e1f11268faff2ff2f24a7d3",
+      "gzip_bytes": 504,
+      "gzip_sha256": "b027f059942ccb16fd7aff1942e40b1f8b83291b6cbec0e759bfdaa3f8c9e0b6"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-02/07-input-author-receipt.json.gz",
+      "original_path": "C:\\src\\bastion-self-service-qualification-20261106\\input-author-receipt.json",
+      "original_bytes": 13163,
+      "original_sha256": "3937997d19af1ab4c9f18871b941e4e6c257fd4ba88f0a1ce8c2f5f2cddc88ab",
+      "gzip_bytes": 4285,
+      "gzip_sha256": "7521e3086c01b30a32fa8822f3154bc2a36c6b9c1f21503f425d5e76346e37bb"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-02/08-initial-trust-tests.stderr.gz",
+      "original_path": "C:\\src\\bastion-self-service-qualification-20261106\\initial-trust-tests.stderr",
+      "original_bytes": 5269,
+      "original_sha256": "d238183b268eac1d55e8bf8505bac540e766e2e69562b2db9834b9cc3c50a311",
+      "gzip_bytes": 1187,
+      "gzip_sha256": "f61da8c93d56d73a17cad232363eb2e276c2d3e4d6678aedbe82489d24440bb5"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-02/09-receipt.json.gz",
+      "original_path": "C:\\src\\bastion-self-service-qualification-20261106\\owned-rust-v1\\receipt.json",
+      "original_bytes": 769,
+      "original_sha256": "150cc004eb8f44438004fc2ad113728d881455dd544031477ddba98de2a82102",
+      "gzip_bytes": 453,
+      "gzip_sha256": "bea24f51396c07cf4d71b86d9e7672125abb8b0b1706cf4061322b5a678923e8"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-02/10-owned-python-verifier.stdout.gz",
+      "original_path": "C:\\src\\bastion-self-service-qualification-20261106\\owned-python-verifier.stdout",
+      "original_bytes": 303,
+      "original_sha256": "31dc2eaeb988e9e4e3e6ab5b4752aae2b633f7db12f7afb95e27626a42e40c2e",
+      "gzip_bytes": 247,
+      "gzip_sha256": "29ffe7e7d87f948a49c0072258bfa0860e8321016c5a3faafa5c4faa06d41554"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-02/11-runtime-notice-receipt.json.gz",
+      "original_path": "C:\\src\\bastion-self-service-qualification-20261106\\runtime-notice-receipt.json",
+      "original_bytes": 601,
+      "original_sha256": "d24d0319206b535f338e9409957a2854a68fae3a4c7c0f22ed20e68bcb0770c8",
+      "gzip_bytes": 388,
+      "gzip_sha256": "135494b8eb1d6b6800451f2030b0f42d5e32f0b43e22d36cc6d981a293039e0d"
+    }
+  ],
+  "delivery_qualified": false
+}
