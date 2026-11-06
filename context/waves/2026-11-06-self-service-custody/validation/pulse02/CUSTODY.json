@@ -1,0 +1,113 @@
+{
+  "records": [
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse02/commands.json.gz",
+      "raw_bytes": 2033,
+      "raw_sha256": "1be57286c08c60cd8ba974fa82c5d6bfa9d785c12db13a978182562a0064b719",
+      "gzip_sha256": "682398fa66fa4fcffdb92d2d5e96b6656e42679d25efd2e70eb4da0b6f185076"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse02/fresh-home-native.stderr.gz",
+      "raw_bytes": 1210,
+      "raw_sha256": "1825cb16680663e1b0062903cd9cd97bcbb9ea459f747fe5bfcbd1d02c5656c6",
+      "gzip_sha256": "f0eaf9e5660a0d697ebb0ccb6063f79fdddaaadd2a8c41ae2f3e5bafe9b69c35"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse02/fresh-home-native.stdout.gz",
+      "raw_bytes": 3051,
+      "raw_sha256": "82cf40da7487ab86afd71df4a7c66b3a67616f023cbbf13963ec6340a0e67422",
+      "gzip_sha256": "46d1fc4f17e15a980cdf7190a549a11f55b3b4c282e4bb7902ce9d2309579e1f"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse02/fresh-home-wasm.stderr.gz",
+      "raw_bytes": 509,
+      "raw_sha256": "975b4755c4b8a355ee5fc17e5e08afc381f594b392caa8b5444ad14ced520dcc",
+      "gzip_sha256": "31f95ac0ce5fe88a04259753f0d8842ada199a6fc319e86ca384e04346ad5265"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse02/fresh-home-wasm.stdout.gz",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse02/owned-input-final-readback.stderr.gz",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse02/owned-input-final-readback.stdout.gz",
+      "raw_bytes": 254,
+      "raw_sha256": "c01759bfd38db753c30120bf2569d5a90c0d25bae4b8b4f55d77c989e3061794",
+      "gzip_sha256": "0c42e090f2383e772d9c5c5b623c3c1242a0b0c8dee2ef8e2224544b0644224d"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse02/owned-wheel-pdf.stderr.gz",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse02/owned-wheel-pdf.stdout.gz",
+      "raw_bytes": 254,
+      "raw_sha256": "c01759bfd38db753c30120bf2569d5a90c0d25bae4b8b4f55d77c989e3061794",
+      "gzip_sha256": "0c42e090f2383e772d9c5c5b623c3c1242a0b0c8dee2ef8e2224544b0644224d"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse02/readme-example.stderr.gz",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse02/readme-example.stdout.gz",
+      "raw_bytes": 216,
+      "raw_sha256": "eda8272287dd29b23fbe00a5d3c4b7276a560ce5ae3a20dff27aa2c724836959",
+      "gzip_sha256": "7d46f9a22c4d3b4650e38f803ec57498c2d815e8236e8eb26a9732cfc6013653"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse02/receipt.json.gz",
+      "raw_bytes": 1171,
+      "raw_sha256": "027d47b03f15e72611938bed5c116c314f8c95db9f0d893d3bc12bb89748b05e",
+      "gzip_sha256": "0e24d1a5be07300022cc88fc64bd4d907c72e4c450f0246a6b0427e58821326c"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse02/receive-without-git-cargo-path.stderr.gz",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse02/receive-without-git-cargo-path.stdout.gz",
+      "raw_bytes": 158,
+      "raw_sha256": "969fe691414ef330b2944750fbe89dd8ca9447153abd48ac229e8d5c8186b9f6",
+      "gzip_sha256": "b54c220c9a3819217b4e643784d70f99c233a8c7ebaf6ebb750eeda395b9729a"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse02/SOURCE-MANIFEST.json.gz",
+      "raw_bytes": 21789,
+      "raw_sha256": "7806cc5061327ffbd0d9e9e7b95ed8460afc08ab6c0e60d5282a9132e76646c7",
+      "gzip_sha256": "bd5a4e6e5e2232b5749b65bba4e48d43dc6d66089f3d775ccde62164c68034bd"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse02/matrix-check-fresh-wasm.mjs.gz",
+      "raw_bytes": 2366,
+      "raw_sha256": "32bb176bee5bee8827ddd44c9443178f6fd00336372ce595b808b112e990505d",
+      "gzip_sha256": "c331492a3644182b12a752eb5c81196641b0e0674e1a3396efa7df0bf94c2aee"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse02/matrix-prior-harness-observation.json.gz",
+      "raw_bytes": 269,
+      "raw_sha256": "7621712c4cff1eaf91c7fd66adcf657b6ea7305602990fe4a3a7b43ce5594236",
+      "gzip_sha256": "1e0229ca329f22f0e7da4235af202a844af42d0407a496aa347c20c39e281171"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse02/matrix-wasm-receipt.json.gz",
+      "raw_bytes": 872,
+      "raw_sha256": "6bcfdc0e30e7077b673d13068dc57a4c33fbd584818e0634555f685e4cef2cba",
+      "gzip_sha256": "114524f1b60f1ecdc9ff35293f7655e03f506eea54faefb2ae26968efdd37b47"
+    }
+  ],
+  "scope": "Local private741f894 complete source reception/native/core input proof. Full runtime/source-independent builder, private artifact custody, authorized public product/default/live qualification remain open."
+}

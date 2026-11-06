@@ -42,7 +42,7 @@ cargo fmt --all --check
 cargo test --locked --workspace --all-targets
 cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo run --locked --quiet --bin lifeline -- analyze fixtures/cedar-benefit-path.tsv
-python tools/build-pages.py
+python tools/build-pages.py --inputs ../new-lifeline-python-inputs --cargo-home ../new-lifeline-cargo-home --target ../new-lifeline-target
 npm ci
 npx playwright install chromium
 npm test
@@ -84,3 +84,36 @@ conversion). No PDF parser is shipped to the browser. Install with
 The existing synthetic path's behavior and original four browser cases remain.
 Monthly participation/benefit averages and annual nominal costs are not a
 household resource path, eligibility rule, service outcome or savings estimate.
+
+
+## Complete private source and exact native results — WP-WEB-004
+
+The candidate builder keeps full source private, in a separate complete-source
+artifact directory outside Pages. `--inputs` and `--cargo-home` must be new,
+separate destinations; `--target` may name an explicit existing shared local
+compiled cache. Runtime/source outputs must be new; runtime lives below `dist`.
+The full source snapshot verifies Git commit/tree/blob/modes, or the independently
+verified supplement after reception outside Git. The unchanged source verifier
+consumes the owned original pypdf wheel directly in an isolated `python -I -S`
+process; no pip installation or dependency network access is needed. Rust has no
+external package dependencies and builds offline under the original lockfile.
+
+Complete source/receiver downloads require existing authorized private repository
+access. Public Pages contains only the existing authorized task/data, versioned
+and stable runtime routes, original grants, release/build metadata and native
+examples computed from public Cedar and the existing four frozen year pairs.
+The original runtime budget remains 5 MB. No private wheel, source archive,
+receiver, Rust source file or research content belongs in Pages.
+
+Separate exact native JSON inspection/download preserves the original Rust
+canonical string for each pane. The existing pretty JSON/TSV filenames and
+formats remain. Stop terminates only that pane and clears current results and
+exports; Retry keeps its edited rows or selected years. Input edits, ordinary
+native errors, fatal failures and old replies cannot restore obsolete outputs.
+The original fixture/initialization/calculation deadlines remain; this adds no
+storage, network submission, eligibility rule, source refresh or fiscal authority.
+
+See the repo-local self-service wave for actual validation receipts. Candidate
+integration is not a hosted/default/private artifact or anonymous live delivery
+qualification. The no-JavaScript `build.html` guide belongs to the built artifact;
+all source links remain explicitly private.

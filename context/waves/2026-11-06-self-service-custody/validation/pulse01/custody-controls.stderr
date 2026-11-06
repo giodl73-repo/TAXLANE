@@ -1,0 +1,27 @@
+test_existing_destination_never_changes (test_build_inputs.BuildInputs.test_existing_destination_never_changes) ... ok
+test_explicit_pdf_build_uses_isolated_no_site_interpreter (test_build_inputs.BuildInputs.test_explicit_pdf_build_uses_isolated_no_site_interpreter) ... ok
+test_new_inputs_read_back_without_executing_code (test_build_inputs.BuildInputs.test_new_inputs_read_back_without_executing_code) ... ok
+test_original_full_wheel_record_and_grant (test_build_inputs.BuildInputs.test_original_full_wheel_record_and_grant) ... ok
+test_original_hash_rejects_corruption_truncation_and_trailing (test_build_inputs.BuildInputs.test_original_hash_rejects_corruption_truncation_and_trailing) ... ok
+test_owned_readback_rejects_extra_code_directory_and_changed_metadata (test_build_inputs.BuildInputs.test_owned_readback_rejects_extra_code_directory_and_changed_metadata) ... ok
+test_source_and_protected_target_overlaps_rejected_before_writes (test_build_inputs.BuildInputs.test_source_and_protected_target_overlaps_rejected_before_writes) ... ok
+test_source_manifest_requirement_and_notice_cannot_drift (test_build_inputs.BuildInputs.test_source_manifest_requirement_and_notice_cannot_drift) ... ok
+test_archive_and_file_count_limits (test_source_custody.SourceCustody.test_archive_and_file_count_limits) ... ok
+test_case_and_unicode_aliases (test_source_custody.SourceCustody.test_case_and_unicode_aliases) ... ok
+test_changed_original (test_source_custody.SourceCustody.test_changed_original) ... ok
+test_complete_deterministic_replay (test_source_custody.SourceCustody.test_complete_deterministic_replay) ... ok
+test_duplicate_file (test_source_custody.SourceCustody.test_duplicate_file) ... ok
+test_external_sha (test_source_custody.SourceCustody.test_external_sha) ... ok
+test_file_directory_collision (test_source_custody.SourceCustody.test_file_directory_collision) ... ok
+test_git_administrative_paths_never_reach_restore (test_source_custody.SourceCustody.test_git_administrative_paths_never_reach_restore) ... ok
+test_git_commit_identity (test_source_custody.SourceCustody.test_git_commit_identity) ... ok
+test_links_and_sparse (test_source_custody.SourceCustody.test_links_and_sparse) ... ok
+test_preserve_existing_and_protected_destinations (test_source_custody.SourceCustody.test_preserve_existing_and_protected_destinations) ... ok
+test_readback_rejects_mutation_and_local_override (test_source_custody.SourceCustody.test_readback_rejects_mutation_and_local_override) ... ok
+test_trailing_truncated_and_bounded_xz (test_source_custody.SourceCustody.test_trailing_truncated_and_bounded_xz) ... ok
+test_unsafe_paths_and_modes (test_source_custody.SourceCustody.test_unsafe_paths_and_modes) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 1.462s
+
+OK

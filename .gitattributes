@@ -1,3 +1,7 @@
 * text=auto eol=lf
 
 data/snap/annualsummary-7.pdf binary
+
+build-inputs/*.whl binary
+notices/*-COMPONENTS-LICENSE.txt -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+notices/rust-1.95.0-COPYRIGHT-library.html -text whitespace=-blank-at-eol,-blank-at-eof
