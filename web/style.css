@@ -4,3 +4,5 @@ select{font:inherit;max-width:100%;padding:10px;color:var(--ink);background:whit
 
 /* Keep private-source navigation readable at narrow widths. */
 header{flex-wrap:wrap}header nav{flex-wrap:wrap}
+
+pre{max-width:100%;overflow:auto;white-space:pre;font:12px/1.6 ui-monospace,monospace;padding:14px;background:#fff;border:1px solid var(--line)}.build-guide code{overflow-wrap:anywhere}.build-guide dd{margin:8px 0 24px}.build-guide li{overflow-wrap:anywhere}

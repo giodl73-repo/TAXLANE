@@ -7,12 +7,14 @@ const edited = new Set();
 const encoder = new TextEncoder();
 function clearResults(message) {
   revision++; result = null; $('results').hidden = true; $('download').disabled = true;
+  for(const id of ['service-native-download','adequacy-native-download'])$(id).disabled=true;
+  for(const id of ['service-native','adequacy-native'])$(id).textContent='';
   if(ready) clearTimeout(timer); if(message) status(message);
 }
 function fail(message) {
   clearTimeout(timer); attempt++; ready = false; downloads?.abort(); worker?.terminate(); clearResults(message+(/[.!?]$/.test(message)?' ':'. ')+'Retry the comparison when you are ready.');
   $('compare').disabled = true; $('reset').disabled = true; $('held').disabled = true;
-  $('retry').hidden = false; $('retry').disabled = false;
+  $('retry').hidden = false; $('retry').disabled = false; $('stop').disabled=true;
 }
 function node(tag, text, className) {
   const element = document.createElement(tag); if(text !== undefined) element.textContent = text;
@@ -51,6 +53,7 @@ function render(service, adequacy) {
     table.append(head,body);scroll.append(table);section.append(scroll);return section;
   }));
   $('results').hidden = false; $('download').disabled = false;
+  for(const id of ['service-native-download','adequacy-native-download'])$(id).disabled=false;
 }
 function compare() {
   if(!ready) return;
@@ -76,7 +79,7 @@ $('download').addEventListener('click', () => {
 async function start() {
   const generation=++attempt;clearTimeout(timer);ready=false;downloads?.abort();worker?.terminate();clearResults('Loading Rust WebAssembly…');
   for(const id of ['compare','reset','held']) $(id).disabled=true;
-  $('retry').hidden=true;$('retry').disabled=true;downloads=new AbortController();
+  $('retry').hidden=true;$('retry').disabled=true;$('stop').disabled=false;downloads=new AbortController();
   try {
   if(!examples) {
     const loaded=await Promise.all(['cohort-service-path.fixture','cohort-adequacy-distribution.fixture'].map(async path => {
@@ -91,15 +94,20 @@ async function start() {
   worker.onerror=()=>{if(generation===attempt)fail('Unable to start Rust WebAssembly.');};
   worker.onmessage=({data})=>{
     if(generation!==attempt)return;
-    if(data.type==='ready') {clearTimeout(timer);ready=true;for(const id of ['compare','reset','held']) $(id).disabled=false;compare();return;}
+    if(data.type==='ready') {if(ready)return;clearTimeout(timer);ready=true;for(const id of ['compare','reset','held']) $(id).disabled=false;compare();return;}
     if(data.type==='fatal') {fail(`Unable to load Rust WebAssembly: ${data.message}`);return;}
     if(data.id!==revision) return;
     clearTimeout(timer);
     if(data.type==='error') {clearResults(`Cannot compare: ${data.message}`);return;}
-    try {const service=JSON.parse(data.service),adequacy=JSON.parse(data.adequacy);render(service,adequacy);result=data;status('Comparison ready · computed locally in Rust WebAssembly.');}
+    try {const service=JSON.parse(data.service),adequacy=JSON.parse(data.adequacy);render(service,adequacy);result=data;$('service-native').textContent=data.service;$('adequacy-native').textContent=data.adequacy;status('Comparison ready · computed locally in Rust WebAssembly.');}
     catch {fail('Invalid calculation response.');}
   };
   } catch(error) {if(generation===attempt)fail(`Unable to load examples or start the engine: ${error.message}`);}
 }
+$('stop').addEventListener('click',()=>fail('Comparison stopped.'));
+for(const kind of ['service','adequacy'])$(kind+'-native-download').addEventListener('click',()=>{
+  if(!result)return;const url=URL.createObjectURL(new Blob([result[kind]],{type:'application/json'}));
+  const link=node('a');link.href=url;link.download='anchor-'+kind+'-native.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
 $('retry').addEventListener('click',start);
 start();

@@ -74,13 +74,32 @@ drafts, including empty drafts, survive independently; SSA restart retains its
 selected view. Stale outputs/downloads stay unavailable until fresh Rust results
 succeed. Drafts remain session-local and are lost on a full page reload.
 
-Browser verification: `npm ci`, `npx playwright install chromium`, then
-`python tools/build-pages.py` and `npm test`. Install the WASM target and
-`wasm-bindgen-cli` **0.2.127** first; the workflow uses a checksum-pinned upstream
-binary. Native verification remains `cargo fmt --all --check`,
+Browser verification requires Python 3.12+, Rust 1.95.0 with its WASM target,
+native linker/standard library, `wasm-bindgen-cli` **0.2.127**, Node 22 and the
+locked browser test packages. The workflow uses a checksum-pinned upstream
+binding-generator binary. With a clean committed checkout or verified complete
+private source, build into new input/home/private-artifact folders:
+
+```powershell
+python tools/build-pages.py --inputs ../anchor-inputs --cargo-home ../anchor-cargo-home --target ../anchor-target --source-output ../anchor-private-source-artifacts
+npm ci
+npx playwright install chromium
+npm test
+```
+
+The builder restores all original locked Rust sources and builds offline. It
+acquires no tools and preserves existing output folders. The default runtime is
+`dist/ANCHOR`; complete source/receiver artifacts stay outside source and dist.
+Use new input/home/source-output/runtime destinations for another build; an
+explicit compiled target may be reused. See the [self-service recipe](docs/self-service.md)
+and the [public noJS guide](https://giodl73-repo.github.io/ANCHOR/build.html) for
+revision-specific hashes and existing authorized private source access.
+Native verification remains `cargo fmt --all --check`,
 `cargo test --locked --workspace --all-targets`, and
-`cargo clippy --locked --workspace --all-targets -- -D warnings`.
-See [WP-WEB-001](docs/vtrace/WP_WEB_001.md) for scope and release evidence.
+`cargo clippy --locked --workspace --all-targets -- -D warnings` with dependencies
+available. `tools/check-native.py` uses the verified owned folders for all
+original native/README gates. See [WP-WEB-001](docs/vtrace/WP_WEB_001.md) and
+[WP-WEB-004](docs/vtrace/WP_WEB_004.md) for scope and verification contracts.
 
 ANCHOR now provides twelve executable, bounded semantic features:
 
