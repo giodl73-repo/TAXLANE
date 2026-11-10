@@ -1,0 +1,38 @@
+[
+  {
+    "path": "baseline.json.gz",
+    "bytes": 5863,
+    "sha256": "dcfa39fab5a895aac9e69e8e0423a5eafee7bd4ac10a80b42b63e7049154b9e7",
+    "gzip_sha256": "ab9e33cb54c5235906d4c763bb9e101e3e0f567b33a77372a79136cbcf075219"
+  },
+  {
+    "path": "responses.json.gz",
+    "bytes": 720,
+    "sha256": "d90c66462f84492d5ddd9f241f7b54043f736dfb950be87efe2539e9b8eaa234",
+    "gzip_sha256": "d22d29d03b001500d7aa8bc309773ed5323605db4e6e7095532607aa190e9c26"
+  },
+  {
+    "path": "controls.jsonl.gz",
+    "bytes": 537829,
+    "sha256": "93b398fbc5413c34e5e0523c4515c3ca887f97409365e3cee9f493b825fdbecb",
+    "gzip_sha256": "a600354b16ef46a6ac7625f68d1b4cf7de78712f1b658af7af07f5657715fc24"
+  },
+  {
+    "path": "native.jsonl.gz",
+    "bytes": 602575,
+    "sha256": "9b831576d743aca235880ba6efa70926bddfc47a629ff4df6fea522f02631eb4",
+    "gzip_sha256": "b5808afdaaa942122158a88efe1054f8e33d9ce64848abd8572303c6199769b3"
+  },
+  {
+    "path": "independent.json.gz",
+    "bytes": 57,
+    "sha256": "ac7f1ad47fdf3b2d8dabee66c51ba189ea3d46c16574f5f08f65ffde035b1b54",
+    "gzip_sha256": "08e7d224b2ac003000b858d156987ee49c2aae77dff974da6a0cd73f92ddff94"
+  },
+  {
+    "path": "checkpoint-wasm.json.gz",
+    "bytes": 529,
+    "sha256": "5ec5eba34981a7df63188e044de112cab2951bfdc9adc3fcbee36e991e182dd3",
+    "gzip_sha256": "9210880f22b6d0bf322db8ee076630088c673669e1ebab54e22b5484b1b6fd1d"
+  }
+]
