@@ -1,0 +1,14 @@
+[
+  {
+    "path": "receipt.json.gz",
+    "raw_bytes": 67541,
+    "raw_sha256": "ff30230b05f6418ec809ec6b71ee739a438eea27e1a58c109104407dc6e6b559",
+    "gzip_sha256": "81f6533f22b20b0b3f676f73441ffeb26e9275a592d2b61b500b5295731cd7af"
+  },
+  {
+    "path": "commands.json.gz",
+    "raw_bytes": 3425,
+    "raw_sha256": "2b8aeec0dcefb9a2c4a1a0be3d837ba47f11dfb31b99b0a1d9054b798c21e3fd",
+    "gzip_sha256": "a6ee6b08f605e3de7229ef6532e1486dcf1d177aa12258dd9cac96979ed1c3c2"
+  }
+]

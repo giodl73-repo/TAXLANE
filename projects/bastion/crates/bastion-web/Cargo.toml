@@ -1,0 +1,19 @@
+[package]
+name = "bastion-web"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+bastion-program = { path = "../bastion-program" }
+bastion-remedy-slice = { path = "../bastion-remedy-slice" }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "=0.2.127"
+
+[lints]
+workspace = true
