@@ -1,0 +1,19 @@
+VA VBA Annual Benefits Report source notice
+
+2025-abr.pdf preserves the exact original report bytes from the official URL in
+custody.json, matching the pre-existing fixture checksum. Upstream report and
+third-party material retain their own terms; this notice does not grant new
+rights or imply VA endorsement. COVENANT software licenses remain separate.
+
+page-7.png is a labelled rendering of original PDF page 7, not a replacement
+report or modified financial table. Original/preview SHA-256 values are separate.
+The repository remains private. The full 12.6 MB public VA report is included
+in Pages as an optional content-addressed download, alongside the preview and
+custody. It is excluded from the <5 MB interactive bundle budget; the original
+PDF is capped at 15 MB and the complete Pages artifact at 20 MB. No private
+Rust source is newly published.
+
+Obligations are legally binding commitments, not outlays. Table basis changed
+in 2023. Insurance includes VI&I only; Home Loan Guaranty includes Housing,
+Liquidating and NADL. These program totals are not all VA spending, VHA, NCA,
+an administration/service budget, continuity, quality, need, waste or savings.

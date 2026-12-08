@@ -1,0 +1,14 @@
+{
+  "source_id": "USDA-FNS-SNAP-ANNUAL-2025",
+  "url": "https://www.fns.usda.gov/sites/default/files/resource-files/snap-annualsummary-7.pdf",
+  "captured_at": "2026-10-24T20:01:19.160826+00:00",
+  "sha256": "c5f0903a61e857185b5beb6359974ced4533df3d923f2f1979405ee9be56f9b1",
+  "bytes": 258647,
+  "source_data_as_of": "2026-07-10",
+  "fixture": "fixtures/official/usda-fns-snap-2024-2025.tsv",
+  "extraction": "pypdf 6.11.0 layout text; year-labelled 2024/2025 rows; participation thousands, monthly benefit dollars to cents, annual million dollars to thousand dollars using exact Decimal conversion",
+  "subject_to_revision": true,
+  "price_basis": "nominal dollars by fiscal year",
+  "other_costs": "Federal share of State administrative expenses, Nutrition Education, Employment and Training, and other Federal costs. Not administration alone.",
+  "participation_basis": "average monthly participants in thousands; not annual unique people or eligible population"
+}

@@ -1,0 +1,14 @@
+schema=anchor.adaptive-budget-cycle.v1
+current_version=anchor-cycle-v2
+successor_version=anchor-cycle-v3
+current_rank=2
+successor_rank=3
+owner=benefits-delivery-office
+observed_adequacy_floor_bps=6800
+adequacy_trigger_bps=7000
+observed_annual_balance_millions=-250000
+balance_trigger_millions=-220000
+observed_service_realization_bps=8800
+service_trigger_bps=8500
+action=revise-balanced-adjustment
+evidence_state=current

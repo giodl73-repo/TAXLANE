@@ -1,0 +1,7 @@
+# evidence_label=synthetic_aggregate_example
+# source_id=VA-VBA-ABR-2025
+stage	entered	completed	median_days	rural_access_bps	continuity_bps	appeal_protected	clinical_safety_pass
+referral	10000	9200	7	9000	9400	true	true
+intake	9200	7900	21	8400	8800	true	true
+decision	7900	7300	48	7600	8300	true	true
+handoff	7300	6800	35	7200	7900	true	true

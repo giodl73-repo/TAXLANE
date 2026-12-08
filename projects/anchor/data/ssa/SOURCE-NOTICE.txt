@@ -1,0 +1,17 @@
+SSA source custody notice
+
+highlights.html.txt is the unmodified HTTP response body from the official SSA
+2025 Annual Statistical Supplement highlights URL in custody.json. The .txt
+suffix prevents execution of upstream HTML scripts in this project site.
+Upstream material remains subject to its own government/source terms; ANCHOR's
+original-content license does not claim ownership of it. The publisher states
+that its website is produced and published at U.S. taxpayer expense.
+
+The existing derived fixture declares license=cc0-1.0. That historical label is
+preserved, not represented as a new or independently verified SSA CC0 grant.
+ANCHOR software/content licenses and dependency notices remain separate.
+
+The source page is certified 2026-04-01. The fixture publication_date=2026-03-30
+was not independently verified by the captured page and remains legacy metadata.
+Its evidence_state=current is an admission-contract label, not a refresh claim.
+Rounded December stocks/monthly averages and annual 2024 flows remain distinct.

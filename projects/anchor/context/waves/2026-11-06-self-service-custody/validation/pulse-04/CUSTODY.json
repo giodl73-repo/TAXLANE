@@ -1,0 +1,108 @@
+{
+  "exact_qualified_predecessor": "480fb79e3987b30f2398f94ad7b2d64d9c561375",
+  "records": [
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-04/00-browser-report.json.gz",
+      "original_path": "C:\\src\\anchor-self-service-qualification-20261106\\managed-build-v2\\browser-report.json",
+      "original_bytes": 28710,
+      "original_sha256": "d68a08726af3957d074de34a76f0e9aa54dea1c9a99ccd6d250ab230336dfbbc",
+      "gzip_bytes": 2924,
+      "gzip_sha256": "2bc6a0842f18364150d7b1f06932d23706db7d9fdb9fd96db63d565a73f0013a"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-04/01-receipt.json.gz",
+      "original_path": "C:\\src\\anchor-self-service-qualification-20261106\\independent-runtime-480fb79-v2\\receipt.json",
+      "original_bytes": 2108,
+      "original_sha256": "9864dc6a96cfea631de6331a279cde0c8952318c08edf893029bda268cde14fa",
+      "gzip_bytes": 920,
+      "gzip_sha256": "1bf483a3da789454382f2fd3d3ea0b1bea89b990540e8c85cfbc4791aa2c11ce"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-04/02-raw-wasm.stdout.gz",
+      "original_path": "C:\\src\\anchor-self-service-qualification-20261106\\independent-runtime-480fb79-v2\\raw-wasm.stdout",
+      "original_bytes": 419,
+      "original_sha256": "fd16c173caa9d085bcfce6dfde7ec7a73d6d1ad0902cf09f0b1ad390e1450259",
+      "gzip_bytes": 313,
+      "gzip_sha256": "cc7f3c63e64bb277adf5812ea9e93c61a2bec129975ca798453648d122c7bba1"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-04/03-native-tests.stdout.gz",
+      "original_path": "C:\\src\\anchor-self-service-qualification-20261106\\independent-runtime-480fb79-v2\\native-tests.stdout",
+      "original_bytes": 4405,
+      "original_sha256": "6e16cd0d330e8283c839436a991fa682d9abfe5f3aa708f1ce7a644c2d01638c",
+      "gzip_bytes": 1325,
+      "gzip_sha256": "43db39331f837842c19437df20d06d7bb8e9473db84ddc7c21c58d6094ad65fa"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-04/04-source-input-tests.stderr.gz",
+      "original_path": "C:\\src\\anchor-self-service-qualification-20261106\\independent-runtime-480fb79-v2\\source-input-tests.stderr",
+      "original_bytes": 284,
+      "original_sha256": "fca1e3c8f8e9c19193318c33eedaccec6b96b986f9a4506b17930cd6c9d4f68c",
+      "gzip_bytes": 182,
+      "gzip_sha256": "82d03801dd248827bbeeaa5b0a63d312182fd74e7088d42116139ab8cada38b4"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-04/05-trust-tests-candidate.stderr.gz",
+      "original_path": "C:\\src\\anchor-self-service-qualification-20261106\\trust-tests-candidate.stderr",
+      "original_bytes": 7504,
+      "original_sha256": "28c1bf05e8cd0e1eba369715840ca7e5954160f9639e4622bc1df14d87c234f0",
+      "gzip_bytes": 1519,
+      "gzip_sha256": "0b925c7039bcf93f4205ba334f9cfed688e806f78af877d2373f612d0bac8d22"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-04/06-receipt.json.gz",
+      "original_path": "C:\\src\\anchor-self-service-qualification-20261106\\candidate-visual-480fb79-v1\\receipt.json",
+      "original_bytes": 283,
+      "original_sha256": "1a01212950b69527d31ad8d3a18380cd0d50dbb55d384f5435daa6d06900b770",
+      "gzip_bytes": 220,
+      "gzip_sha256": "365f58f65e8222461bc2329065aa8ae0d25c22ec236484be0cfa19c4af7ebad1"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-04/07-build.stderr.gz",
+      "original_path": "C:\\src\\anchor-self-service-qualification-20261106\\managed-build-v1\\build.stderr",
+      "original_bytes": 514,
+      "original_sha256": "0579384ed7d2d540de00da1deba781c9614e71684c208b3d07f750d94ff34df5",
+      "gzip_bytes": 308,
+      "gzip_sha256": "33ffea01980e20014d576c45e5749d699b3aebdb847c620567154e946441c3f8"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-04/08-receive.stderr.gz",
+      "original_path": "C:\\src\\anchor-self-service-qualification-20261106\\independent-runtime-480fb79-v1\\receive.stderr",
+      "original_bytes": 281,
+      "original_sha256": "946f9156050fae5bfa520c291edefe343eaac3ed41f959a93b3ee89f33c2a303",
+      "gzip_bytes": 230,
+      "gzip_sha256": "b5e3f6bfa0ff5b283a72dea77849a4dc40f28a87018d2ef8135ecf749d4e8fb1"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-04/desktop.png",
+      "bytes": 84686,
+      "sha256": "3a4128bd18831222cca1103dcc948f30e61758de896b7830fd629862fc406e68",
+      "visually_inspected": true
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-04/guide-mobile.png",
+      "bytes": 49450,
+      "sha256": "932704eacac77c07cbc5dc43ff61156ae42bab5499d4610dc91033fad7765dd7",
+      "visually_inspected": true
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-04/mobile-controls.png",
+      "bytes": 43700,
+      "sha256": "0e816372272c97e414353edc81221bab5683c448f1931421e381dd3ad944f4d1",
+      "visually_inspected": true
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-04/mobile-stopped.png",
+      "bytes": 44919,
+      "sha256": "af6f9cc1f7f65e9f7345acc2f79ea57418252f50568b9ae2b2cee3e5baf10888",
+      "visually_inspected": true
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-04/mobile.png",
+      "bytes": 43085,
+      "sha256": "29cec4c68ad7e50158bca6e50c2459a7e5dc4df32a94eb8e30b3467e24403310",
+      "visually_inspected": true
+    }
+  ],
+  "delivery_qualified": false
+}

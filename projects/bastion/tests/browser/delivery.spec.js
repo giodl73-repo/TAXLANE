@@ -1,0 +1,41 @@
+import {test,expect} from '@playwright/test';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const hash=b=>createHash('sha256').update(b).digest('hex');
+async function ready(page){await page.goto('/BASTION/');await expect(page.locator('#status')).toContainText('Comparison ready');await expect(page.locator('#nato-status')).toContainText('Expenditure comparison ready');}
+async function downloaded(page,id,name){const pending=page.waitForEvent('download');await page.locator('#'+id).click();const download=await pending;expect(download.suggestedFilename()).toBe(name);return readFileSync(await download.path()).toString();}
+
+test('original downloads and new inspection preserve every native preset/selector byte',async({page})=>{
+ await ready(page);const refs=JSON.parse(readFileSync('.cache/native-results.json','utf8')),nato=JSON.parse(readFileSync('.cache/nato-native-results.json','utf8'));
+ for(const [button,name]of [['reset','readiness-remedies'],['missing','browser-missing'],['safety','browser-safety']]){await page.locator('#'+button).click();await expect(page.locator('#status')).toContainText('Comparison ready');expect(await downloaded(page,'download','bastion-synthetic-remedies.json')).toBe(refs[name].canonical);expect(await page.locator('#native-result').textContent()).toBe(refs[name].canonical);}
+ for(const ref of nato){await page.locator('#nato-peer').selectOption(ref.input.split(':')[1]);await expect(page.locator('#nato-download')).toBeDisabled();await page.locator('#nato-apply').click();await expect(page.locator('#nato-status')).toContainText('Expenditure comparison ready');expect(await downloaded(page,'nato-download','bastion-nato-2025-context.json')).toBe(ref.canonical);expect(await page.locator('#nato-native-result').textContent()).toBe(ref.canonical);}
+ await page.locator('#editor summary').click();await page.locator('#input').fill('');await expect(page.locator('#download')).toBeDisabled();await expect(page.locator('#results')).toBeHidden();
+});
+
+test('Stop and keyboard Retry retain empty synthetic draft and independent none selection',async({page})=>{
+ await ready(page);await page.locator('#nato-none').click();await expect(page.locator('#nato-selected')).toContainText('No comparison selected');await page.locator('#editor summary').click();await page.locator('#input').fill('');await page.locator('#stop').focus();await page.keyboard.press('Enter');await expect(page.locator('#status')).toContainText('Comparison stopped');await expect(page.locator('#nato-status')).toContainText('Expenditure comparison ready');await page.locator('#retry').focus();await page.keyboard.press('Enter');await expect(page.locator('#status')).toContainText('Cannot compare');await expect(page.locator('#input')).toHaveValue('');
+ await page.locator('#nato-stop').click();await expect(page.locator('#nato-results')).toBeHidden();await expect(page.locator('#nato-download')).toBeDisabled();await page.locator('#nato-restart').focus();await page.keyboard.press('Enter');await expect(page.locator('#nato-status')).toContainText('Expenditure comparison ready');await expect(page.locator('#nato-peer')).toHaveValue('none');await expect(page.locator('#input')).toHaveValue('');
+});
+
+test('duplicate readiness cannot resubmit a changed draft or change the selected peer',async({page})=>{
+ await page.addInitScript(()=>{const Native=window.Worker;window.__workers=[];window.Worker=class extends Native{constructor(...args){super(...args);window.__workers.push(this);}};});await ready(page);await page.locator('#editor summary').click();await page.locator('#input').fill('');await page.locator('#nato-none').click();await expect(page.locator('#nato-selected')).toContainText('No comparison selected');await page.evaluate(()=>{for(const worker of window.__workers)worker.onmessage({data:{type:'ready'}});});await expect(page.locator('#status')).toContainText('Inputs changed');await expect(page.locator('#download')).toBeDisabled();await expect(page.locator('#nato-peer')).toHaveValue('none');await expect(page.locator('#nato-status')).toContainText('Expenditure comparison ready');
+});
+
+test('complete public file allowlist/hashes retain original PDF under the original total budget',async({page})=>{
+ const pdf=[];page.on('request',r=>{if(new URL(r.url()).pathname.endsWith('.pdf'))pdf.push(r.url());});await ready(page);expect(pdf).toEqual([]);const root='/BASTION/',manifestRaw=await(await page.request.get(root+'BUILD-MANIFEST.json')).body(),m=JSON.parse(manifestRaw);expect(m.schema).toBe('bastion.pages-build.v1');expect(m.source_release.access).toContain('private');expect(m.source_release.files).toHaveLength(8);
+ const packages=['bastion_web.js','bastion_web_bg.wasm','bastion_web.d.ts','bastion_web_bg.wasm.d.ts'].map(n=>'pkg/'+n),assets=['app.js','nato.js','worker.js','style.css',...packages];
+ const allowed=['.nojekyll','index.html','readiness-remedies.fixture','browser-missing.fixture','browser-safety.fixture','nato/custody.json','nato/NOTICE.txt','nato/source.fixture','nato/def-exp-2025-701525731cae.pdf','LICENSE','THIRD-PARTY-LICENSES.txt','PYTHON-NOTICES.txt','COMPONENT-NOTICES.txt','RUST-RUNTIME-NOTICES.html','RUST-RUNTIME-NOTICES.json','native-examples.ndjson','provenance.json','build.html',...assets,...assets.map(n=>m.runtime+'/'+n)];expect(m.files.map(f=>f.path).sort()).toEqual(allowed.sort());let size=manifestRaw.length;
+ for(const file of m.files){const r=await page.request.get(root+file.path),raw=await r.body();expect(r.ok()).toBe(true);expect(raw.length).toBe(file.bytes);expect(hash(raw)).toBe(file.sha256);size+=raw.length;}
+ expect(size).toBeLessThan(5000000);const original=m.files.find(f=>f.path==='nato/def-exp-2025-701525731cae.pdf');expect(original.bytes).toBe(4185609);expect(original.sha256).toBe('701525731cae28cccc329e18116382d592feb4aa40a1264978f526d1fe0afede');expect(pdf).toEqual([]);
+ for(const name of ['source.tar.xz','receiver.zip','SOURCE-MANIFEST.json','cargo-inputs/inputs.zip','build-inputs/pypdf-6.11.0-py3-none-any.whl','crates/bastion-web/src/lib.rs'])expect((await page.request.get(root+name)).status()).toBe(404);
+});
+
+test('noJS guide exposes full private access/checksums and fits at390px',async({browser,baseURL})=>{
+ const context=await browser.newContext({baseURL,javaScriptEnabled:false,viewport:{width:390,height:844}}),page=await context.newPage();try{await page.goto('/BASTION/build.html');await expect(page.locator('#source-download')).toContainText('private; authorized access required');await expect(page.locator('#receiver-download')).toContainText('private; authorized access required');await expect(page.locator('body')).toContainText('pypdf 6.11.0');await expect(page.locator('body')).toContainText('4,185,609-byte');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}finally{await context.close();}
+});
+
+test('complete runtime grant links work without JavaScript and retain the original text',async({browser,baseURL})=>{
+ const context=await browser.newContext({baseURL,javaScriptEnabled:false}),page=await context.newPage();try{await page.goto('/BASTION/RUST-RUNTIME-NOTICES.html');const receipt=await(await page.request.get('/BASTION/RUST-RUNTIME-NOTICES.json')).json();expect(receipt.original_blocks).toBe(69);expect(receipt.distinct_full_blocks).toBe(22);expect(receipt.identical_references).toBe(47);expect(receipt.complete_original_html_reconstructed_byte_exact).toBe(true);await expect(page.locator('div[id^="bastion-license-"]')).toHaveCount(22);await expect(page.locator('[data-bastion-license]')).toHaveCount(47);const links=await page.locator('[data-bastion-license] a').evaluateAll(a=>a.map(x=>x.getAttribute('href')));for(const href of new Set(links))await expect(page.locator(href+' pre')).toHaveCount(1);
+ const link=page.locator('[data-bastion-license] a').first();for(const details of await link.locator('xpath=ancestor::details').all())if(await details.getAttribute('open')===null){await details.locator(':scope > summary').focus();await page.keyboard.press('Enter');}
+ const target=await link.getAttribute('href');await link.focus();await page.keyboard.press('Enter');await expect(page).toHaveURL(/#bastion-license-[0-9a-f]{64}$/);await expect(page.locator(target+' pre')).toBeVisible();}finally{await context.close();}
+});

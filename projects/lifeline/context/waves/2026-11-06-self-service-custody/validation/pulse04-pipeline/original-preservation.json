@@ -1,0 +1,23 @@
+{
+  "base": "4fb338605c12c93b679fe1bfe35b49e28a662d37",
+  "head": "8706faa40933e4f8c7ee832954ff87bafd4b8f1f",
+  "original_files": 97,
+  "current_files": 207,
+  "removed_original_files": [],
+  "modified_original_paths": [
+    ".gitattributes",
+    ".github/workflows/pages.yml",
+    "docs/browser-explorer.md",
+    "playwright.config.js",
+    "tools/build-pages.py",
+    "web/app.js",
+    "web/index.html",
+    "web/source.js",
+    "web/style.css",
+    "web/worker.js"
+  ],
+  "unchanged_original_paths": 87,
+  "all_original_production_rust_manifests_lock_toolchain_readme_license_data_fixtures_research_roles_exact": true,
+  "original_attribute_rules_retained": true,
+  "scope": "Every original Git blob/mode checked; only enumerated delivery/UI/docs/metadata paths change. New native test helper is additive; original production Rust and all original non-delivery source material stay exact."
+}

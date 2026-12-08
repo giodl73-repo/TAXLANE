@@ -1,0 +1,16 @@
+Publisher: NATO. Defence Expenditure of NATO Countries (2014-2025).
+Original PDF bytes retained unedited; full source URL and checksum in custody.json.
+Third-party publisher material remains under publisher rights and is excluded
+from BASTION's MIT software and CC BY-NC original-content grants.
+No NATO endorsement is implied. The primary task uses only ten frozen aggregate
+financial cells, estimates and table qualifications; no operational inference.
+Historical fixture table shorthand omits Table 8b. Its publication date is not
+independently established by the PDF; the explicit information cutoff is 3 June 2025.
+
+Publisher content conditions:
+https://www.nato.int/en/about-us/official-texts-and-resources/use-of-nato-content-and-brand
+Checked 2026-10-26. Source is credited to NATO for objective noncommercial
+research. The source material is not sold or supplied for advertising or
+promotional use. NATO may request removal of its material. No brand licence or
+endorsement follows. Reusers must check and preserve publisher conditions;
+the project's software/content licences do not supersede those conditions.

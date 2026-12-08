@@ -1,0 +1,24 @@
+[workspace]
+members = ["crates/bastion-review", "crates/bastion-readiness-slice", "crates/bastion-remedy-slice", "crates/bastion-program", "crates/bastion-web"]
+default-members = ["crates/bastion-review", "crates/bastion-readiness-slice", "crates/bastion-remedy-slice", "crates/bastion-program", "crates/bastion-web"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.95.0"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+warnings = "deny"
+
+[workspace.lints.clippy]
+all = "deny"
+pedantic = "deny"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

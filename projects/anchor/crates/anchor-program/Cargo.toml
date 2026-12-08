@@ -1,0 +1,17 @@
+[package]
+name = "anchor-program"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+name = "anchor_program"
+path = "src/lib.rs"
+
+[[bin]]
+name = "anchor-program"
+path = "src/main.rs"
+
+[lints]
+workspace = true
