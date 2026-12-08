@@ -120,6 +120,8 @@ standard and public-purpose lanes, not only an income-tax explainer.
 
 ## Dependency placement
 
+Use the [public systems intake register](docs/research/2026-12-08-public-systems-intake.md) to map related fiscal studies to existing TAXLANE tracks and review evidence from network models.
+
 TAXLANE starts as a Knowledge Systems research/explainer repo. It has no
 runtime dependency on portfolio systems during the foundation wave. Later waves
 should consider PROOF for markdown/source validation, CROP for corpus indexing,
