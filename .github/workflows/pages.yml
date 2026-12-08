@@ -91,9 +91,31 @@ jobs:
           path: ${{ runner.temp }}/taxlane-scenario-controls
           if-no-files-found: ignore
           retention-days: 7
-      - uses: actions/upload-pages-artifact@v3
+  fiscal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [anchor, lifeline, covenant, bastion, envoy, tribunal]
+    steps:
+      - uses: actions/checkout@v4
         with:
-          path: dist/TAXLANE
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Qualify the original public runtime
+        run: bash tools/stage-fiscal-pages.sh "${{ matrix.project }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fiscal-site-${{ matrix.project }}
+          path: target/fiscal-pages
+          include-hidden-files: true
+          if-no-files-found: error
   publish_source:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
@@ -132,14 +154,30 @@ jobs:
           if-no-files-found: ignore
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.publish_source.outputs.commit == github.sha
-    needs: [build, publish_source]
+    needs: [build, fiscal, publish_source]
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: runtime-files
+          path: site
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fiscal-site-*
+          path: site/workbenches
+          merge-multiple: true
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          name: github-pages-${{ github.run_attempt }}
+          path: site
       - uses: actions/deploy-pages@v4
         id: deployment
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}

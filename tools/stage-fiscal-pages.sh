@@ -1,0 +1,130 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="$(git rev-parse --show-toplevel)"
+name="$1"
+case "$name" in
+    anchor) revision=07e449cfee635c7a7c489978493faf1e3925b4e3 ;;
+    lifeline) revision=ffa214a47a39e0def0866e36187b03c6e2be97c6 ;;
+    covenant) revision=669b1c21d02d5c06909f773a09cd67323340ef93 ;;
+    bastion) revision=ca5ac5a7d51206d9829813a976f3773cf8f80465 ;;
+    envoy) revision=294580f3f5ae4da939c191fd5444b42c5b72814d ;;
+    tribunal) revision=fdeca3cc9f595ccdd0583c666d8971561478f024 ;;
+    *) echo "Unknown TAXLANE workbench: $name" >&2; exit 1 ;;
+esac
+
+test "$(git rev-parse "HEAD:projects/$name")" = "$(git rev-parse "$revision^{tree}")"
+source_dir="${RUNNER_TEMP:?}/$name-source"
+git worktree add --detach "$source_dir" "$revision"
+cd "$source_dir"
+
+install_bindings() {
+    local directory="$RUNNER_TEMP/$name-bindgen"
+    mkdir -p "$directory"
+    curl --fail --location --retry 2 --max-time 60 https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.127/wasm-bindgen-0.2.127-x86_64-unknown-linux-musl.tar.gz -o "$directory/bindgen.tar.gz"
+    echo "61d4a7dc85acfa0d2354ccc0b8361928c7e52a746d17f28ebaa795ed3dc1614a  $directory/bindgen.tar.gz" | sha256sum --check
+    tar -xzf "$directory/bindgen.tar.gz" -C "$directory" --strip-components=1
+    export PATH="$directory:$PATH"
+}
+
+case "$name" in
+    anchor)
+        export RUSTUP_TOOLCHAIN=1.95.0 CARGO_NET_OFFLINE=true CARGO_INCREMENTAL=0 CARGO_BUILD_JOBS=2
+        export SOURCE_SHA="$revision" CARGO_HOME="$RUNNER_TEMP/$name-cargo-home" CARGO_TARGET_DIR="$RUNNER_TEMP/$name-target"
+        rustup toolchain install 1.95.0 --profile minimal --component rustfmt --component clippy --target wasm32-unknown-unknown
+        install_bindings
+        python -m unittest discover -s tools -p 'test_*.py' -v
+        python tools/build-pages.py --inputs "${RUNNER_TEMP}/anchor-inputs" --cargo-home "${CARGO_HOME}" --target "${CARGO_TARGET_DIR}" --source-output "${RUNNER_TEMP}/anchor-private-source-artifacts"
+        python tools/check-native.py --inputs "${RUNNER_TEMP}/anchor-inputs" --cargo-home "${CARGO_HOME}" --target "${CARGO_TARGET_DIR}" --output "${RUNNER_TEMP}/anchor-native-controls" --expected-commit "${SOURCE_SHA}"
+        npm ci --fetch-retries=1 --fetch-timeout=60000
+        npx playwright install chromium
+        npm test
+        python tools/check-controls.py --site dist/ANCHOR --output "${RUNNER_TEMP}/anchor-response-controls" --inputs "${RUNNER_TEMP}/anchor-inputs" --cargo-home "${CARGO_HOME}" --target "${CARGO_TARGET_DIR}" --expected-commit "${SOURCE_SHA}"
+        python tools/check-worker-local.py --site dist/ANCHOR --matrix "${RUNNER_TEMP}/anchor-response-controls" --output "${RUNNER_TEMP}/anchor-worker-controls" --expected-commit "${SOURCE_SHA}"
+        python tools/check-source-replay.py --site dist/ANCHOR --artifacts "${RUNNER_TEMP}/anchor-private-source-artifacts" --output "${RUNNER_TEMP}/anchor-source-replay" --expected-commit "${SOURCE_SHA}" --browser
+        ;;
+    lifeline)
+        export RUSTUP_TOOLCHAIN=1.95.0 CARGO_NET_OFFLINE=true CARGO_INCREMENTAL=0 CARGO_BUILD_JOBS=2
+        export SOURCE_SHA="$revision" CARGO_HOME="$RUNNER_TEMP/$name-cargo-home" CARGO_TARGET_DIR="$RUNNER_TEMP/$name-target"
+        rustup toolchain install 1.95.0 --profile minimal --component rustfmt --component clippy --target wasm32-unknown-unknown
+        python -m unittest discover -s tools -p 'test_*.py' -v
+        python tools/build-pages.py --inputs "${RUNNER_TEMP}/lifeline-inputs" --cargo-home "${CARGO_HOME}" --target "${CARGO_TARGET_DIR}" --source-output "${RUNNER_TEMP}/lifeline-private-source-artifacts"
+        cargo fmt --all --check
+        rustup run 1.95.0 rustfmt --check tools/native-control.rs
+        cargo test --offline --locked --workspace --all-targets
+        cargo clippy --offline --locked --workspace --all-targets -- -D warnings
+        cargo clippy --offline --locked --lib --target wasm32-unknown-unknown -- -D warnings
+        cargo run --offline --locked --quiet --bin lifeline -- analyze fixtures/cedar-benefit-path.tsv
+        cargo run --offline --locked --quiet --bin lifeline -- official-baseline fixtures/official/usda-fns-snap-2024-2025.tsv
+        cargo run --offline --locked --quiet --bin lifeline -- observation-readiness fixtures/official/calfresh-postimplementation-observation-readiness-2026-07-31.tsv
+        cargo run --offline --locked --quiet --bin lifeline -- program-held-pack fixtures/synthetic/calfresh-semantic-program.tsv
+        npm ci --fetch-retries=1 --fetch-timeout=60000
+        npx playwright install chromium
+        npm test
+        python tools/check-controls.py --site dist/LIFELINE --output "${RUNNER_TEMP}/lifeline-response-controls" --inputs "${RUNNER_TEMP}/lifeline-inputs" --cargo-home "${CARGO_HOME}" --target "${CARGO_TARGET_DIR}" --expected-commit "${SOURCE_SHA}"
+        python tools/check-worker-local.py --site dist/LIFELINE --controls "${RUNNER_TEMP}/lifeline-response-controls/controls.jsonl" --native "${RUNNER_TEMP}/lifeline-response-controls/native.jsonl" --output "${RUNNER_TEMP}/lifeline-worker-controls" --expected-commit "${SOURCE_SHA}"
+        python tools/check-source-replay.py --site dist/LIFELINE --artifacts "${RUNNER_TEMP}/lifeline-private-source-artifacts" --output "${RUNNER_TEMP}/lifeline-source-replay" --expected-commit "${SOURCE_SHA}" --browser
+        ;;
+    covenant)
+        rustup show
+        cargo fmt --all --check
+        cargo check --locked --workspace --all-targets
+        cargo test --locked --workspace --all-targets
+        cargo clippy --locked --workspace --all-targets -- -D warnings
+        cargo run --locked --quiet -- analyze fixtures/cedar-veteran-continuity.tsv
+        python -m pip install --require-hashes --only-binary=:all: -r tools/requirements-source.txt
+        cargo clippy --locked --lib --target wasm32-unknown-unknown -- -D warnings
+        python tools/build-pages.py
+        npm ci --fetch-retries=1 --fetch-timeout=60000
+        npx playwright install chromium
+        npm test
+        ;;
+    bastion)
+        export RUSTUP_TOOLCHAIN=1.95.0 CARGO_NET_OFFLINE=true CARGO_INCREMENTAL=0 CARGO_BUILD_JOBS=2
+        export SOURCE_SHA="$revision" CARGO_HOME="$RUNNER_TEMP/$name-cargo-home" CARGO_TARGET_DIR="$RUNNER_TEMP/$name-target"
+        rustup toolchain install 1.95.0 --profile minimal --component rustfmt --component clippy --target wasm32-unknown-unknown
+        install_bindings
+        python -m unittest discover -s tools -p 'test_*.py' -v
+        python tools/build-pages.py --inputs "${RUNNER_TEMP}/bastion-inputs" --cargo-home "${CARGO_HOME}" --target "${CARGO_TARGET_DIR}" --source-output "${RUNNER_TEMP}/bastion-private-source-artifacts"
+        python tools/check-native.py --inputs "${RUNNER_TEMP}/bastion-inputs" --cargo-home "${CARGO_HOME}" --target "${CARGO_TARGET_DIR}" --output "${RUNNER_TEMP}/bastion-native-controls" --expected-commit "${SOURCE_SHA}"
+        npm ci --fetch-retries=1 --fetch-timeout=60000
+        npx playwright install chromium
+        npm test
+        python tools/check-controls.py --site dist/BASTION --output "${RUNNER_TEMP}/bastion-response-controls" --inputs "${RUNNER_TEMP}/bastion-inputs" --cargo-home "${CARGO_HOME}" --target "${CARGO_TARGET_DIR}" --expected-commit "${SOURCE_SHA}"
+        python tools/check-worker-local.py --site dist/BASTION --matrix "${RUNNER_TEMP}/bastion-response-controls" --output "${RUNNER_TEMP}/bastion-worker-controls" --expected-commit "${SOURCE_SHA}"
+        python tools/check-source-replay.py --site dist/BASTION --artifacts "${RUNNER_TEMP}/bastion-private-source-artifacts" --output "${RUNNER_TEMP}/bastion-source-replay" --expected-commit "${SOURCE_SHA}" --browser
+        ;;
+    envoy)
+        rustup show
+        python tools/verify-regional-source.py
+        cargo fmt --all --check
+        cargo check --locked --workspace --all-targets
+        cargo test --locked --workspace --all-targets
+        cargo clippy --locked --workspace --all-targets -- -D warnings
+        cargo run --locked --quiet -- analyze fixtures/cedar-assistance-realization.tsv
+        cargo run --locked --quiet -- official-baseline fixtures/official/foreignassistance-fy2024-regions.tsv
+        cargo clippy --locked --lib --target wasm32-unknown-unknown -- -D warnings
+        python tools/build-pages.py
+        npm ci --fetch-retries=1 --fetch-timeout=60000
+        npx playwright install chromium
+        npm test
+        ;;
+    tribunal)
+        rustup show
+        cargo fmt --all --check
+        cargo check --locked --workspace --all-targets
+        cargo test --locked --workspace --all-targets
+        cargo clippy --locked --workspace --all-targets -- -D warnings
+        cargo run --locked --quiet -- analyze fixtures/cedar-caseflow.tsv
+        cargo clippy --locked --lib --target wasm32-unknown-unknown -- -D warnings
+        python tools/build-pages.py
+        npm ci --fetch-retries=1 --fetch-timeout=60000
+        npx playwright install chromium
+        npm test
+        ;;
+esac
+
+# The original source-replay checks verify the public runtime allowlist.
+# Restrict publication to that site. Full source artifacts remain on the runner.
+mkdir -p "$root/target/fiscal-pages/$name"
+cp -a "dist/${name^^}/." "$root/target/fiscal-pages/$name/"
