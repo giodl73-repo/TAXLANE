@@ -1,0 +1,9 @@
+[package]
+name = "covenant-program"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Veterans continuity semantic program features for COVENANT"
+
+[lib]
+path = "src/lib.rs"

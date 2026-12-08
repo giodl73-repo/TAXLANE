@@ -1,0 +1,23 @@
+# source_id=VA-VET-CLAIMS-APPEALS-FLOORS-2026-07-27
+# evidence_label=official_claims_appeals_floor_snapshot
+# as_of_date=2026-07-27
+# legislative_status=reported_in_house_not_enacted
+# candidate_id=hr2137_review_every_veterans_claim
+# claims_source=https://www.benefits.va.gov/reports/detailed_claims_data.asp
+# appeals_source=https://department.va.gov/board-of-veterans-appeals/decision-wait-times/veteran-choices-for-type-of-board-appeal-influences-wait-times/
+# rural_source=https://www.ruralhealth.va.gov/aboutus/rural-veterans.asp
+# legislation_source=https://www.govinfo.gov/app/details/BILLS-119hr2137rh
+# boundary=Current aggregate system baselines are not candidate-specific effects; VHA rural enrollment is not a VBA claims cohort.
+metric	value	unit
+rating_inventory	600878	claims
+rating_backlog_gt_125_days	69481	claims
+issue_accuracy_3_month	9388	basis_points
+issue_accuracy_12_month	9396	basis_points
+claim_accuracy_3_month	8362	basis_points
+claim_accuracy_12_month	8319	basis_points
+fully_developed_claim_average_days	824	tenths_of_days
+non_fully_developed_claim_average_days	758	tenths_of_days
+ama_direct_average_days_pending	212	days
+ama_evidence_average_days_pending	260	days
+ama_hearing_average_days_pending	870	days
+rural_and_highly_rural_vha_enrollees	3000000	people

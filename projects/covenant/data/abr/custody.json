@@ -1,0 +1,20 @@
+{
+  "source_id": "VA-VBA-ABR-2025",
+  "url": "https://www.benefits.va.gov/REPORTS/abr/docs/2025-abr.pdf",
+  "captured_at": "2026-10-26T15:43:10.181397+00:00",
+  "sha256": "7f841236b5a2d7c3bee890b8b04fcda3ce14a880b0d019e90c3a0f4e303d7a46",
+  "bytes": 12611091,
+  "pages": 246,
+  "source_page": 7,
+  "preview": "page-7.png",
+  "preview_sha256": "01c139a4dfa40a598d491cbb92958bd53790a5abf72d185966016543ab3af700",
+  "preview_bytes": 557712,
+  "preview_derivation": "pdftoppm rendered original PDF page 7 at scale-to 1800 PNG; no original PDF edit",
+  "fixture": "fixtures/official/va-vba-abr-2025-program-scale.tsv",
+  "period": "FY2025",
+  "unit": "nominal millions of dollars obligated; not cash outlays",
+  "insurance_scope": "Veterans Insurance and Indemnities (VI&I) only",
+  "home_loan_scope": "Housing, Liquidating and Native American Direct Loan (NADL)",
+  "reporting_basis_change": "table changed from outlays to obligations in 2023",
+  "artifact_boundary": "Optional original PDF is included in the Pages artifact under a content-addressed filename; interactive <5 MB, original <15 MB, total <20 MB. Repository remains private."
+}

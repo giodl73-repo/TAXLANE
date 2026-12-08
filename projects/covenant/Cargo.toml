@@ -1,0 +1,23 @@
+[package]
+name = "covenant"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Veteran life-course continuity analysis"
+
+[dependencies]
+covenant-claims = { path = "crates/covenant-claims" }
+covenant-program = { path = "crates/covenant-program" }
+
+[workspace]
+members = ["crates/covenant-claims", "crates/covenant-program"]
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
