@@ -1,0 +1,26 @@
+{
+  "source_url": "https://s3.amazonaws.com/files.explorer.devtechlab.com/us_foreign_aid_country.csv",
+  "captured_at_utc": "2026-10-26T16:49:46.855716+00:00",
+  "raw_file": "country-2026-10-26-4935f7356dc3.csv",
+  "raw_bytes": 2423934,
+  "raw_sha256": "4935f7356dc33a7911fcd4f5076eed3df053dfe711827eec45ad3952fdc1be04",
+  "fiscal_year": 2024,
+  "units": "current US dollars",
+  "derivation": "CSV DictReader; exact Decimal sum of current_amount by Region Name and Transaction Type Name for Fiscal Year 2024; include only Obligations and Disbursements; ignore budget requests and constant_amount",
+  "raw_rows": 22882,
+  "historical_original_recovered": false,
+  "historical_original_sha256": "e3113a2653598acef9313c9cdcf760297b3b98bb91b16a5845b1118560e61346",
+  "historical_fixture_sha256": "99d733488cc7f09a461dcd98f9cee44b3f56ed1a8455f817ae7d197edae95bc8",
+  "captured_fixture_sha256": "d8d948e715acd356f20c7f5ef0717aa6ddc48c4e324771f94f986977b0273248",
+  "differences": [
+    {
+      "region": "sub_saharan_africa",
+      "field": "disbursements_current_dollars",
+      "historical": 15933286113,
+      "captured": 15933286112,
+      "captured_minus_historical": -1
+    }
+  ],
+  "difference_cause": "not established; do not attribute to revision, rounding or reporting error",
+  "world": "source region bucket, not a global subtotal"
+}

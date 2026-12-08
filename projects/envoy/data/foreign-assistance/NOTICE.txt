@@ -1,0 +1,10 @@
+ForeignAssistance.gov country CSV, captured 2026-10-26. Public publisher data.
+Source: https://s3.amazonaws.com/files.explorer.devtechlab.com/us_foreign_aid_country.csv
+Original bytes unedited; publisher attribution retained. Third-party data is not
+relicensed by ENVOY's MIT software license. No publisher endorsement implied.
+The complete file contains other years, budget requests and constant-dollar
+fields. The task uses FY2024 current-dollar obligations and disbursements only.
+Country rows are used solely to derive seven public source-region aggregates.
+The historical original checksum is recorded but its bytes were not recovered.
+The one-dollar disbursement difference has no established cause. No cohort,
+outcome, country rank, award, diplomatic, operational or fiscal authority follows.
