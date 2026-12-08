@@ -1,0 +1,175 @@
+name: SSA and cohort workbenches
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SOURCE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+      CARGO_NET_OFFLINE: 'true'
+      CARGO_INCREMENTAL: '0'
+      CARGO_BUILD_JOBS: '2'
+      RUSTUP_TOOLCHAIN: '1.95.0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install explicit pinned Rust tool prerequisites
+        run: rustup toolchain install 1.95.0 --profile minimal --component rustfmt --component clippy --target wasm32-unknown-unknown
+      - name: Install original pinned binding-generator prerequisite
+        timeout-minutes: 3
+        run: |
+          mkdir -p "${RUNNER_TEMP}/anchor-bindgen"
+          curl --fail --location --retry 2 --max-time 60 https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.127/wasm-bindgen-0.2.127-x86_64-unknown-linux-musl.tar.gz -o "${RUNNER_TEMP}/anchor-bindgen.tar.gz"
+          echo "61d4a7dc85acfa0d2354ccc0b8361928c7e52a746d17f28ebaa795ed3dc1614a  ${RUNNER_TEMP}/anchor-bindgen.tar.gz" | sha256sum --check
+          tar -xzf "${RUNNER_TEMP}/anchor-bindgen.tar.gz" -C "${RUNNER_TEMP}/anchor-bindgen" --strip-components=1
+          echo "${RUNNER_TEMP}/anchor-bindgen" >> "${GITHUB_PATH}"
+      - name: Select owned temporary build locations
+        run: |
+          echo "CARGO_HOME=${RUNNER_TEMP}/anchor-cargo-home" >> "${GITHUB_ENV}"
+          echo "CARGO_TARGET_DIR=${RUNNER_TEMP}/anchor-target" >> "${GITHUB_ENV}"
+      - name: Validate private custody and publication controls
+        run: python -m unittest discover -s tools -p 'test_*.py' -v
+      - name: Build actual WASM with complete separate private source
+        run: python tools/build-pages.py --inputs "${RUNNER_TEMP}/anchor-inputs" --cargo-home "${CARGO_HOME}" --target "${CARGO_TARGET_DIR}" --source-output "${RUNNER_TEMP}/anchor-private-source-artifacts"
+      - name: Validate all original native shared cores and README examples
+        run: python tools/check-native.py --inputs "${RUNNER_TEMP}/anchor-inputs" --cargo-home "${CARGO_HOME}" --target "${CARGO_TARGET_DIR}" --output "${RUNNER_TEMP}/anchor-native-controls" --expected-commit "${SOURCE_SHA}"
+      - name: Install locked browser test prerequisites
+        run: |
+          npm ci --fetch-retries=1 --fetch-timeout=60000
+          npx playwright install chromium
+      - name: Exercise original and new browser behavior
+        run: npm test
+      - name: Compare full original native and WASM responses
+        run: python tools/check-controls.py --site dist/ANCHOR --output "${RUNNER_TEMP}/anchor-response-controls" --inputs "${RUNNER_TEMP}/anchor-inputs" --cargo-home "${CARGO_HOME}" --target "${CARGO_TARGET_DIR}" --expected-commit "${SOURCE_SHA}"
+      - name: Exercise the actual anonymous HTTP worker against full original native responses
+        run: python tools/check-worker-local.py --site dist/ANCHOR --matrix "${RUNNER_TEMP}/anchor-response-controls" --output "${RUNNER_TEMP}/anchor-worker-controls" --expected-commit "${SOURCE_SHA}"
+      - name: Receive full private source and rebuild all artifacts independently
+        run: python tools/check-source-replay.py --site dist/ANCHOR --artifacts "${RUNNER_TEMP}/anchor-private-source-artifacts" --output "${RUNNER_TEMP}/anchor-source-replay" --expected-commit "${SOURCE_SHA}" --browser
+      - uses: actions/upload-artifact@v4
+        with:
+          name: runtime-files
+          path: dist/ANCHOR
+          include-hidden-files: true
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: private-source-artifacts
+          path: ${{ runner.temp }}/anchor-private-source-artifacts
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-response-controls
+          path: |
+            ${{ runner.temp }}/anchor-response-controls/*.json
+            ${{ runner.temp }}/anchor-response-controls/*.jsonl
+            ${{ runner.temp }}/anchor-response-controls/*.stderr
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-worker-controls
+          path: |
+            ${{ runner.temp }}/anchor-worker-controls/*.json
+            ${{ runner.temp }}/anchor-worker-controls/*.jsonl
+            ${{ runner.temp }}/anchor-worker-controls-server.log
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: complete-source-replay-evidence
+          path: |
+            ${{ runner.temp }}/anchor-source-replay/*.json
+            ${{ runner.temp }}/anchor-source-replay/*.stdout
+            ${{ runner.temp }}/anchor-source-replay/*.stderr
+            ${{ runner.temp }}/anchor-source-replay/original-response-controls/*.json
+            ${{ runner.temp }}/anchor-source-replay/original-response-controls/*.jsonl
+            ${{ runner.temp }}/anchor-source-replay/actual-worker-controls/*.json
+            ${{ runner.temp }}/anchor-source-replay/actual-worker-controls/*.jsonl
+            ${{ runner.temp }}/anchor-source-replay/native-controls/*.json
+            ${{ runner.temp }}/anchor-source-replay/native-controls/*.stdout
+            ${{ runner.temp }}/anchor-source-replay/native-controls/*.stderr
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-native-gates
+          path: |
+            ${{ runner.temp }}/anchor-native-controls/*.json
+            ${{ runner.temp }}/anchor-native-controls/*.stdout
+            ${{ runner.temp }}/anchor-native-controls/*.stderr
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/ANCHOR
+  publish_source:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    outputs:
+      commit: ${{ steps.source.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: private-source-artifacts
+          path: ${{ runner.temp }}/anchor-private-source-artifacts
+      - uses: actions/download-artifact@v4
+        with:
+          name: runtime-files
+          path: ${{ runner.temp }}/anchor-runtime
+      - name: Publish exact private source and verify authenticated bytes and anonymous denial
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -B tools/publish-source.py --site "${RUNNER_TEMP}/anchor-runtime" --artifacts "${RUNNER_TEMP}/anchor-private-source-artifacts" --expected-commit "${GITHUB_SHA}" --publish --receipt "${RUNNER_TEMP}/private-source-publication.json"
+          echo "commit=${GITHUB_SHA}" >> "${GITHUB_OUTPUT}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: private-source-publication-evidence
+          path: ${{ runner.temp }}/private-source-publication.json
+          if-no-files-found: ignore
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.publish_source.outputs.commit == github.sha
+    needs: [build, publish_source]
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

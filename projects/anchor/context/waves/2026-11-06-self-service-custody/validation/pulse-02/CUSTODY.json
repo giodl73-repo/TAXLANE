@@ -1,0 +1,77 @@
+{
+  "records": [
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-02/00-receipt.json.gz",
+      "original_path": "C:\\src\\anchor-self-service-qualification-20261106\\original-baseline-v1\\receipt.json",
+      "original_bytes": 3331,
+      "original_sha256": "0f017033d69e9916609d42990368f7ec6a43b167ad78ab5539bb1f80a373b880",
+      "gzip_bytes": 1542,
+      "gzip_sha256": "2702146f0de92aef8b2d95218843392f1044c967af842cec57790aac8799237f"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-02/01-browser.json.gz",
+      "original_path": "C:\\src\\anchor-self-service-qualification-20261106\\original-baseline-v1\\browser.json",
+      "original_bytes": 23301,
+      "original_sha256": "97159953707e63bb57e5e2209267a041cea84416c3b914433eaee38badb7551b",
+      "gzip_bytes": 2533,
+      "gzip_sha256": "f034eab45212e315bb7f98938c5c5a2585d59b456f64608faa0ce7a95da53490"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-02/02-receipt.json.gz",
+      "original_path": "C:\\src\\anchor-self-service-qualification-20261106\\original-response-matrix-v1\\receipt.json",
+      "original_bytes": 1138,
+      "original_sha256": "fc8d5ed35da1398e4940df17a3c4b1f475520fd4af863ce5c7652b152e46c7b8",
+      "gzip_bytes": 597,
+      "gzip_sha256": "81cc4192e58dad4d60091b1d9484d32849c6d29e73f65746750e4db834ddd6bc"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-02/03-controls.jsonl.gz",
+      "original_path": "C:\\src\\anchor-self-service-qualification-20261106\\original-response-matrix-v1\\controls.jsonl",
+      "original_bytes": 2193472,
+      "original_sha256": "2baf7bba56656ef18e839aac95564a1a62b2f1f8a7ac578c6085489654760f15",
+      "gzip_bytes": 24179,
+      "gzip_sha256": "4fb6eb62d16b361c8aee3761de28c44245b11c2365ab8f96aa4108f49ece111a"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-02/04-native.jsonl.gz",
+      "original_path": "C:\\src\\anchor-self-service-qualification-20261106\\original-response-matrix-v1\\native.jsonl",
+      "original_bytes": 1786052,
+      "original_sha256": "eaee3b2add0393ba7746d61d22a87105b4bcc2b988314ccd31c16f8f96e2db0e",
+      "gzip_bytes": 23779,
+      "gzip_sha256": "61d96196426190646bde4eff9d2a5dee40ca52935065bdc6506b07304ab39d10"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-02/05-wasm-receipt.json.gz",
+      "original_path": "C:\\src\\anchor-self-service-qualification-20261106\\original-response-matrix-v1\\wasm-receipt.json",
+      "original_bytes": 474,
+      "original_sha256": "6245502dbc25cc7fc9f841cc8017a4fc91c2288d25229912b300a0435ece7fca",
+      "gzip_bytes": 328,
+      "gzip_sha256": "717641a1f6bb55baa6849d5e49a6c7dfbf854e5af0defd5f9a973d36537d056a"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-02/06-receipt.json.gz",
+      "original_path": "C:\\src\\anchor-self-service-qualification-20261106\\original-actual-worker-v1\\receipt.json",
+      "original_bytes": 693,
+      "original_sha256": "d8e1cf784f53ba731efc0934fead949e72e4f33e9302219152044dc9721a9db7",
+      "gzip_bytes": 450,
+      "gzip_sha256": "6bfe897f2dc90301e24e9353738a6795449dd91bdda19a1ef56527d728e3cb3e"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-02/07-receipt.json.gz",
+      "original_path": "C:\\src\\anchor-self-service-qualification-20261106\\owned-input-native-v1\\receipt.json",
+      "original_bytes": 659,
+      "original_sha256": "1e8bae673cfe569a36feb1d6d6f1fa6bca3feb011924b245b6ed367729e5de39",
+      "gzip_bytes": 390,
+      "gzip_sha256": "65eb303747631f32fce45b0a62dc9f71b52b586bf9d8ee01d404155aebd961cc"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse-02/08-input-tests.stderr.gz",
+      "original_path": "C:\\src\\anchor-self-service-qualification-20261106\\input-tests.stderr",
+      "original_bytes": 3341,
+      "original_sha256": "4fbe22d79dd506614201f6bc5de45045351b2b4207099a36c72d5aa7c11afa5d",
+      "gzip_bytes": 839,
+      "gzip_sha256": "4fcbe3dfb3234458a295be7cea1bc1d5a9001c473d65178b5df7be05b0dddec6"
+    }
+  ],
+  "delivery_qualified": false
+}

@@ -1,0 +1,17 @@
+[package]
+name = "anchor-service-slice"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+name = "anchor_service_slice"
+path = "src/lib.rs"
+
+[[bin]]
+name = "anchor"
+path = "src/main.rs"
+
+[lints]
+workspace = true

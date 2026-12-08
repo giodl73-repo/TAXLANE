@@ -1,0 +1,16 @@
+# SSA Annual Statistical Supplement, 2025; aggregate program data for 2024.
+schema=anchor.public-aggregate-mini-corpus.v1
+source_id=ssa-annual-statistical-supplement-2025-highlights
+source_url=https://www.ssa.gov/policy/docs/statcomps/supplement/2025/highlights.html
+publication_date=2026-03-30
+data_period=2024
+license=cc0-1.0
+evidence_state=current
+oasdi_beneficiaries=68500000
+retired_workers=51800000
+disabled_workers=7200000
+benefit_payments_millions=1471400
+oasi_admin_millions=4900
+di_admin_millions=2500
+average_retired_monthly_dollars=1975
+average_disabled_monthly_dollars=1581

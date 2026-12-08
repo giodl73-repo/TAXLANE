@@ -1,0 +1,27 @@
+# Safe-synthetic aggregate cohort. Values are illustrative and not policy facts.
+schema=anchor.synthetic-cohort-service-path.v1
+cohort_id=cedar-cohort-1960
+population=100000
+source_label=safe-synthetic-anchor-v1
+baseline.retirement.replacement_bps=current:4800
+baseline.retirement.notice_access_bps=current:7800
+baseline.retirement.claim_completion_bps=current:8200
+baseline.retirement.decision_days=current:75
+baseline.retirement.payment_accuracy_bps=current:9900
+baseline.retirement.appeal_access_bps=current:7200
+baseline.disability.notice_access_bps=current:8000
+baseline.disability.accommodation_bps=current:7000
+baseline.disability.decision_days=current:140
+baseline.disability.payment_continuity_bps=current:9400
+baseline.disability.appeal_access_bps=current:7500
+alternative.retirement.replacement_bps=current:4800
+alternative.retirement.notice_access_bps=current:9000
+alternative.retirement.claim_completion_bps=current:9200
+alternative.retirement.decision_days=current:45
+alternative.retirement.payment_accuracy_bps=current:9900
+alternative.retirement.appeal_access_bps=current:8500
+alternative.disability.notice_access_bps=current:9000
+alternative.disability.accommodation_bps=current:8800
+alternative.disability.decision_days=current:100
+alternative.disability.payment_continuity_bps=current:9600
+alternative.disability.appeal_access_bps=current:8500
