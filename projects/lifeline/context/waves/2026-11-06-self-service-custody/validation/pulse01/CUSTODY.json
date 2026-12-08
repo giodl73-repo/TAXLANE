@@ -1,0 +1,77 @@
+{
+  "records": [
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse01/original-receipt.gz",
+      "raw_bytes": 5159,
+      "raw_sha256": "0731bf0733b04f9263b738d04532540eb63c2e38d44a09fca0c5a1d9032a15f9",
+      "gzip_bytes": 1684,
+      "gzip_sha256": "b9ff1792baa71f37036e7e19d50fbf2682828a576b0d0b4989226802c57e1e5a"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse01/original-commands.gz",
+      "raw_bytes": 2357,
+      "raw_sha256": "bfc629fbd3dba9e687b4262a47c2573f5472977291061ff5b7545f768ff0ada3",
+      "gzip_bytes": 493,
+      "gzip_sha256": "c1a635c9c93695b72024920c2b22e866ab78dcdbe9d332841201605a20afb6b6"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse01/original-native.gz",
+      "raw_bytes": 3051,
+      "raw_sha256": "cbd15c81b57e2aa8fac474abe6987b6b13318254260d842463239139f7fd76c5",
+      "gzip_bytes": 1011,
+      "gzip_sha256": "74fb4667eaaea162cacffdc45950aa19525b92f2312f4bfb9e4cbdd830536902"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse01/original-browser.gz",
+      "raw_bytes": 20056,
+      "raw_sha256": "f03a9caea0834789d9cb930d2eb132adc82a1a968e691035e69387dff9a4a991",
+      "gzip_bytes": 2374,
+      "gzip_sha256": "ffede4f485b535b5c1d26f3fafe07e5b71ddabefc074352e4ef7a39b4298a0f0"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse01/response-controls.gz",
+      "raw_bytes": 570795,
+      "raw_sha256": "bc62b07c07c3a7944189028eba4957e34da0fd60a0cdc96d00e1b8d756bd47e3",
+      "gzip_bytes": 14886,
+      "gzip_sha256": "d8998be53b833ce4324f945b73adde52f3649012bf7e724a35f818cce6e2af48"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse01/full-native-responses.gz",
+      "raw_bytes": 2972122,
+      "raw_sha256": "9f991ae16eb89d016f546697f25bafb893237c0cdacce1d5eada7babee87cb9c",
+      "gzip_bytes": 38821,
+      "gzip_sha256": "016a00af8a3def6b71ffa19b0423f82f2761cc3db47b0a9a51620012ada3f549"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse01/full-wasm-responses.gz",
+      "raw_bytes": 2972122,
+      "raw_sha256": "9f991ae16eb89d016f546697f25bafb893237c0cdacce1d5eada7babee87cb9c",
+      "gzip_bytes": 38821,
+      "gzip_sha256": "016a00af8a3def6b71ffa19b0423f82f2761cc3db47b0a9a51620012ada3f549"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse01/raw-wasm-receipt.gz",
+      "raw_bytes": 872,
+      "raw_sha256": "6bcfdc0e30e7077b673d13068dc57a4c33fbd584818e0634555f685e4cef2cba",
+      "gzip_bytes": 434,
+      "gzip_sha256": "114524f1b60f1ecdc9ff35293f7655e03f506eea54faefb2ae26968efdd37b47"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse01/independent-accounting.gz",
+      "raw_bytes": 472,
+      "raw_sha256": "391046f4dc6bdbf4675af9691e4b8b14ece5e8c67301aec936f95bef67a7ab68",
+      "gzip_bytes": 309,
+      "gzip_sha256": "bf21121bb5d30a1982699f3905f76a5c8c95ac1d6438bf892d20a0113e6affb8"
+    },
+    {
+      "path": "context/waves/2026-11-06-self-service-custody/validation/pulse01/isolated-wheel.gz",
+      "raw_bytes": 218,
+      "raw_sha256": "a644ae93924819ba903c66ab5a7b4cdc9adc411c9e761ea31eef76788f3d5adf",
+      "gzip_bytes": 190,
+      "gzip_sha256": "da7e6808028c4ee34cddce0241235cd905ba2eccc0b89e3f173ab3c332498b69"
+    }
+  ],
+  "source_tests": 14,
+  "owned_input_tests": 8,
+  "implementing_agent_review": "No production/native/source/grant changes; private-only source custody. Original attributes retained with additive wheel/notice byte rules. New public implementation/delivery qualification pending."
+}
