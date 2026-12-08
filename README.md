@@ -1,5 +1,9 @@
 # TAXLANE
 
+**Project portfolio.** Public finance and fiscal scenarios. Projects include ANCHOR, LIFELINE, COVENANT, BASTION, ENVOY, TRIBUNAL, RATIFY. Start with the [project catalog](projects/README.md) for source and workbenches.
+
+[Project integration](PROJECT_INTEGRATION.md) · [Review roles](.roles/ROLE.md) · [License and source rights](LICENSE)
+
 Try the [interactive budget explorer](https://giodl73-repo.github.io/TAXLANE/):
 adjust hypothetical spending and receipts, compare the annual financing gap,
 and share a scenario. This separately scoped sandbox uses the Rust accounting
