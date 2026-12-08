@@ -1,0 +1,55 @@
+{
+  "schema": "portfolio.project-catalog.v1",
+  "portfolio": "taxlane",
+  "projects": [
+    {
+      "id": "ANCHOR",
+      "label": "Social Security",
+      "path": "projects/anchor",
+      "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/anchor",
+      "workbench": "https://giodl73-repo.github.io/ANCHOR/"
+    },
+    {
+      "id": "LIFELINE",
+      "label": "SNAP and household resources",
+      "path": "projects/lifeline",
+      "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/lifeline",
+      "workbench": "https://giodl73-repo.github.io/LIFELINE/"
+    },
+    {
+      "id": "COVENANT",
+      "label": "Veterans benefit obligations",
+      "path": "projects/covenant",
+      "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/covenant",
+      "workbench": "https://giodl73-repo.github.io/COVENANT/"
+    },
+    {
+      "id": "BASTION",
+      "label": "Defense",
+      "path": "projects/bastion",
+      "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/bastion",
+      "workbench": "https://giodl73-repo.github.io/BASTION/"
+    },
+    {
+      "id": "ENVOY",
+      "label": "Foreign assistance",
+      "path": "projects/envoy",
+      "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/envoy",
+      "workbench": "https://giodl73-repo.github.io/ENVOY/"
+    },
+    {
+      "id": "TRIBUNAL",
+      "label": "Federal court caseflow",
+      "path": "projects/tribunal",
+      "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/tribunal",
+      "workbench": "https://giodl73-repo.github.io/TRIBUNAL/"
+    },
+    {
+      "id": "RATIFY",
+      "label": "Citizen lawmaking and program reauthorization",
+      "path": "projects/ratify",
+      "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/ratify",
+      "workbench": null
+    }
+  ]
+}
