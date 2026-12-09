@@ -88,3 +88,12 @@ any canonical pointer update. Existing fiscal/source/research holds remain separ
   runtime publication, full live qualification and explicit TRACKER snapshot.
 
 No self-service completion or research admission is claimed at this checkpoint.
+
+## Catalog membership validation
+
+On base a317d2973b7bfd741413508955df6ce69dfc677f, the Rust CHARTER CLI passed structural membership
+for all seven TAXLANE projects. The ANCHOR and BASTION public trace
+indexes transcribe their existing specification allocations. Their
+review indexes cite the retained independent WP-REV-001-R1 decisions.
+These records preserve the scope of the original evidence. The new
+host-owned acceptance records leave runtime replay pending.
