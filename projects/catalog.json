@@ -7,42 +7,42 @@
       "label": "Social Security",
       "path": "projects/anchor",
       "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/anchor",
-      "workbench": "https://giodl73-repo.github.io/ANCHOR/"
+      "workbench": "https://giodl73-repo.github.io/TAXLANE/workbenches/anchor/"
     },
     {
       "id": "LIFELINE",
       "label": "SNAP and household resources",
       "path": "projects/lifeline",
       "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/lifeline",
-      "workbench": "https://giodl73-repo.github.io/LIFELINE/"
+      "workbench": "https://giodl73-repo.github.io/TAXLANE/workbenches/lifeline/"
     },
     {
       "id": "COVENANT",
       "label": "Veterans benefit obligations",
       "path": "projects/covenant",
       "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/covenant",
-      "workbench": "https://giodl73-repo.github.io/COVENANT/"
+      "workbench": "https://giodl73-repo.github.io/TAXLANE/workbenches/covenant/"
     },
     {
       "id": "BASTION",
       "label": "Defense",
       "path": "projects/bastion",
       "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/bastion",
-      "workbench": "https://giodl73-repo.github.io/BASTION/"
+      "workbench": "https://giodl73-repo.github.io/TAXLANE/workbenches/bastion/"
     },
     {
       "id": "ENVOY",
       "label": "Foreign assistance",
       "path": "projects/envoy",
       "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/envoy",
-      "workbench": "https://giodl73-repo.github.io/ENVOY/"
+      "workbench": "https://giodl73-repo.github.io/TAXLANE/workbenches/envoy/"
     },
     {
       "id": "TRIBUNAL",
       "label": "Federal court caseflow",
       "path": "projects/tribunal",
       "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/tribunal",
-      "workbench": "https://giodl73-repo.github.io/TRIBUNAL/"
+      "workbench": "https://giodl73-repo.github.io/TAXLANE/workbenches/tribunal/"
     },
     {
       "id": "RATIFY",
