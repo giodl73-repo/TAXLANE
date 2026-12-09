@@ -1,0 +1,82 @@
+# ANCHOR public trace index
+
+This index transcribes explicit parent requirement IDs from the
+[published specification baseline](SPECIFICATION_BASELINE.md). See the
+[requirements](REQUIREMENTS.md) and [verification plan](VERIFICATION.md)
+for scope and test obligations. Allocation records document trace coverage.
+Verification outcomes require the underlying evidence.
+
+| Specification | Explicit parent requirements |
+|---|---|
+| SPEC-SCP-001 | REQ-SCP-001, REQ-SCP-002 |
+| SPEC-SCP-002 | REQ-SCP-003, REQ-SCP-004 |
+| SPEC-DAT-001 | REQ-DAT-001, REQ-DAT-003 |
+| SPEC-DAT-002 | REQ-DAT-002, REQ-DAT-004 |
+| SPEC-DAT-003 | REQ-DAT-005 |
+| SPEC-SCN-001 | REQ-SCN-001 |
+| SPEC-SCN-002 | REQ-SCN-002, REQ-SCN-003, REQ-SCN-004, REQ-SCN-006, REQ-SCN-007 |
+| SPEC-SCN-003 | REQ-SCN-005 |
+| SPEC-ADQ-001 | REQ-ADQ-001, REQ-ADQ-002, REQ-ADQ-003, REQ-ADQ-004 |
+| SPEC-ADQ-002 | REQ-ADQ-005, REQ-ADQ-006 |
+| SPEC-SRV-001 | REQ-SRV-001 |
+| SPEC-SRV-002 | REQ-SRV-002, REQ-SRV-007, REQ-SRV-008, REQ-SRV-009, REQ-SRV-010 |
+| SPEC-SRV-003 | REQ-SRV-003, REQ-SRV-005 |
+| SPEC-SRV-004 | REQ-SRV-004 |
+| SPEC-SRV-005 | REQ-SRV-006 |
+| SPEC-EMP-001 | REQ-EMP-001 |
+| SPEC-EMP-002 | REQ-EMP-002 |
+| SPEC-PAY-001 | REQ-PAY-001 |
+| SPEC-PAY-002 | REQ-PAY-002, REQ-PAY-003 |
+| SPEC-ACC-001 | REQ-ACC-001, REQ-ACC-002 |
+| SPEC-ACC-002 | REQ-ACC-003, REQ-ACC-005 |
+| SPEC-ACC-003 | REQ-ACC-004 |
+| SPEC-CND-001 | REQ-CND-001, REQ-CND-006, REQ-CND-007 |
+| SPEC-CND-002 | REQ-CND-002 |
+| SPEC-CND-003 | REQ-CND-003, REQ-CND-004, REQ-CND-005 |
+| SPEC-ADP-001 | REQ-ADP-001, REQ-ADP-002, REQ-ADP-008 |
+| SPEC-ADP-002 | REQ-ADP-003, REQ-ADP-011 |
+| SPEC-ADP-003 | REQ-ADP-004, REQ-ADP-010 |
+| SPEC-ADP-004 | REQ-ADP-005, REQ-ADP-006, REQ-ADP-009 |
+| SPEC-HND-001 | REQ-HND-001 |
+| SPEC-HND-002 | REQ-HND-002, REQ-HND-003 |
+| SPEC-VFY-001 | REQ-VFY-001 |
+| SPEC-VFY-002 | REQ-VFY-002 |
+| SPEC-VFY-003 | REQ-VFY-003, REQ-VFY-004 |
+
+## Requirements without an explicit parent entry in this index
+
+See the requirements baseline for their disposition.
+
+- REQ-ADP-007
+
+## Other specification IDs retained in the baseline
+
+See the specification baseline for their disposition.
+
+- SPEC-NF-001
+- SPEC-NF-002
+- SPEC-NF-003
+- SPEC-NF-004
+- SPEC-NF-005
+- SPEC-NF-006
+- SPEC-NF-007
+- SPEC-NF-008
+- SPEC-NF-009
+- SPEC-NF-010
+- SPEC-NF-011
+- SPEC-NF-012
+- SPEC-UNK-ACC-001
+- SPEC-UNK-ADP-001
+- SPEC-UNK-ADQ-001
+- SPEC-UNK-CND-001
+- SPEC-UNK-DIS-001
+- SPEC-UNK-DST-001
+- SPEC-UNK-EMP-001
+- SPEC-UNK-HND-001
+- SPEC-UNK-OBS-001
+- SPEC-UNK-OPS-001
+- SPEC-UNK-PAY-001
+- SPEC-UNK-PRIV-001
+- SPEC-UNK-SCN-001
+- SPEC-UNK-SRC-001
+- SPEC-UNK-SRV-001
