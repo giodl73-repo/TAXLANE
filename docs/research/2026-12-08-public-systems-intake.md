@@ -19,6 +19,8 @@ NETWORK would own the models that describe routes, capacity, flows, service, and
 
 ## First handoff
 
+See the [worked TRN intake](trn-route-handoff-example.md) for the pinned ROUTE comparison and its fiscal disposition.
+
 Use a pinned ROUTE corridor scenario as context for TAXLANE's existing transportation maintenance and safety pilot. Carry its geography, scenario conditions, and operational units into the receipt. Compare it with a pinned GAUGE service scenario to see which receipt fields generalize. Keep corridor delay and rail frequency as separate observations.
 
 TAXLANE reviews the program owner, jurisdiction, year basis, baseline, implementation cost, denominator, evidence status, service floors, and overlap. Keep federal, state, local, private, and user-financed effects separate. An operational result can inform a reviewed outcome floor once its measure, threshold, and source are accepted. A fiscal amount requires a supported accounting bridge. [Transportation baseline path](../reading/transportation-pilot-baseline-path-contract.md) · [Outcome floors](../reading/transportation-infrastructure-outcome-floor-definition-packet.md)
