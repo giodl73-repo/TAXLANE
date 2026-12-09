@@ -10,10 +10,12 @@
 
 | Project | Scope | Entry point |
 | --- | --- | --- |
-| [ANCHOR](../projects/anchor/) | Social Security | [Workbench](https://giodl73-repo.github.io/ANCHOR/) |
-| [LIFELINE](../projects/lifeline/) | SNAP and household resources | [Workbench](https://giodl73-repo.github.io/LIFELINE/) |
-| [COVENANT](../projects/covenant/) | Veterans benefit obligations | [Workbench](https://giodl73-repo.github.io/COVENANT/) |
-| [BASTION](../projects/bastion/) | Defense | [Workbench](https://giodl73-repo.github.io/BASTION/) |
-| [ENVOY](../projects/envoy/) | Foreign assistance | [Workbench](https://giodl73-repo.github.io/ENVOY/) |
-| [TRIBUNAL](../projects/tribunal/) | Federal court caseflow | [Workbench](https://giodl73-repo.github.io/TRIBUNAL/) |
+| [ANCHOR](../projects/anchor/) | Social Security | [Workbench](https://giodl73-repo.github.io/TAXLANE/workbenches/anchor/) |
+| [LIFELINE](../projects/lifeline/) | SNAP and household resources | [Workbench](https://giodl73-repo.github.io/TAXLANE/workbenches/lifeline/) |
+| [COVENANT](../projects/covenant/) | Veterans benefit obligations | [Workbench](https://giodl73-repo.github.io/TAXLANE/workbenches/covenant/) |
+| [BASTION](../projects/bastion/) | Defense | [Workbench](https://giodl73-repo.github.io/TAXLANE/workbenches/bastion/) |
+| [ENVOY](../projects/envoy/) | Foreign assistance | [Workbench](https://giodl73-repo.github.io/TAXLANE/workbenches/envoy/) |
+| [TRIBUNAL](../projects/tribunal/) | Federal court caseflow | [Workbench](https://giodl73-repo.github.io/TAXLANE/workbenches/tribunal/) |
 | [RATIFY](../projects/ratify/) | Citizen lawmaking and program reauthorization | Source |
+
+The original workbench URLs remain available for existing links. The TAXLANE release qualifies and serves the public runtimes alongside the [budget explorer](https://giodl73-repo.github.io/TAXLANE/).
