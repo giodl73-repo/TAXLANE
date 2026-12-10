@@ -1,32 +1,37 @@
 # TAXLANE
 
-**Project portfolio.** Public finance and fiscal scenarios. Projects include ANCHOR, LIFELINE, COVENANT, BASTION, ENVOY, TRIBUNAL, RATIFY. Start with the [project catalog](projects/README.md) for source and workbenches.
+What would you fund differently, and what would that actually change in the
+budget? TAXLANE gives you two ways into that question. Use the budget explorer
+to see how a hypothetical choice changes spending, receipts, and the financing
+gap. Read the research to see what evidence a proposed saving has to clear before
+it can change the fiscal model.
 
-[Project integration](PROJECT_INTEGRATION.md) · [Review roles](.roles/ROLE.md) · [License and source rights](LICENSE)
+## Try a budget scenario
 
-Try the [interactive budget explorer](https://giodl73-repo.github.io/TAXLANE/):
-adjust hypothetical spending and receipts, compare the annual financing gap,
-and share a scenario. This separately scoped sandbox uses the Rust accounting
-core; it does not publish a new research savings result or tax-rate recommendation.
-Retry a failed engine in place while keeping your current scenario; Reset remains
-explicit. See [build and validation](docs/budget-explorer.md).
+<a href="https://giodl73-repo.github.io/TAXLANE/?scenario=%7B%22lane_change_bps%22%3A%7B%22health%22%3A-1000%7D%2C%22receipts_change_bps%22%3A0%2C%22transit_share_bps%22%3A0%2C%22transit_area%22%3A0%7D"><img src="docs/images/budget-explorer-scorecard.png" alt="TAXLANE budget explorer scorecard for a hypothetical 10 percent reduction in non-Medicare health funding, showing a financing gap of 1,676.833 billion dollars" width="489"></a>
 
-**What should income-tax rates be if government spending claims have to prove
-themselves first?**
+This example lowers non-Medicare health funding by 10% against the dated FY2025
+baseline. The modeled annual financing gap falls by **$97.851 billion** with
+receipts held at baseline. The explorer shows the arithmetic. Determining
+whether a particular policy could deliver that reduction requires evidence
+about implementation, costs, and service effects.
 
-TAXLANE is a source-backed civic research system that connects public purposes,
-federal spending evidence, budget accounting, and income-tax rate modeling. It
-examines fifteen tracks through one guarded accounting spine, refuses to count
-unsupported savings, and lets the remaining financing target determine an
-internal analytical rate schedule.
+Select the scorecard to open that scenario, or [start from the baseline](https://giodl73-repo.github.io/TAXLANE/).
+Change a spending lane or receipts assumption and compare the result. You can
+share the scenario or download the comparison. The explorer runs the Rust
+accounting core in the browser. See the [build and validation guide](docs/budget-explorer.md).
 
-The result is now complete inside this repository: 21 canonical explanation
-artifacts, ten research papers, three presentation variants, a six-page local
-website, machine-readable closure records, and 388 passing tests.
+## Read the fiscal research
 
-> **Repository-ready, externally blocked.** TAXLANE is not enacted law,
-> personal tax or legal advice, an official score, formal proof of balance, or
-> authorization to publish, deploy, submit, announce, or seek endorsement.
+The separate FY2026 study admitted **$0.000 billion** in primary spending
+reductions across fifteen tracks. Its [final briefing bundle](docs/explanation/final/briefing-bundle-index.md)
+shows how that result flows into the scoped financing target, the modeled tax
+schedule, and the contingency cases. The figures are internal analytical
+results. The underlying assumptions and release boundaries are documented there.
+
+Explore [ANCHOR, LIFELINE, COVENANT, BASTION, ENVOY, TRIBUNAL, and RATIFY](projects/README.md)
+for the project catalogs and workbenches. The [common project contract](PROJECT_INTEGRATION.md),
+[review roles](.roles/ROLE.md), and [license](LICENSE) explain how the work is organized.
 
 ## Elevator pitch
 
