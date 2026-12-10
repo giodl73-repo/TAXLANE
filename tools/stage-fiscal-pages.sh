@@ -13,7 +13,29 @@ case "$name" in
     *) echo "Unknown TAXLANE workbench: $name" >&2; exit 1 ;;
 esac
 
-test "$(git rev-parse "HEAD:projects/$name")" = "$(git rev-parse "$revision^{tree}")"
+tree="$(git rev-parse "HEAD:projects/$name")"
+original_tree="$(git rev-parse "$revision^{tree}")"
+if [[ "$tree" != "$original_tree" ]]; then
+    # Accept only the governance files added during host integration.
+    case "$name" in
+        anchor | bastion) expected=$'A\tdocs/vtrace/REVIEW.md\nA\tdocs/vtrace/TRACE.md' ;;
+        *) expected=$'A\tdocs/vtrace/PROFILE\nA\tdocs/vtrace/README.md' ;;
+    esac
+    changes="$(git diff --no-renames --name-status "$original_tree" "$tree")"
+    if [[ "$changes" != "$expected" ]]; then
+        printf 'Unexpected source changes for %s:\n%s\n' "$name" "$changes" >&2
+        exit 1
+    fi
+
+    owner_revision="$(git rev-parse HEAD)"
+    date="$(git show -s --format=%cI "$owner_revision")"
+    revision="$(printf '%s source from TAXLANE revision %s\n' "${name^^}" "$owner_revision" |
+        GIT_AUTHOR_NAME='TAXLANE Pages' GIT_COMMITTER_NAME='TAXLANE Pages' \
+        GIT_AUTHOR_EMAIL='taxlane-pages@example.invalid' GIT_COMMITTER_EMAIL='taxlane-pages@example.invalid' \
+        GIT_AUTHOR_DATE="$date" GIT_COMMITTER_DATE="$date" \
+        git commit-tree "$tree" -p "$revision")"
+fi
+test "$(git rev-parse "$revision^{tree}")" = "$tree"
 source_dir="${RUNNER_TEMP:?}/$name-source"
 git worktree add --detach "$source_dir" "$revision"
 cd "$source_dir"
