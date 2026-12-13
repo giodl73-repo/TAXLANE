@@ -97,3 +97,12 @@ indexes transcribe their existing specification allocations. Their
 review indexes cite the retained independent WP-REV-001-R1 decisions.
 These records preserve the scope of the original evidence. The new
 host-owned acceptance records leave runtime replay pending.
+
+## CHARTER workbench acceptance pilot
+
+On TAXLANE base `29593197`, the [integration contract](../../../PROJECT_INTEGRATION.md#workbench-acceptance)
+adds fixture, recovery, native output, and provenance requirements.
+The [budget explorer record](../../../docs/acceptance.md) captures receipts
+adjustment and Stop/Retry. The [TRIBUNAL record](../../../projects/acceptance/tribunal.md)
+captures the synthetic comparison rejection and reset. Both recovered
+downloads matched their original bytes.
