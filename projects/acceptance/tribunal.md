@@ -5,9 +5,17 @@ The project panel owns its runtime and readiness decisions.
 
 | Requirement | Fixture and steps | Expected outcome | Observed outcome and evidence |
 |---|---|---|---|
-| One useful task | Run the retained aggregate caseflow example. | The workbench reports the selected caseflow example and its scope. | Pending replay. |
-| One failure and recovery | Use the independent retry path and restore the original example. | The restored output retains the selected segment and units. | Pending replay. |
+| One useful task | Open the [public workbench](https://giodl73-repo.github.io/TAXLANE/workbenches/tribunal/) at mobile width and download the reset comparison. | The compiled engine marks the report synthetic and returns identical current and baseline objects. | Passed. |
+| One failure and recovery | Edit the synthetic TSV to an invalid value, compare by keyboard, then choose Reset example. | The error disables stale export. Reset recreates the original report. | Passed. The recovered JSON matched the original bytes. |
+| Native validation | From `projects/tribunal`, run `cargo test --locked --all-targets` and `cargo run --locked --quiet -- analyze fixtures/cedar-caseflow.tsv`. | The tests pass and the example emits an aggregate caseflow report. | Thirteen tests passed and the example returned the structured accounting and rights-floor fields. |
 
-Tested revision: Pending.
-Reviewer and review date: Pending.
-Decision and open evidence: Initial membership record. Runtime acceptance remains pending.
+Tested revision: TAXLANE `29593197701a3ffe8e25a503658ffa3eb4ffc1a8` for local
+native checks. The [public build receipt](https://giodl73-repo.github.io/TAXLANE/workbenches/tribunal/provenance.json)
+identifies live runtime commit `044b87133f7f76aacacad5ce05b26f705733c673`.
+
+Reviewer and review date: Automated portfolio check, 2026-12-13.
+Environment and tool versions: Chromium with Playwright 1.63.0 at 390 by 844
+CSS pixels. Reproduce from TRACKER with `node scripts/check-workbench-ux.cjs <path-to-playwright>`.
+Decision and open evidence: Synthetic caseflow comparison and invalid-input
+recovery passed. The independent official-source retry remains unexercised
+in this record.

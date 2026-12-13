@@ -17,3 +17,21 @@ For a cutover, pin the source tree, exercise the original project checks from th
 ## Shared operating rules
 
 Follow the [portfolio project-hosting standard](https://github.com/giodl73-repo/giodl73-repo/blob/main/docs/project-hosting-standard.md). Keep the [project index](projects/README.md), [catalog data](projects/catalog.json), and [review roles](.roles/ROLE.md) in sync. Record the validation command, source revision, result, and outstanding evidence for changed public contracts.
+
+## Workbench acceptance
+
+Apply [CHARTER's workbench contract](https://github.com/giodl73-repo/CHARTER/blob/main/contracts/workbenches.md)
+to the budget explorer and fiscal workbenches. Record the public route,
+fixture and units, expected result, source revision, release provenance,
+commands, and observed evidence in the owning acceptance record.
+
+- At mobile width, open the launcher and standalone route. Use the keyboard
+  to run one task with the published engine.
+- Exercise a failure or interruption, check that stale exports are
+  unavailable, then recover and verify the current download.
+- State the evidence boundary for a hypothetical comparison or sourced
+  observation. Preserve the original access and admission rules.
+
+Use the [budget explorer record](docs/acceptance.md) and
+[TRIBUNAL record](projects/acceptance/tribunal.md) as examples. Use an
+equivalent documented task or artifact inspection for source-only projects.
