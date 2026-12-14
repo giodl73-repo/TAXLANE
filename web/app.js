@@ -5,6 +5,13 @@ const percent = value => `${value > 0 ? '+' : ''}${value}%`;
 let baseline, worker, ready=false, request=0, timer, loadingTimer, calculationTimer, attempt=0, scenarioLoaded=false, latestRaw=null;
 let scenario={lane_change_bps:{},receipts_change_bps:0,transit_share_bps:0,transit_area:0};
 const controls=new Map();
+let launcherState;
+
+function reportLauncherState(state) {
+  if(window.parent===window||launcherState===state)return;
+  launcherState=state;
+  window.parent.postMessage({type:'portfolio.workbench.status.v1',project:'TAXLANE',state},location.origin);
+}
 
 function openEvidenceHash() {
   const target=document.getElementById(location.hash.slice(1));
@@ -26,6 +33,7 @@ function fail(message='Budget explorer could not load.') {
   if(!baseline)$('#baseline-label').textContent='Dated baseline unavailable';
   $('#status').textContent=message+' Retry the explorer when you are ready, or use the research link above.';
   $('#retry').hidden=false;$('#retry').disabled=false;
+  reportLauncherState('error');
 }
 function changed() {
   request++;clearTimeout(timer);clearTimeout(calculationTimer);
@@ -111,6 +119,7 @@ function receive(data) {
     $('#fixed-accounting').textContent=`Net interest: ${money(result.net_interest_musd)}. Negative offsets: ${money(baseline.lanes.filter(lane=>lane.amount_musd<0).reduce((sum,lane)=>sum+lane.amount_musd,0))} reduction in net outlays.`;
     $('.summary').hidden=false;$('#share').disabled=false;$('#download').disabled=false;
     latestRaw=data.raw;$('#raw-json').textContent=latestRaw;$('#raw-comparison').hidden=false;$('#download-comparison').disabled=false;
+    reportLauncherState('ready');
   }
 }
 function start() {
