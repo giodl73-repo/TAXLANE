@@ -114,3 +114,11 @@ its exact download is available. When the engine fails or is stopped, the
 explorer clears stale results and offers Retry. The embedded mobile check
 blocks WASM at startup, retries, changes receipts by keyboard, and verifies
 that Stop and Retry preserve the adjusted scenario and its exact JSON.
+
+## TRIBUNAL launcher readiness
+
+The synthetic caseflow workbench signals readiness after a current Rust
+comparison renders and its export is enabled. Startup failure signals an
+error. Rejected input clears the stale export and leaves the engine
+available for correction. The embedded browser check verifies keyboard
+retry and byte-identical recovery of the synthetic baseline comparison.
