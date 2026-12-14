@@ -5,9 +5,15 @@ const label=value=>value.replaceAll('_',' ').replaceAll('-',' ').replace(/^./,c=
 function node(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;}
 function format(value,unit){if(value===null||value===undefined)return 'Not observed';if(unit==='boolean')return value?'Constraint met':'Constraint not met';if(unit==='percent')return `${number(value/100)}%`;if(unit==='ratio')return number(value/1000);if(unit==='millions')return `$${number(value)}M`;return typeof value==='number'?`${number(value)}${unit==='text'?'':` ${unit}`}`:label(value);}
 let worker,ready=false,timer,revision=0,result=null,examples,attempt=0,downloads,draftEdited=false;
+let launcherState;
+function reportLauncherState(state){
+ if(window.parent===window||launcherState===state)return;
+ launcherState=state;
+ window.parent.postMessage({type:'portfolio.workbench.status.v1',project:'TRIBUNAL',state},location.origin);
+}
 function status(message){$('status').textContent=message;}
 function invalidate(message){revision++;result=null;$('results').hidden=true;$('download').disabled=true;if(ready)clearTimeout(timer);if(message)status(message);}
-function fatal(message){clearTimeout(timer);attempt++;ready=false;downloads?.abort();worker?.terminate();invalidate(message+(/[.!?]$/.test(message)?' ':'. ')+'Retry the comparison when you are ready.');for(const id of ['compare','reset','adverse'])$(id).disabled=true;$('retry').hidden=false;$('retry').disabled=false;}
+function fatal(message){clearTimeout(timer);attempt++;ready=false;downloads?.abort();worker?.terminate();invalidate(message+(/[.!?]$/.test(message)?' ':'. ')+'Retry the comparison when you are ready.');for(const id of ['compare','reset','adverse'])$(id).disabled=true;$('retry').hidden=false;$('retry').disabled=false;reportLauncherState('error');}
 function sourceLinks(){
   for(const link of document.querySelectorAll('[data-source]'))link.href=`https://github.com/giodl73-repo/${config.brand}`;
   $('taxlane').href=`https://giodl73-repo.github.io/TAXLANE/#evidence-${config.lane}`;
@@ -66,6 +72,7 @@ async function start(){
   if(data.id!==revision)return;clearTimeout(timer);
   if(data.type==='error'||!data.ok){invalidate(`Cannot compare: ${data.error}`);return;}
   result={synthetic:true,current:data.result,baseline:data.baseline};render(data.result,data.baseline);status('Comparison ready · computed locally in Rust WebAssembly.');
+  reportLauncherState('ready');
  };
  worker.postMessage({type:'init'});
  }catch(error){if(generation===attempt)fatal(`Unable to load examples or start the engine: ${error.message}`);}

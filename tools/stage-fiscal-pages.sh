@@ -16,9 +16,10 @@ esac
 tree="$(git rev-parse "HEAD:projects/$name")"
 original_tree="$(git rev-parse "$revision^{tree}")"
 if [[ "$tree" != "$original_tree" ]]; then
-    # Accept only the governance files added during host integration.
+    # Accept only the reviewed host integration and launcher changes.
     case "$name" in
         anchor | bastion) expected=$'A\tdocs/vtrace/REVIEW.md\nA\tdocs/vtrace/TRACE.md' ;;
+        tribunal) expected=$'A\tdocs/vtrace/PROFILE\nA\tdocs/vtrace/README.md\nA\ttests/browser/launcher-readiness.spec.js\nM\tweb/app.js' ;;
         *) expected=$'A\tdocs/vtrace/PROFILE\nA\tdocs/vtrace/README.md' ;;
     esac
     changes="$(git diff --no-renames --name-status "$original_tree" "$tree")"
