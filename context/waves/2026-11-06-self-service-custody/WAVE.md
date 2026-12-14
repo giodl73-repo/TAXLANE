@@ -106,3 +106,11 @@ The [budget explorer record](../../../docs/acceptance.md) captures receipts
 adjustment and Stop/Retry. The [TRIBUNAL record](../../../projects/acceptance/tribunal.md)
 captures the synthetic comparison rejection and reset. Both recovered
 downloads matched their original bytes.
+
+## Budget explorer launcher readiness
+
+The explorer reports readiness after Rust produces a current comparison and
+its exact download is available. When the engine fails or is stopped, the
+explorer clears stale results and offers Retry. The embedded mobile check
+blocks WASM at startup, retries, changes receipts by keyboard, and verifies
+that Stop and Retry preserve the adjusted scenario and its exact JSON.
