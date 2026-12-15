@@ -122,3 +122,10 @@ comparison renders and its export is enabled. Startup failure signals an
 error. Rejected input clears the stale export and leaves the engine
 available for correction. The embedded browser check verifies keyboard
 retry and byte-identical recovery of the synthetic baseline comparison.
+
+## ANCHOR fiscal workbench acceptance
+
+On TAXLANE base `5d785464`, the [ANCHOR acceptance record](../../../projects/acceptance/anchor.md)
+verified the public synthetic sample, keyboard error recovery, exact exports,
+and executed WASM against the manifest for tree `cea9767d`. The ten locked
+native service and adequacy tests passed.
