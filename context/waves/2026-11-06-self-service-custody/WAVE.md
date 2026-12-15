@@ -137,3 +137,10 @@ through an injected example download failure and keyboard retry. Reset
 restored the exact baseline downloads. The [COVENANT](../../../projects/acceptance/covenant.md)
 and [ENVOY](../../../projects/acceptance/envoy.md) records bind each live
 staged revision to its TAXLANE project tree.
+
+## LIFELINE frozen year-pair recovery
+
+The [LIFELINE acceptance replay](../../../projects/acceptance/lifeline.md)
+verified the live national comparison, reversed year selection, keyboard
+Stop and Retry, and exact download restoration for both selections.
+Its provenance matched the current TAXLANE project tree.
