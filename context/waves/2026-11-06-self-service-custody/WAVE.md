@@ -144,3 +144,11 @@ The [LIFELINE acceptance replay](../../../projects/acceptance/lifeline.md)
 verified the live national comparison, reversed year selection, keyboard
 Stop and Retry, and exact download restoration for both selections.
 Its provenance matched the current TAXLANE project tree.
+
+## BASTION and RATIFY archive replay
+
+At TAXLANE `40f95416`, [BASTION](../../../projects/acceptance/bastion.md)
+rejected a malformed draft and recovered the original synthetic export.
+[RATIFY](../../../projects/acceptance/ratify.md) replayed the package
+closure calculation and recovered after the packet validator rejected a
+missing input. Its external-review and ballot gates remain open.
