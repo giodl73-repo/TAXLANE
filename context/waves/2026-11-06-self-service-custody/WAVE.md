@@ -129,3 +129,18 @@ On TAXLANE base `5d785464`, the [ANCHOR acceptance record](../../../projects/acc
 verified the public synthetic sample, keyboard error recovery, exact exports,
 and executed WASM against the manifest for tree `cea9767d`. The ten locked
 native service and adequacy tests passed.
+
+## COVENANT and ENVOY synthetic recovery
+
+At TAXLANE `40f95416`, both public workbenches preserved a malformed draft
+through an injected example download failure and keyboard retry. Reset
+restored the exact baseline downloads. The [COVENANT](../../../projects/acceptance/covenant.md)
+and [ENVOY](../../../projects/acceptance/envoy.md) records bind each live
+staged revision to its TAXLANE project tree.
+
+## LIFELINE frozen year-pair recovery
+
+The [LIFELINE acceptance replay](../../../projects/acceptance/lifeline.md)
+verified the live national comparison, reversed year selection, keyboard
+Stop and Retry, and exact download restoration for both selections.
+Its provenance matched the current TAXLANE project tree.
