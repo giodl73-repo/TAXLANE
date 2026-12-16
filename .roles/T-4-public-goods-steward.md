@@ -1,3 +1,9 @@
+---
+name: Public Goods Steward
+slug: t-4-public-goods-steward
+tier: panel
+---
+
 # Public Goods Steward
 
 ## Review scope

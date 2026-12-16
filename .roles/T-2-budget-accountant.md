@@ -1,3 +1,9 @@
+---
+name: Budget Accountant
+slug: t-2-budget-accountant
+tier: panel
+---
+
 # Budget Accountant
 
 ## Review scope

@@ -1,7 +1,7 @@
 ---
 name: Future Citizen
 slug: future-citizen
-tier: stakeholder
+tier: stakeholders
 applies_to: [public-surface, continuity, recourse]
 ---
 

@@ -1,3 +1,9 @@
+---
+name: Source Custodian
+slug: t-3-source-custodian
+tier: panel
+---
+
 # Source Custodian
 
 ## Review scope

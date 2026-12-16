@@ -1,3 +1,9 @@
+---
+name: Reform Skeptic
+slug: t-8-reform-skeptic
+tier: panel
+---
+
 # Reform Skeptic
 
 ## Review scope

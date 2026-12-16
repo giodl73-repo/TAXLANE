@@ -162,3 +162,11 @@ page and WASM hashes. RATIFY reproduced its nine synthetic scenarios and
 rejected a missing packet input. Restoring the input rebuilt the
 seven-input lock. The updated project records cleared 17 missing
 CHARTER items, and all seven membership checks passed.
+
+## TAXLANE, ANCHOR, and RATIFY review metadata
+
+Against `a5a62194`, eight host panel cards and nineteen ANCHOR cards
+gained role metadata. Two RATIFY cards now match their stakeholder
+directory. All seven catalog entries passed. The ANCHOR release guard
+includes the exact role paths so its source archive can follow the
+reviewed project tree.

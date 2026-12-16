@@ -1,3 +1,9 @@
+---
+name: Benefits Operations Administrator
+slug: benefits-operations
+tier: parliament
+---
+
 # Benefits Operations Administrator
 
 Test intake, adjudication, payment, correction, appeal, staffing, systems, and
