@@ -1,3 +1,9 @@
+---
+name: 'Applicant Recipient Household'
+slug: applicant-recipient-household
+tier: stakeholder
+---
+
 # Applicant Recipient Household
 
 Tier: stakeholder. Primary tension: Represents households navigating eligibility and renewal.

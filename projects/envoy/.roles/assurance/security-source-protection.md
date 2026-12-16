@@ -1,3 +1,9 @@
+---
+name: 'Security Source Protection'
+slug: security-source-protection
+tier: assurance
+---
+
 # Security Source Protection
 
 Tier: assurance. Primary tension: Blocks sensitive, exploitable, or source-identifying material.

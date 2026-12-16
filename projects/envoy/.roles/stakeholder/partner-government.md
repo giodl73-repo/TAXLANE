@@ -1,3 +1,9 @@
+---
+name: 'Partner Government'
+slug: partner-government
+tier: stakeholder
+---
+
 # Partner Government
 
 Tier: stakeholder. Primary tension: Represents ownership, capacity, law, and sustainability.

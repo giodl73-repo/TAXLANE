@@ -1,3 +1,9 @@
+---
+name: 'Claims Appeals Adjudicator'
+slug: claims-appeals-adjudicator
+tier: parliament
+---
+
 # Claims Appeals Adjudicator
 
 Tier: parliament. Primary tension: Protects evidence, notice, correction, and appeal.

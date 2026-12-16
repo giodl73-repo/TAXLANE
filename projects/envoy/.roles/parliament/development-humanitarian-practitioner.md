@@ -1,3 +1,9 @@
+---
+name: 'Development Humanitarian Practitioner'
+slug: development-humanitarian-practitioner
+tier: parliament
+---
+
 # Development Humanitarian Practitioner
 
 Tier: parliament. Primary tension: Protects delivery quality and humanitarian principles.

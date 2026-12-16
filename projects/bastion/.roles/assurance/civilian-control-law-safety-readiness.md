@@ -1,3 +1,9 @@
+---
+name: 'Civilian Control, Law, Safety & Readiness'
+slug: civilian-control-law-safety-readiness
+tier: assurance
+---
+
 # Civilian Control, Law, Safety & Readiness
 
 Require lawful civilian authority, personnel safety, readiness non-degradation,

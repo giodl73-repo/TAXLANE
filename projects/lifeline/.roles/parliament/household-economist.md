@@ -1,3 +1,9 @@
+---
+name: 'Household Economist'
+slug: household-economist
+tier: parliament
+---
+
 # Household Economist
 
 Tier: parliament. Primary tension: Tracks disposable resources, cliffs, incidence, and burden.

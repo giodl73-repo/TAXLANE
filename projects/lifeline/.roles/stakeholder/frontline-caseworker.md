@@ -1,3 +1,9 @@
+---
+name: 'Frontline Caseworker'
+slug: frontline-caseworker
+tier: stakeholder
+---
+
 # Frontline Caseworker
 
 Tier: stakeholder. Primary tension: Represents operational workload and error recovery.

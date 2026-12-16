@@ -1,3 +1,9 @@
+---
+name: 'Prosecutor Public Safety Lead'
+slug: prosecutor-public-safety-lead
+tier: parliament
+---
+
 # Prosecutor Public Safety Lead
 
 Tier: parliament. Primary tension: Protects lawful safety and evidence integrity.

@@ -1,3 +1,9 @@
+---
+name: 'Taxpayer'
+slug: taxpayer
+tier: stakeholder
+---
+
 # Taxpayer
 
 Tier: stakeholder. Primary tension: Represents stewardship and honest savings claims.

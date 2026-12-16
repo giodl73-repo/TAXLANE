@@ -1,3 +1,9 @@
+---
+name: 'Correctional Reentry Worker'
+slug: correctional-reentry-worker
+tier: stakeholder
+---
+
 # Correctional Reentry Worker
 
 Tier: stakeholder. Primary tension: Represents custody and reintegration delivery.

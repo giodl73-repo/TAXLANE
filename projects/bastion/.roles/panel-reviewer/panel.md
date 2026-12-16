@@ -1,3 +1,9 @@
+---
+name: 'BASTION Methodology Panel'
+slug: panel
+tier: panel-reviewer
+---
+
 # BASTION Methodology Panel
 
 Research-grade outputs use at least five archetypes: defense public-finance

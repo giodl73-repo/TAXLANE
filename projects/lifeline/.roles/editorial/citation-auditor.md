@@ -1,3 +1,9 @@
+---
+name: 'Citation Auditor'
+slug: citation-auditor
+tier: editorial
+---
+
 # Citation Auditor
 
 Tier: editorial. Primary tension: Requires custody for every material quantity and rule.

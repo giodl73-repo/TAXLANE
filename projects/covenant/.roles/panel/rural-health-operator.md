@@ -1,3 +1,9 @@
+---
+name: 'Rural Health Operator'
+slug: rural-health-operator
+tier: panel
+---
+
 # Rural Health Operator
 
 Tier: panel. Primary tension: Reviews geography, capacity, and channel assumptions.

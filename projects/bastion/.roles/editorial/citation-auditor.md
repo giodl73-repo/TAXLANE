@@ -1,3 +1,9 @@
+---
+name: 'Citation Auditor'
+slug: citation-auditor
+tier: editorial
+---
+
 # Citation Auditor
 
 Require public source custody and evidence labels for every material claim.

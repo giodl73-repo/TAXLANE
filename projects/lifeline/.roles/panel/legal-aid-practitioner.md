@@ -1,3 +1,9 @@
+---
+name: 'Legal Aid Practitioner'
+slug: legal-aid-practitioner
+tier: panel
+---
+
 # Legal Aid Practitioner
 
 Tier: panel. Primary tension: Reviews notice, appeal, and access constraints.

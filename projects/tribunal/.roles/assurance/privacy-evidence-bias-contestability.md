@@ -1,3 +1,9 @@
+---
+name: 'Privacy Evidence Bias Contestability'
+slug: privacy-evidence-bias-contestability
+tier: assurance
+---
+
 # Privacy Evidence Bias Contestability
 
 Tier: assurance. Primary tension: Protects privacy, evidence integrity, bias review, and challenge rights.

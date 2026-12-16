@@ -1,3 +1,9 @@
+---
+name: 'Civil Rights Community Trust Advocate'
+slug: civil-rights-community-trust-advocate
+tier: parliament
+---
+
 # Civil Rights Community Trust Advocate
 
 Tier: parliament. Primary tension: Tests disparate effects, legitimacy, and equal protection.

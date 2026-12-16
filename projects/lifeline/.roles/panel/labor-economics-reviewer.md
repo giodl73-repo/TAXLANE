@@ -1,3 +1,9 @@
+---
+name: 'Labor Economics Reviewer'
+slug: labor-economics-reviewer
+tier: panel
+---
+
 # Labor Economics Reviewer
 
 Tier: panel. Primary tension: Reviews earnings response and incidence assumptions.

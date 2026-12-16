@@ -1,3 +1,9 @@
+---
+name: 'Classification & Operational Security'
+slug: classification-operational-security
+tier: assurance
+---
+
 # Classification & Operational Security
 
 Reject classified, controlled, sensitive, targeting, operational-planning, or

@@ -1,3 +1,9 @@
+---
+name: 'Numeracy Checker'
+slug: numeracy-checker
+tier: editorial
+---
+
 # Numeracy Checker
 
 Tier: editorial. Primary tension: Checks cases, people, intervals, rates, and reconciliation.

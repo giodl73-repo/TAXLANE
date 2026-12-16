@@ -1,3 +1,9 @@
+---
+name: 'Constitutional Rights Independence'
+slug: constitutional-rights-independence
+tier: assurance
+---
+
 # Constitutional Rights Independence
 
 Tier: assurance. Primary tension: Protects counsel, equal protection, due process, and judicial independence.

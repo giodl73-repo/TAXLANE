@@ -1,3 +1,9 @@
+---
+name: 'State Local Administrator'
+slug: state-local-administrator
+tier: stakeholder
+---
+
 # State Local Administrator
 
 Tier: stakeholder. Primary tension: Represents implementation variation and fiscal incidence.

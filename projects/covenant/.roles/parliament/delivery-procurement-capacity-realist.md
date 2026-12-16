@@ -1,3 +1,9 @@
+---
+name: 'Delivery Procurement Capacity Realist'
+slug: delivery-procurement-capacity-realist
+tier: parliament
+---
+
 # Delivery Procurement Capacity Realist
 
 Tier: parliament. Primary tension: Tests workforce, contracts, capacity, and schedule.

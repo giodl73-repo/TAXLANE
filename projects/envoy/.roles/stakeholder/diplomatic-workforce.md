@@ -1,3 +1,9 @@
+---
+name: 'Diplomatic Workforce'
+slug: diplomatic-workforce
+tier: stakeholder
+---
+
 # Diplomatic Workforce
 
 Tier: stakeholder. Primary tension: Represents implementation and relationship capacity.

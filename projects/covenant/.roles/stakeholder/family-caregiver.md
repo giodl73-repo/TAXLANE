@@ -1,3 +1,9 @@
+---
+name: 'Family Caregiver'
+slug: family-caregiver
+tier: stakeholder
+---
+
 # Family Caregiver
 
 Tier: stakeholder. Primary tension: Represents transferred workload and continuity burden.

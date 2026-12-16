@@ -1,3 +1,9 @@
+---
+name: 'Defense Comptroller'
+slug: defense-comptroller
+tier: parliament
+---
+
 # Defense Comptroller
 
 Test appropriation/account boundaries, lifecycle cost, auditability, price year,

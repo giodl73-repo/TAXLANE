@@ -1,3 +1,9 @@
+---
+name: 'Law Enforcement Emergency Responder'
+slug: law-enforcement-emergency-responder
+tier: stakeholder
+---
+
 # Law Enforcement Emergency Responder
 
 Tier: stakeholder. Primary tension: Represents lawful safety and evidence handoffs.

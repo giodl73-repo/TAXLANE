@@ -1,3 +1,9 @@
+---
+name: 'Reentry Program Operator'
+slug: reentry-program-operator
+tier: panel
+---
+
 # Reentry Program Operator
 
 Tier: panel. Primary tension: Reviews downstream delivery and recurrence.

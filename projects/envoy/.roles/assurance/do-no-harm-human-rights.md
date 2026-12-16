@@ -1,3 +1,9 @@
+---
+name: 'Do No Harm Human Rights'
+slug: do-no-harm-human-rights
+tier: assurance
+---
+
 # Do No Harm Human Rights
 
 Tier: assurance. Primary tension: Protects humanitarian principles, local incidence, diversion, and rights.

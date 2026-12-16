@@ -1,3 +1,9 @@
+---
+name: 'Crisis Logistics Response Officer'
+slug: crisis-logistics-response-officer
+tier: parliament
+---
+
 # Crisis Logistics Response Officer
 
 Tier: parliament. Primary tension: Tests surge, access, delivery, and disruption.

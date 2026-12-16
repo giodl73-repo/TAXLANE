@@ -1,3 +1,9 @@
+---
+name: 'Scope Keeper'
+slug: scope-keeper
+tier: editorial
+---
+
 # Scope Keeper
 
 Keep artifacts public, aggregate, unclassified, non-operational, within declared

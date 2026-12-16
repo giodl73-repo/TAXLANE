@@ -1,3 +1,9 @@
+---
+name: 'Career Diplomat'
+slug: career-diplomat
+tier: parliament
+---
+
 # Career Diplomat
 
 Tier: parliament. Primary tension: Protects diplomatic purpose, context, and durable relationships.

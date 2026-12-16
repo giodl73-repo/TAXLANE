@@ -1,3 +1,9 @@
+---
+name: 'Adequacy Rights Protection'
+slug: adequacy-rights-protection
+tier: assurance
+---
+
 # Adequacy Rights Protection
 
 Tier: assurance. Primary tension: Protects adequacy, nondiscrimination, notice, and appeal.

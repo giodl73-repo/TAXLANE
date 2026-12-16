@@ -1,3 +1,9 @@
+---
+name: 'Military Civilian Transition Lead'
+slug: military-civilian-transition-lead
+tier: parliament
+---
+
 # Military Civilian Transition Lead
 
 Tier: parliament. Primary tension: Tests transition handoffs into benefits, care, work, and community.

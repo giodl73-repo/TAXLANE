@@ -1,3 +1,9 @@
+---
+name: 'Family'
+slug: family
+tier: stakeholder
+---
+
 # Family
 
 Tier: stakeholder. Primary tension: Represents collateral burden and continuity.

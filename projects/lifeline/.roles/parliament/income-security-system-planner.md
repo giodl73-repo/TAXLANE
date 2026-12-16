@@ -1,3 +1,9 @@
+---
+name: 'Income Security System Planner'
+slug: income-security-system-planner
+tier: parliament
+---
+
 # Income Security System Planner
 
 Tier: parliament. Primary tension: Coordinates fragmented programs without erasing distinct legal purposes.

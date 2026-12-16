@@ -1,3 +1,9 @@
+---
+name: 'Foreign Assistance Methodologist'
+slug: foreign-assistance-methodologist
+tier: panel
+---
+
 # Foreign Assistance Methodologist
 
 Tier: panel. Primary tension: Reviews results-chain and attribution validity.

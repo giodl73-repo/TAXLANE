@@ -1,3 +1,9 @@
+---
+name: 'Localization Researcher'
+slug: localization-researcher
+tier: panel
+---
+
 # Localization Researcher
 
 Tier: panel. Primary tension: Reviews local ownership and burden distribution.

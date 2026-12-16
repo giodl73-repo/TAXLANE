@@ -1,3 +1,9 @@
+---
+name: 'Ally Multilateral Institution'
+slug: ally-multilateral-institution
+tier: stakeholder
+---
+
 # Ally Multilateral Institution
 
 Tier: stakeholder. Primary tension: Represents co-delivery, overlap, and burden sharing.

@@ -1,3 +1,9 @@
+---
+name: 'Taxpayer Oversight Body'
+slug: taxpayer-oversight-body
+tier: stakeholder
+---
+
 # Taxpayer Oversight Body
 
 Tier: stakeholder. Primary tension: Represents stewardship, legality, and honest outcomes.
