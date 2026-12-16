@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
+import time
 from urllib.error import HTTPError
 from urllib.request import Request, HTTPRedirectHandler, build_opener
 from urllib.parse import urlsplit
@@ -134,15 +135,34 @@ class GitHub:
         if data is not None:
             headers['Content-Type'] = 'application/json'
         request = Request(API+('/'+route if route else ''), data=data, headers=headers, method=method)
-        try:
-            with build_opener(NoRedirect()).open(request, timeout=60) as response:
-                raw = response.read(4_000_001)
-                require(len(raw) <= 4_000_000, 'API JSON byte limit')
-                return strict_json(raw)
-        except HTTPError as error:
-            if missing and error.code == 404:
-                return None
-            raise RuntimeError('GitHub '+method+' '+route+' returned HTTP '+str(error.code)) from None
+        for attempt in range(2):
+            try:
+                with build_opener(NoRedirect()).open(request, timeout=60) as response:
+                    raw = response.read(4_000_001)
+                    require(len(raw) <= 4_000_000, 'API JSON byte limit')
+                    return strict_json(raw)
+            except HTTPError as error:
+                if missing and error.code == 404:
+                    return None
+                if anonymous and method == 'GET' and attempt == 0 and error.code in (403, 429):
+                    delay = self.anonymous_retry_delay(error.headers)
+                    if delay is not None:
+                        print(f'Anonymous GitHub API rate limit; retrying after {delay:.0f}s', flush=True)
+                        time.sleep(delay)
+                        continue
+                raise RuntimeError('GitHub '+method+' '+route+' returned HTTP '+str(error.code)) from None
+
+    @staticmethod
+    def anonymous_retry_delay(headers):
+        retry_after = headers.get('Retry-After', '')
+        reset = headers.get('X-RateLimit-Reset', '')
+        if retry_after.isdecimal():
+            delay = int(retry_after)
+        elif headers.get('X-RateLimit-Remaining') == '0' and reset.isdecimal():
+            delay = int(reset) - time.time()
+        else:
+            return None
+        return max(1, delay + 1) if delay <= 3600 else None
 
     def command(self, *args):
         environment = os.environ.copy()
