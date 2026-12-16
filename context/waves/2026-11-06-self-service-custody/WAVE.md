@@ -179,3 +179,10 @@ all-target suites passed, and the COVENANT, ENVOY, LIFELINE, and TRIBUNAL
 README examples produced reports. The fiscal release guard lists each
 changed role path. All seven project catalog checks passed. BASTION's
 trace ID advisory remains open.
+
+## Anonymous source verification rate limit
+
+A rate-limited anonymous API read now retries once after the advertised
+reset or retry interval. Authorization failures without rate limit
+headers still fail immediately. The release identity and byte checks
+still gate Pages. Twenty source release tests passed.

@@ -3,10 +3,12 @@ import copy
 import io
 from pathlib import Path
 import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
 from urllib.request import Request
 
 from input_custody import digest
-from source_release import NAMES, REPO, PublicRedirect, publish_or_verify, stream_identity
+from source_release import GitHub, NAMES, REPO, PublicRedirect, publish_or_verify, stream_identity
 
 
 def package():
@@ -77,6 +79,30 @@ class FakeGitHub:
         assert self.release and not self.release['draft']
         self.public_reads.append(url)
         return dict(expected, sha256='0'*64) if self.corrupt_public else expected.copy()
+
+
+class GitHubRateLimit(unittest.TestCase):
+    def test_anonymous_api_read_retries_after_rate_limit_reset(self):
+        headers = {'X-RateLimit-Remaining': '0', 'X-RateLimit-Reset': '1005'}
+        blocked = HTTPError('https://api.github.com', 403, 'rate limited', headers, None)
+        with patch('source_release.build_opener') as opener, \
+             patch('source_release.time.time', return_value=1000), \
+             patch('source_release.time.sleep') as wait:
+            request = opener.return_value.open
+            request.side_effect = [blocked, io.BytesIO(b'{"draft": false}')]
+            self.assertEqual(GitHub().api('releases/tags/example', anonymous=True), {'draft': False})
+            wait.assert_called_once_with(6)
+            self.assertEqual(request.call_count, 2)
+            for call in request.call_args_list:
+                self.assertFalse(call.args[0].has_header('Authorization'))
+
+    def test_permission_error_fails_without_retry(self):
+        denied = HTTPError('https://api.github.com', 403, 'forbidden', {}, None)
+        with patch('source_release.build_opener') as opener, patch('source_release.time.sleep') as wait:
+            opener.return_value.open.side_effect = denied
+            with self.assertRaisesRegex(RuntimeError, 'returned HTTP 403'):
+                GitHub().api('releases/tags/example', anonymous=True)
+            wait.assert_not_called()
 
 
 class SourceRelease(unittest.TestCase):
