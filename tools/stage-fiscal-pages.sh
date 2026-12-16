@@ -14,6 +14,7 @@ case "$name" in
 esac
 
 tree="$(git rev-parse "HEAD:projects/$name")"
+owner_revision="$(git rev-parse HEAD)"
 original_tree="$(git rev-parse "$revision^{tree}")"
 if [[ "$tree" != "$original_tree" ]]; then
     # Accept only the reviewed host integration and launcher changes.
@@ -28,7 +29,6 @@ if [[ "$tree" != "$original_tree" ]]; then
         exit 1
     fi
 
-    owner_revision="$(git rev-parse HEAD)"
     date="$(git show -s --format=%cI "$owner_revision")"
     revision="$(printf '%s source from TAXLANE revision %s\n' "${name^^}" "$owner_revision" |
         GIT_AUTHOR_NAME='TAXLANE Pages' GIT_COMMITTER_NAME='TAXLANE Pages' \
@@ -151,3 +151,6 @@ esac
 # Restrict publication to that site. Full source artifacts remain on the runner.
 mkdir -p "$root/target/fiscal-pages/$name"
 cp -a "dist/${name^^}/." "$root/target/fiscal-pages/$name/"
+python "$root/tools/write-fiscal-runtime-receipt.py" \
+    "$root/target/fiscal-pages/$name" "$root/target/fiscal-pages/$name-runtime.json" \
+    "$owner_revision" "$tree" "$revision"
