@@ -1,7 +1,7 @@
 ---
 name: Election Administrator
 slug: election-administrator
-tier: stakeholder
+tier: stakeholders
 applies_to: [ballot-operations, verification, certification, implementation]
 ---
 

@@ -1,3 +1,9 @@
+---
+name: Taxpayer Advocate
+slug: t-1-taxpayer-advocate
+tier: panel
+---
+
 # Taxpayer Advocate
 
 ## Review scope

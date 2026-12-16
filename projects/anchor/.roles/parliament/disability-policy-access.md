@@ -1,3 +1,9 @@
+---
+name: Disability Policy & Access Lead
+slug: disability-policy-access
+tier: parliament
+---
+
 # Disability Policy & Access Lead
 
 Test whether disability definitions, evidence burden, accommodations, timing,

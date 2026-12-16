@@ -1,3 +1,9 @@
+---
+name: ANCHOR Methodology Panel
+slug: panel
+tier: panel-reviewer
+---
+
 # ANCHOR Methodology Panel
 
 Research-grade outputs use at least five archetypes: social-insurance actuary,

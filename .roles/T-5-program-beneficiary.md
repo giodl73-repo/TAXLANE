@@ -1,3 +1,9 @@
+---
+name: Program Beneficiary Reviewer
+slug: t-5-program-beneficiary
+tier: panel
+---
+
 # Program Beneficiary Reviewer
 
 ## Review scope

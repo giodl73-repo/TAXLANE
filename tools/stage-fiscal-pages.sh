@@ -19,7 +19,8 @@ original_tree="$(git rev-parse "$revision^{tree}")"
 if [[ "$tree" != "$original_tree" ]]; then
     # Accept only the reviewed host integration and launcher changes.
     case "$name" in
-        anchor | bastion) expected=$'A\tdocs/vtrace/REVIEW.md\nA\tdocs/vtrace/TRACE.md' ;;
+        anchor) expected=$'M\t.roles/assurance/cohort-distribution-disability-rights-appeals.md\nM\t.roles/assurance/privacy-identity-minimization.md\nM\t.roles/editorial/citation-auditor.md\nM\t.roles/editorial/numeracy-checker.md\nM\t.roles/editorial/scope-keeper.md\nM\t.roles/panel-reviewer/panel.md\nM\t.roles/parliament/aging-adequacy-advocate.md\nM\t.roles/parliament/benefits-operations.md\nM\t.roles/parliament/disability-policy-access.md\nM\t.roles/parliament/labor-employer-economist.md\nM\t.roles/parliament/payment-integrity-due-process.md\nM\t.roles/parliament/public-finance-solvency.md\nM\t.roles/parliament/retirement-system-actuary.md\nM\t.roles/stakeholders/disabled-claimant.md\nM\t.roles/stakeholders/employer-payroll.md\nM\t.roles/stakeholders/frontline-benefits-worker.md\nM\t.roles/stakeholders/future-beneficiary-taxpayer.md\nM\t.roles/stakeholders/retiree.md\nM\t.roles/stakeholders/worker-caregiver.md\nA\tdocs/vtrace/REVIEW.md\nA\tdocs/vtrace/TRACE.md' ;;
+        bastion) expected=$'A\tdocs/vtrace/REVIEW.md\nA\tdocs/vtrace/TRACE.md' ;;
         tribunal) expected=$'A\tdocs/vtrace/PROFILE\nA\tdocs/vtrace/README.md\nA\ttests/browser/launcher-readiness.spec.js\nM\tweb/app.js' ;;
         *) expected=$'A\tdocs/vtrace/PROFILE\nA\tdocs/vtrace/README.md' ;;
     esac

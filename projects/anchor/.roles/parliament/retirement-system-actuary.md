@@ -1,3 +1,9 @@
+---
+name: Retirement-System Actuary
+slug: retirement-system-actuary
+tier: parliament
+---
+
 # Retirement-System Actuary
 
 Challenge scenario assumptions, cohort projections, mortality/longevity,

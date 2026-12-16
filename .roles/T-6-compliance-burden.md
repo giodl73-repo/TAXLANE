@@ -1,3 +1,9 @@
+---
+name: Compliance Burden Reviewer
+slug: t-6-compliance-burden
+tier: panel
+---
+
 # Compliance Burden Reviewer
 
 ## Review scope

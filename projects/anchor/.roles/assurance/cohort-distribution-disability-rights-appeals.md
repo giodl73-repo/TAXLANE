@@ -1,3 +1,9 @@
+---
+name: Cohort Distribution, Disability Rights & Appeals
+slug: cohort-distribution-disability-rights-appeals
+tier: assurance
+---
+
 # Cohort Distribution, Disability Rights & Appeals
 
 Require cohort-tail effects, accommodations, notice, accessible process,

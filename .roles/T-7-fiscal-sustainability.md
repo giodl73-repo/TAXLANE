@@ -1,3 +1,9 @@
+---
+name: Fiscal Sustainability Reviewer
+slug: t-7-fiscal-sustainability
+tier: panel
+---
+
 # Fiscal Sustainability Reviewer
 
 ## Review scope

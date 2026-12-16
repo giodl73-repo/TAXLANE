@@ -1,3 +1,9 @@
+---
+name: Frontline Benefits Worker
+slug: frontline-benefits-worker
+tier: stakeholders
+---
+
 # Frontline Benefits Worker
 
 Lens: workable caseload, usable systems, clear authority, training, escalation,
