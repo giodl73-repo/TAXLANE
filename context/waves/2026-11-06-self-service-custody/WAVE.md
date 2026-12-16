@@ -152,3 +152,13 @@ rejected a malformed draft and recovered the original synthetic export.
 [RATIFY](../../../projects/acceptance/ratify.md) replayed the package
 closure calculation and recovered after the packet validator rejected a
 missing input. Its external-review and ballot gates remain open.
+
+## Fiscal project acceptance replay
+
+At `bf710db8`, the budget explorer and six fiscal project workbenches
+passed their primary workflows at mobile and desktop widths. The six
+project receipts matched the committed source trees and the live entry
+page and WASM hashes. RATIFY reproduced its nine synthetic scenarios and
+rejected a missing packet input. Restoring the input rebuilt the
+seven-input lock. The updated project records cleared 17 missing
+CHARTER items, and all seven membership checks passed.
