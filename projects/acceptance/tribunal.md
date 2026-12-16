@@ -19,3 +19,7 @@ CSS pixels. Reproduce from TRACKER with `node scripts/check-workbench-ux.cjs <pa
 Decision and open evidence: Synthetic caseflow comparison and invalid-input
 recovery passed. The independent official-source retry remains unexercised
 in this record.
+
+## Published runtime replay
+
+The [runtime receipt](https://giodl73-repo.github.io/TAXLANE/workbenches/tribunal-runtime.json) identifies TAXLANE `bf710db886fed3153722351c5f7631b8de55bc80` and the exact project tree. On December 16, 2026 UTC, the live entry page and WASM files matched the receipt's lengths and SHA-256 digests. TRACKER's `scripts/check-workbench-ux.cjs` passed the fixture and recovery at 390 × 844 and 1280 × 900 CSS pixels.
