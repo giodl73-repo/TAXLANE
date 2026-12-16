@@ -1,3 +1,9 @@
+---
+name: 'Clinical Rights Continuity'
+slug: clinical-rights-continuity
+tier: assurance
+---
+
 # Clinical Rights Continuity
 
 Tier: assurance. Primary tension: Protects safety, veteran rights, continuity, and appeal.

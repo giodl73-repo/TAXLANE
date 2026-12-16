@@ -1,3 +1,9 @@
+---
+name: 'Justice Operations Finance Analyst'
+slug: justice-operations-finance-analyst
+tier: parliament
+---
+
 # Justice Operations Finance Analyst
 
 Tier: parliament. Primary tension: Checks workload, capacity, cost, and non-additivity.

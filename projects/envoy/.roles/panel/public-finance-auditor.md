@@ -1,3 +1,9 @@
+---
+name: 'Public Finance Auditor'
+slug: public-finance-auditor
+tier: panel
+---
+
 # Public Finance Auditor
 
 Tier: panel. Primary tension: Reviews obligation, disbursement, cost, and overlap.

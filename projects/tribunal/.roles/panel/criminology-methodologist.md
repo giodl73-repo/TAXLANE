@@ -1,3 +1,9 @@
+---
+name: 'Criminology Methodologist'
+slug: criminology-methodologist
+tier: panel
+---
+
 # Criminology Methodologist
 
 Tier: panel. Primary tension: Reviews safety, detention, and disparity measures.

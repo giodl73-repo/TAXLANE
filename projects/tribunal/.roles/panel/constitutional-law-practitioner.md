@@ -1,3 +1,9 @@
+---
+name: 'Constitutional Law Practitioner'
+slug: constitutional-law-practitioner
+tier: panel
+---
+
 # Constitutional Law Practitioner
 
 Tier: panel. Primary tension: Reviews due process and independence boundaries.

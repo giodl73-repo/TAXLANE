@@ -1,3 +1,9 @@
+---
+name: 'Veteran Rural Access Advocate'
+slug: veteran-rural-access-advocate
+tier: parliament
+---
+
 # Veteran Rural Access Advocate
 
 Tier: parliament. Primary tension: Protects veteran-specific and rural reach.

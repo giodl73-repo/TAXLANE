@@ -170,3 +170,12 @@ gained role metadata. Two RATIFY cards now match their stakeholder
 directory. All seven catalog entries passed. The ANCHOR release guard
 includes the exact role paths so its source archive can follow the
 reviewed project tree.
+
+## Fiscal project review roles
+
+Against `db4bc9ce`, 118 cards across BASTION, COVENANT, ENVOY, LIFELINE,
+and TRIBUNAL gained names, slugs, and tiers. All five locked native
+all-target suites passed, and the COVENANT, ENVOY, LIFELINE, and TRIBUNAL
+README examples produced reports. The fiscal release guard lists each
+changed role path. All seven project catalog checks passed. BASTION's
+trace ID advisory remains open.

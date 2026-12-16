@@ -1,3 +1,9 @@
+---
+name: 'Civilian Strategy & Force Planner'
+slug: civilian-strategy-force-planner
+tier: parliament
+---
+
 # Civilian Strategy & Force Planner
 
 Test whether public mission abstractions, priorities, authorities, tradeoffs,

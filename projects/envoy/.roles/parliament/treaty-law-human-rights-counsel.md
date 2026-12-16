@@ -1,3 +1,9 @@
+---
+name: 'Treaty Law Human Rights Counsel'
+slug: treaty-law-human-rights-counsel
+tier: parliament
+---
+
 # Treaty Law Human Rights Counsel
 
 Tier: parliament. Primary tension: Protects legal obligations, rights, and do-no-harm.

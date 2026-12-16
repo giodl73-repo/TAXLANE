@@ -1,3 +1,9 @@
+---
+name: 'Frontline Benefits Administrator'
+slug: frontline-benefits-administrator
+tier: parliament
+---
+
 # Frontline Benefits Administrator
 
 Tier: parliament. Primary tension: Balances speed, accuracy, workload, notice, and appeals.

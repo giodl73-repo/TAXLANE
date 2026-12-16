@@ -1,3 +1,9 @@
+---
+name: 'Corrections Reintegration Practitioner'
+slug: corrections-reintegration-practitioner
+tier: parliament
+---
+
 # Corrections Reintegration Practitioner
 
 Tier: parliament. Primary tension: Tests detention, supervision, release, and reentry handoffs.

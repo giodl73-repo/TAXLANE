@@ -1,3 +1,9 @@
+---
+name: 'Victim Survivor'
+slug: victim-survivor
+tier: stakeholder
+---
+
 # Victim Survivor
 
 Tier: stakeholder. Primary tension: Represents notice, safety, participation, and recovery.

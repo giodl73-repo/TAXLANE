@@ -1,3 +1,9 @@
+---
+name: 'Child Dependent'
+slug: child-dependent
+tier: stakeholder
+---
+
 # Child Dependent
 
 Tier: stakeholder. Primary tension: Represents people whose outcomes depend on another applicant.

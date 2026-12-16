@@ -1,3 +1,9 @@
+---
+name: 'Humanitarian Responder'
+slug: humanitarian-responder
+tier: stakeholder
+---
+
 # Humanitarian Responder
 
 Tier: stakeholder. Primary tension: Represents access, neutrality, safety, and delivery.

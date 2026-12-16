@@ -1,3 +1,9 @@
+---
+name: 'State Local Delivery Realist'
+slug: state-local-delivery-realist
+tier: parliament
+---
+
 # State Local Delivery Realist
 
 Tier: parliament. Primary tension: Tests federal-state-local capacity and cost shifting.

@@ -1,3 +1,9 @@
+---
+name: 'Veterans System Planner'
+slug: veterans-system-planner
+tier: parliament
+---
+
 # Veterans System Planner
 
 Tier: parliament. Primary tension: Coordinates the veteran life-course without collapsing programs.

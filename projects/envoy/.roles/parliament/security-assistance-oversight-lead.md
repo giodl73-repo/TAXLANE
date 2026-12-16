@@ -1,3 +1,9 @@
+---
+name: 'Security Assistance Oversight Lead'
+slug: security-assistance-oversight-lead
+tier: parliament
+---
+
 # Security Assistance Oversight Lead
 
 Tier: parliament. Primary tension: Protects lawful use, oversight, and diversion controls.

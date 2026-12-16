@@ -1,3 +1,9 @@
+---
+name: 'Judge Due Process Steward'
+slug: judge-due-process-steward
+tier: parliament
+---
+
 # Judge Due Process Steward
 
 Tier: parliament. Primary tension: Protects judicial independence and fair process.

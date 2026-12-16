@@ -1,3 +1,9 @@
+---
+name: 'Scope Keeper'
+slug: scope-keeper
+tier: editorial
+---
+
 # Scope Keeper
 
 Tier: editorial. Primary tension: Protects aggregate research and authority boundaries.

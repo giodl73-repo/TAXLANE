@@ -1,3 +1,9 @@
+---
+name: 'Health Services Researcher'
+slug: health-services-researcher
+tier: panel
+---
+
 # Health Services Researcher
 
 Tier: panel. Primary tension: Reviews access, continuity, quality, and wait measures.

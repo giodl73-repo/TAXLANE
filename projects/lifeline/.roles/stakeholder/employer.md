@@ -1,3 +1,9 @@
+---
+name: 'Employer'
+slug: employer
+tier: stakeholder
+---
+
 # Employer
 
 Tier: stakeholder. Primary tension: Represents earnings reporting and work-transition handoffs.

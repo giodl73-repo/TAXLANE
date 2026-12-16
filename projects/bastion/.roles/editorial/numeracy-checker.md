@@ -1,3 +1,9 @@
+---
+name: 'Numeracy Checker'
+slug: numeracy-checker
+tier: editorial
+---
+
 # Numeracy Checker
 
 Check units, quantities, availability denominators, price years, lifecycle and

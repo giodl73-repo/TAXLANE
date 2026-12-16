@@ -1,3 +1,9 @@
+---
+name: 'Labor Work Incentive Economist'
+slug: labor-work-incentive-economist
+tier: parliament
+---
+
 # Labor Work Incentive Economist
 
 Tier: parliament. Primary tension: Tests earnings transitions and employer interfaces.

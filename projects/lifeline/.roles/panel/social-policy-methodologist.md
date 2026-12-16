@@ -1,3 +1,9 @@
+---
+name: 'Social Policy Methodologist'
+slug: social-policy-methodologist
+tier: panel
+---
+
 # Social Policy Methodologist
 
 Tier: panel. Primary tension: Reviews construct validity and program boundaries.

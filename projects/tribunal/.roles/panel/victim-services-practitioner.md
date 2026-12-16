@@ -1,3 +1,9 @@
+---
+name: 'Victim Services Practitioner'
+slug: victim-services-practitioner
+tier: panel
+---
+
 # Victim Services Practitioner
 
 Tier: panel. Primary tension: Reviews notice, safety, and recovery effects.

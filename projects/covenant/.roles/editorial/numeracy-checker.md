@@ -1,3 +1,9 @@
+---
+name: 'Numeracy Checker'
+slug: numeracy-checker
+tier: editorial
+---
+
 # Numeracy Checker
 
 Tier: editorial. Primary tension: Checks cohorts, waits, rates, horizons, and reconciliation.

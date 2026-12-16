@@ -1,3 +1,9 @@
+---
+name: 'International Economist'
+slug: international-economist
+tier: parliament
+---
+
 # International Economist
 
 Tier: parliament. Primary tension: Tracks resource flows, incidence, additionality, and distortion.

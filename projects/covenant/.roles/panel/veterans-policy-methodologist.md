@@ -1,3 +1,9 @@
+---
+name: 'Veterans Policy Methodologist'
+slug: veterans-policy-methodologist
+tier: panel
+---
+
 # Veterans Policy Methodologist
 
 Tier: panel. Primary tension: Reviews life-course and program-boundary validity.

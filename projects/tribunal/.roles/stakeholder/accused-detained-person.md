@@ -1,3 +1,9 @@
+---
+name: 'Accused Detained Person'
+slug: accused-detained-person
+tier: stakeholder
+---
+
 # Accused Detained Person
 
 Tier: stakeholder. Primary tension: Represents liberty, counsel, timeliness, and contestability.

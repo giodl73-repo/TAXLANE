@@ -1,3 +1,9 @@
+---
+name: 'Affected Local Community'
+slug: affected-local-community
+tier: stakeholder
+---
+
 # Affected Local Community
 
 Tier: stakeholder. Primary tension: Represents incidence, agency, access, and harm.

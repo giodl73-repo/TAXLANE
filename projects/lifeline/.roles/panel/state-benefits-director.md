@@ -1,3 +1,9 @@
+---
+name: 'State Benefits Director'
+slug: state-benefits-director
+tier: panel
+---
+
 # State Benefits Director
 
 Tier: panel. Primary tension: Reviews implementability across delivery layers.

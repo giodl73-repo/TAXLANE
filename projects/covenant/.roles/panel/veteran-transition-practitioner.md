@@ -1,3 +1,9 @@
+---
+name: 'Veteran Transition Practitioner'
+slug: veteran-transition-practitioner
+tier: panel
+---
+
 # Veteran Transition Practitioner
 
 Tier: panel. Primary tension: Reviews military-to-civilian handoffs.

@@ -1,3 +1,9 @@
+---
+name: 'International Law Practitioner'
+slug: international-law-practitioner
+tier: panel
+---
+
 # International Law Practitioner
 
 Tier: panel. Primary tension: Reviews treaty, rights, and authority boundaries.

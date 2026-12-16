@@ -1,3 +1,9 @@
+---
+name: 'Community Taxpayer'
+slug: community-taxpayer
+tier: stakeholder
+---
+
 # Community Taxpayer
 
 Tier: stakeholder. Primary tension: Represents legitimacy, public safety, and stewardship.

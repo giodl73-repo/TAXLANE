@@ -1,3 +1,9 @@
+---
+name: 'Justice System Planner'
+slug: justice-system-planner
+tier: parliament
+---
+
 # Justice System Planner
 
 Tier: parliament. Primary tension: Coordinates caseflow without replacing independent decisions.

@@ -1,3 +1,9 @@
+---
+name: 'Regional Local Partner Representative'
+slug: regional-local-partner-representative
+tier: parliament
+---
+
 # Regional Local Partner Representative
 
 Tier: parliament. Primary tension: Protects local ownership, incidence, and context.

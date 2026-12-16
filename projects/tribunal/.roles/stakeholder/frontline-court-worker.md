@@ -1,3 +1,9 @@
+---
+name: 'Frontline Court Worker'
+slug: frontline-court-worker
+tier: stakeholder
+---
+
 # Frontline Court Worker
 
 Tier: stakeholder. Primary tension: Represents docket, record, scheduling, and service workload.

@@ -1,3 +1,9 @@
+---
+name: 'Victim Services Advocate'
+slug: victim-services-advocate
+tier: parliament
+---
+
 # Victim Services Advocate
 
 Tier: parliament. Primary tension: Protects notice, safety, voice, and recovery.

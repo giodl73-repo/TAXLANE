@@ -1,3 +1,9 @@
+---
+name: 'Operational Readiness Officer'
+slug: operational-readiness
+tier: parliament
+---
+
 # Operational Readiness Officer
 
 Test staffing, training, availability, integration, maintenance, supply, repair,

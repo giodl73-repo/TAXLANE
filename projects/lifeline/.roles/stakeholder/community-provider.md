@@ -1,3 +1,9 @@
+---
+name: 'Community Provider'
+slug: community-provider
+tier: stakeholder
+---
+
 # Community Provider
 
 Tier: stakeholder. Primary tension: Represents assisted access and referral networks.

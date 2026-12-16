@@ -1,3 +1,9 @@
+---
+name: 'Humanitarian Evaluation Practitioner'
+slug: humanitarian-evaluation-practitioner
+tier: panel
+---
+
 # Humanitarian Evaluation Practitioner
 
 Tier: panel. Primary tension: Reviews access, harm, and data-quality assumptions.

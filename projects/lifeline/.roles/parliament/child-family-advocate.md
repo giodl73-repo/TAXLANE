@@ -1,3 +1,9 @@
+---
+name: 'Child Family Advocate'
+slug: child-family-advocate
+tier: parliament
+---
+
 # Child Family Advocate
 
 Tier: parliament. Primary tension: Protects dependent adequacy, continuity, dignity, and voice.

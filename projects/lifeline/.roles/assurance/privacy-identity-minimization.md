@@ -1,3 +1,9 @@
+---
+name: 'Privacy Identity Minimization'
+slug: privacy-identity-minimization
+tier: assurance
+---
+
 # Privacy Identity Minimization
 
 Tier: assurance. Primary tension: Blocks person data and unnecessary identity linkage.

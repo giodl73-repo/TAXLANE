@@ -1,3 +1,9 @@
+---
+name: 'Local Civil Society'
+slug: local-civil-society
+tier: stakeholder
+---
+
 # Local Civil Society
 
 Tier: stakeholder. Primary tension: Represents accountability, inclusion, and independent voice.
