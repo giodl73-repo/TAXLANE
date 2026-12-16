@@ -35,3 +35,9 @@ commands, and observed evidence in the owning acceptance record.
 Use the [budget explorer record](docs/acceptance.md) and
 [TRIBUNAL record](projects/acceptance/tribunal.md) as examples. Use an
 equivalent documented task or artifact inspection for source-only projects.
+
+Each fiscal project publishes a host release receipt at
+`workbenches/<project>-runtime.json`. It identifies the TAXLANE revision,
+staged project revision, and Git tree. Its SHA-256 inventory covers the
+files staged for that workbench's public Pages site. The project provenance
+and existing source access rules still apply.
