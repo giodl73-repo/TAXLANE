@@ -319,6 +319,14 @@ name = "taxlane-core"
 version = "0.1.0"
 dependencies = [
  "serde",
+ "taxlane-reconcile-kit",
+]
+
+[[package]]
+name = "taxlane-reconcile-kit"
+version = "0.1.0"
+dependencies = [
+ "serde",
 ]
 
 [[package]]
@@ -327,7 +335,7 @@ version = "0.1.0"
 dependencies = [
  "serde",
  "serde_json",
- "taxlane-core",
+ "taxlane-reconcile-kit",
  "wasm-bindgen",
 ]
 

@@ -4,4 +4,8 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+taxlane-reconcile-kit = { path = "../taxlane-reconcile-kit" }
 serde = { version = "1", features = ["derive"] }
+
+[package.metadata.bick]
+role = "implementation"
