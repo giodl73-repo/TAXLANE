@@ -3,14 +3,14 @@
 #![allow(dead_code)]
 #![allow(unused_variables)]
 use crate::*;
+use roxmltree::Document;
+use sha2::{Digest, Sha256};
+use std::collections::{BTreeMap, BTreeSet};
 use std::env;
 use std::fs::{self, File};
 use std::io::Read;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
-use roxmltree::Document;
-use sha2::{Digest, Sha256};
-use std::collections::{BTreeMap, BTreeSet};
 use taxlane_core::{
     AccountabilityEvidenceRecord, ArtifactMetadata, BreadthBenchmarkRecord, CostDownBacklogRecord,
     CostDownEvidenceQueueRecord, CostDownFirstPassRollupRecord, CostDownScoringReadinessRecord,
@@ -361,13 +361,29 @@ pub(crate) fn validate_core_h_shared_accounting_substrate(root: &Path) -> Result
         "pub fn reconcile_fund_year",
         "pub struct ReserveYearInput",
         "pub fn reconcile_reserve_year",
-        "pub struct FederalYearInput",
-        "pub fn reconcile_federal_year",
         "pub fn compute_interest_from_rate_millionths",
     ] {
         if !implementation.contains(symbol) {
             return Err(format!("CORE-H implementation symbol missing: {symbol}"));
         }
+    }
+    let federal_year_implementation =
+        fs::read_to_string(root.join("crates/taxlane-reconcile-kit/src/lib.rs"))
+            .map_err(|err| format!("failed to read CORE-H federal-year implementation: {err}"))?;
+    for symbol in [
+        "pub struct FederalYearInput",
+        "pub fn reconcile_federal_year",
+    ] {
+        if !federal_year_implementation.contains(symbol) {
+            return Err(format!(
+                "CORE-H federal-year implementation symbol missing: {symbol}"
+            ));
+        }
+    }
+    if !implementation.contains(
+        "pub use taxlane_reconcile_kit::{FederalYearInput, FederalYearOutput, reconcile_federal_year};",
+    ) {
+        return Err("CORE-H federal-year public re-exports missing".to_string());
     }
     let controls = record
         .get("interface_controls")
@@ -841,4 +857,3 @@ pub(crate) fn validate_core_n_typed_public_release_surfaces(root: &Path) -> Resu
     }
     Ok(())
 }
-
