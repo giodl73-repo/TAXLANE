@@ -8,17 +8,18 @@ changes and the annual financing gap, not a model of service outcomes or future
 debt stocks. Receipt assumptions are not tax rates. FY2025 budget arithmetic does
 not recalibrate the separate FY2026 Tax-Calculator results.
 
-`taxlane-scenario` calls `taxlane-core::reconcile_federal_year` in native tools and
-WASM. The worker owns computation; JavaScript renders controls/results. Inputs
+`taxlane-scenario-model` calculates scenarios using `taxlane-reconcile-kit`.
+The native validator and browser WASM adapter both use that model through
+`taxlane-scenario`. The worker owns computation; JavaScript renders controls/results. Inputs
 are integer basis points limited to -100%..=+100%; displayed scenario amounts round
 to the nearest million dollars. The baseline builder preserves source IDs and
 rejects inconsistent fiscal years/accounting context; the Rust validator requires
 all lanes to reconcile exactly before the site can be published.
 
 ```powershell
-cargo test --locked -p taxlane-core -p taxlane-scenario
-cargo fmt -p taxlane-scenario --check
-cargo clippy --locked --no-deps -p taxlane-scenario --all-targets --all-features -- -D warnings
+cargo test --locked -p taxlane-core -p taxlane-scenario-model -p taxlane-scenario
+cargo fmt -p taxlane-scenario-model -p taxlane-scenario --check
+cargo clippy --locked --no-deps -p taxlane-scenario-model -p taxlane-scenario --all-targets --all-features -- -D warnings
 cargo install wasm-bindgen-cli --version 0.2.127 --locked
 python tools/build-pages.py --inputs ../taxlane-rust-inputs --cargo-home ../taxlane-cargo-home
 npm ci

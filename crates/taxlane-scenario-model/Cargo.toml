@@ -1,0 +1,13 @@
+[package]
+name = "taxlane-scenario-model"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Hypothetical budget scenario calculation for TAXLANE"
+
+[package.metadata.bick]
+role = "implementation"
+
+[dependencies]
+taxlane-reconcile-kit = { path = "../taxlane-reconcile-kit" }
+serde = { version = "1", features = ["derive"] }

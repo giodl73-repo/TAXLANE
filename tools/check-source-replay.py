@@ -104,12 +104,12 @@ def main():
     def native(name, command):
         run(name, [sys.executable, '-B', '-c', bootstrap, inputs, home, target, *command], source/'tools')
 
-    native('native-tests', ['cargo', 'test', '--locked', '-p', 'taxlane-core', '-p', 'taxlane-scenario'])
+    native('native-tests', ['cargo', 'test', '--locked', '-p', 'taxlane-core', '-p', 'taxlane-scenario-model', '-p', 'taxlane-scenario'])
     counts = [int(n) for n in re.findall(r'test result: ok\. (\d+) passed', (output/'native-tests.stdout').read_text(encoding='utf8'))]
     if sum(counts) != 156:
         raise ValueError('Original 156-test native coverage differs')
-    native('adapter-format', ['cargo', 'fmt', '-p', 'taxlane-scenario', '--check'])
-    native('adapter-clippy', ['cargo', 'clippy', '--locked', '--no-deps', '-p', 'taxlane-scenario',
+    native('adapter-format', ['cargo', 'fmt', '-p', 'taxlane-scenario-model', '-p', 'taxlane-scenario', '--check'])
+    native('adapter-clippy', ['cargo', 'clippy', '--locked', '--no-deps', '-p', 'taxlane-scenario-model', '-p', 'taxlane-scenario',
         '--all-targets', '--all-features', '--', '-D', 'warnings'])
     native('full-data-guardrail', ['cargo', 'run', '--locked', '-p', 'taxlane-tools', '--', 'income-tax-outlay', 'validate'])
     run('full-native-wasm', [sys.executable, '-B', source/'tools/check-scenario-controls.py', rebuilt,
