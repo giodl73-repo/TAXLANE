@@ -930,11 +930,11 @@ supporting views.
 | `docs/charts/taxpayer-receipt-model/README.md` | Taxpayer receipt chart set handoff note | documentation | n/a | supporting | `29b98ce16cccf88869779c079dc652d7da15583777e015a1d2b8481e9c63250d` |
 | `docs/charts/taxpayer-receipt-model/placeholder-lane-bars.vl.json` | Placeholder receipt lane bar chart spec | visualization spec | n/a | view | `f4233308571464bf6a58fb417803453a32c054fe43a2869d9ae93ffb616f3ccf` |
 | `docs/charts/taxpayer-receipt-model/placeholder-financing-context.vl.json` | Placeholder receipt financing context chart spec | visualization spec | n/a | view | `064cb863095eea673ac4f907f6f9e18b798ec4208c31851f3bc16a80121c395b` |
-| `Cargo.toml` | Rust workspace manifest | tooling | n/a | supporting | `f60314f5c35785b1c4d3056abd7a998b4946accac2c83f9e987e47f2830ffa1d` |
+| `Cargo.toml` | Rust workspace manifest | tooling | n/a | supporting | `45320d177b12d6a0c60c8674afd628ff8a76f7d404ef0c9dd7597bd4e94854ef` |
 | `Cargo.lock` | Rust dependency lockfile | tooling | n/a | supporting | `19ed0b5561901ffaf5f0b14fbf1f0a0cd80b1e6ed507a699047b6926daa197fc` |
-| `crates/taxlane-core/Cargo.toml` | Rust Taxlane core crate manifest | tooling | n/a | supporting | `6dc3865a3d1728c065c26673f39c7f531a5e3fc9d7fb5dd0f4f9c8ca300ac73e` |
-| `crates/taxlane-core/src/lib.rs` | Rust Taxlane core domain library | library | n/a | supporting | `36d4608006ab476d8534e32ccb7aa9eebbd8e604da10fce08c0f18fca9aa6027` |
-| `tools/taxlane/Cargo.toml` | Rust Taxlane tools crate manifest | tooling | n/a | supporting | `c032eaeffe1fdf6635a2263d39943e4f08e646dbcf242557ec09ae132068e001` |
+| `crates/taxlane-core/Cargo.toml` | Rust Taxlane core crate manifest | tooling | n/a | supporting | `f165280838ab528f37b928dc3380dafd62c7f359413f7309af3551f64fe2eb25` |
+| `crates/taxlane-core/src/lib.rs` | Rust Taxlane core domain library | library | n/a | supporting | `fb2b603570b04eb89c9c43bf44625cac80c26ca6b2d210c14673112e48a41163` |
+| `tools/taxlane/Cargo.toml` | Rust Taxlane tools crate manifest | tooling | n/a | supporting | `7d329c14239c322228be0bb99daf85867c0dd6fb127704c433fa3deb021a41ec` |
 | `tools/taxlane/src/main.rs` | Rust validation and manifest command implementation | script | n/a | supporting | `b23aefa861fddf70c9a41dd9d5459ee87d076e734e7573130c19197b8dabaf35` |
 
 ## Regeneration Order
