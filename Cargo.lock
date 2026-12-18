@@ -333,10 +333,17 @@ dependencies = [
 name = "taxlane-scenario"
 version = "0.1.0"
 dependencies = [
- "serde",
  "serde_json",
- "taxlane-reconcile-kit",
+ "taxlane-scenario-model",
  "wasm-bindgen",
+]
+
+[[package]]
+name = "taxlane-scenario-model"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "taxlane-reconcile-kit",
 ]
 
 [[package]]
