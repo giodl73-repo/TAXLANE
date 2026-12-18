@@ -1,0 +1,8 @@
+{
+  "schema": "charter.bick.roles.v1",
+  "roles": {
+    "covenant-claims": "implementation",
+    "covenant-program": "implementation",
+    "covenant": "binary"
+  }
+}

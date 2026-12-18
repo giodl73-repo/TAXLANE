@@ -164,6 +164,8 @@ if [[ "$tree" != "$original_tree" ]]; then
             expected="$role_changes$expected"
             ;;
     esac
+    expected="$(printf '%s\n%s\n' "$expected" $'A\tbick-roles.json' |
+        LC_ALL=C sort -t $'\t' -k2,2)"
     changes="$(git diff --no-renames --name-status "$original_tree" "$tree")"
     if [[ "$changes" != "$expected" ]]; then
         printf 'Unexpected source changes for %s:\n%s\n' "$name" "$changes" >&2

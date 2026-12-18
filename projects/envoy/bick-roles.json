@@ -1,0 +1,8 @@
+{
+  "schema": "charter.bick.roles.v1",
+  "roles": {
+    "envoy-nepal-compact": "implementation",
+    "envoy-program": "implementation",
+    "envoy": "binary"
+  }
+}
