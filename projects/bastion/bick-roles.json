@@ -1,0 +1,10 @@
+{
+  "schema": "charter.bick.roles.v1",
+  "roles": {
+    "bastion-review": "implementation",
+    "bastion-readiness-slice": "implementation",
+    "bastion-remedy-slice": "implementation",
+    "bastion-program": "implementation",
+    "bastion-web": "binary"
+  }
+}

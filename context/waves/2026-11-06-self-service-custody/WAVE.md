@@ -186,3 +186,16 @@ A rate-limited anonymous API read now retries once after the advertised
 reset or retry interval. Authorization failures without rate limit
 headers still fail immediately. The release identity and byte checks
 still gate Pages. Twenty source release tests passed.
+
+## Fiscal workspace BICK roles
+
+On TAXLANE base 8e5f888f, reviewed role sidecars declare the six separate
+project workspaces for ANCHOR, BASTION, COVENANT, ENVOY, LIFELINE, and
+TRIBUNAL. Their frontends compose the reviewed implementation libraries.
+The sidecars preserve the imported Cargo manifests. The staging verifier
+admits the exact added sidecar path alongside each existing reviewed diff.
+
+All seven TAXLANE workspaces pass discovery enforcement. All 254 locked
+offline native tests passed across the six project workspaces, and all six
+source provenance checks accepted the staged project trees. Hosted checks
+are pending.

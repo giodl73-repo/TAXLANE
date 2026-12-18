@@ -1,0 +1,10 @@
+{
+  "schema": "charter.bick.roles.v1",
+  "roles": {
+    "anchor-review": "implementation",
+    "anchor-service-slice": "implementation",
+    "anchor-adequacy-slice": "implementation",
+    "anchor-program": "implementation",
+    "anchor-web": "binary"
+  }
+}

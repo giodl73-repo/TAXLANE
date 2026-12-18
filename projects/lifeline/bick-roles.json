@@ -1,0 +1,8 @@
+{
+  "schema": "charter.bick.roles.v1",
+  "roles": {
+    "lifeline-calfresh": "implementation",
+    "lifeline-program": "implementation",
+    "lifeline": "binary"
+  }
+}
