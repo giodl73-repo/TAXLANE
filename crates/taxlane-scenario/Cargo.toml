@@ -12,7 +12,10 @@ crate-type = ["rlib", "cdylib"]
 wasm = ["dep:wasm-bindgen"]
 
 [dependencies]
-taxlane-core = { path = "../taxlane-core" }
+taxlane-reconcile-kit = { path = "../taxlane-reconcile-kit" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 wasm-bindgen = { version = "=0.2.127", optional = true }
+
+[package.metadata.bick]
+role = "implementation"

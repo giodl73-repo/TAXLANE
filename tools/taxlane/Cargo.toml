@@ -11,3 +11,6 @@ sha2 = "0.10"
 roxmltree = "0.20"
 taxlane-core = { path = "../../crates/taxlane-core" }
 zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[package.metadata.bick]
+role = "binary"

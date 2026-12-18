@@ -1,7 +1,7 @@
 //! Hypothetical scenarios: arithmetic does not admit a research savings claim.
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
-use taxlane_core::{FederalYearInput, reconcile_federal_year};
+use taxlane_reconcile_kit::{FederalYearInput, reconcile_federal_year};
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
