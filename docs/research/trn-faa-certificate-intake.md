@@ -25,7 +25,28 @@ See the [TRN-F role review](../../reviews/2026-07-27-trn-f-hr2247-cost-note-role
 [CBO cost estimate](https://www.cbo.gov/publication/62142), and
 [CBO March listing](https://www.cbo.gov/publication/62129).
 
-The next evidence request is the operative bill text and any corresponding
-score, plus an FAA implementation record with the funding account, annual
-acquisition and operating costs, overlap with existing modernization, and
-measures for certificate access, verification, and service recovery.
+## December 27 follow-up
+
+The Senate passed H.R. 2247 on December 15. GovInfo lists the enrolled
+bill on December 17. Enrollment is the latest legislative stage verified
+for this review. Presidential action and a public law citation remain
+unverified. [Senate Congressional Record](https://www.govinfo.gov/content/pkg/CREC-2026-12-15/html/CREC-2026-12-15-pt1-PgS6566.htm)
+· [Enrolled bill](https://www.govinfo.gov/app/details/BILLS-119hr2247enr)
+
+Section 2 of the enrolled bill matches the committee-reported text after
+normalizing capitalization and whitespace. Both preserve the physical
+certificate option, require FAA authentication and verification for digital
+certificates, condition cloud storage on sufficient connectivity, and set
+November 30, 2028 as the final-rule deadline. That comparison closes the
+text-matching question for the provisions underlying the cost note. The
+$18 million remains CBO's February estimate for the committee-reported
+version, conditional on appropriation. [Committee text](https://www.govinfo.gov/content/pkg/CRPT-119hrpt551/html/CRPT-119hrpt551.htm)
+· [Enrolled text](https://www.govinfo.gov/content/pkg/BILLS-119hr2247enr/html/BILLS-119hr2247enr.htm)
+· [CBO estimate](https://www.cbo.gov/publication/62142)
+
+The next evidence is a verified legislative disposition and an FAA
+implementation record identifying the funding account, annual acquisition
+and operating costs, and overlap with existing modernization. For service
+review, request measures of physical certificate availability, digital
+verification reliability, and recovery when connectivity or verification
+fails. Keep the candidate at fiscal review for a conditional cost note.
