@@ -6,6 +6,10 @@ to see how a hypothetical choice changes spending, receipts, and the financing
 gap. Read the research to see what evidence a proposed saving has to clear before
 it can change the fiscal model.
 
+- [Try a budget scenario](#try-a-budget-scenario) to see how an assumption changes the annual financing gap.
+- [Inspect a fiscal workbench](projects/README.md) to explore a domain model and its acceptance evidence.
+- [Read the fiscal research](#read-the-fiscal-research) to see what evidence a proposal needs to change the fiscal model.
+
 ## Try a budget scenario
 
 <a href="https://giodl73-repo.github.io/TAXLANE/?scenario=%7B%22lane_change_bps%22%3A%7B%22health%22%3A-1000%7D%2C%22receipts_change_bps%22%3A0%2C%22transit_share_bps%22%3A0%2C%22transit_area%22%3A0%7D"><img src="docs/images/budget-explorer-scorecard.png" alt="TAXLANE budget explorer scorecard for a hypothetical 10 percent reduction in non-Medicare health funding, showing a financing gap of 1,676.833 billion dollars" width="489"></a>

@@ -2,33 +2,41 @@
 
 ## Product thesis
 
-TAXLANE should become a clear, cited, public explainer and reform-design
-workspace for income taxation. It should help a reader understand what the
-income tax is, why it was adopted, how it functions today, and what would change
-if the system were represented as distinct taxes that fund distinct public
-programs.
+TAXLANE helps people understand federal funding choices. Readers can change a
+budget assumption, see what moves, and trace the evidence a real intervention
+would need before it could change the fiscal model. The research also explains
+income taxation and explores how program-linked funding could make public
+finances easier to understand.
+
+## Current entry points
+
+- [Budget explorer](https://giodl73-repo.github.io/TAXLANE/) for hypothetical FY2025
+  spending, receipts, and financing-gap comparisons with shareable inputs and
+  downloadable results.
+- [Project catalog](projects/README.md) for six fiscal workbenches and RATIFY's
+  source workspace. Each project has a scoped acceptance record.
+- [FY2026 research briefing](docs/explanation/final/briefing-bundle-index.md) for
+  the fifteen-track study, its zero admitted primary spending reduction, and the
+  internal analytical rate cases.
+
+## Roadmap
+
+1. Keep the README, this plan, and the project catalog aligned. Give each
+   project one entry with its scope, starting point, and acceptance evidence.
+2. Use [transportation](docs/budget-explorer.md#transportation-operating-cost-equivalents) as the reference
+   walkthrough. A reader should be able to change funding, export and inspect
+   the result, and trace which evidence gates remain open on live proposals.
+3. Use the [network evidence intake contract](docs/research/network-evidence-intake-contract.md)
+   to review future owner submissions. Revisit fiscal admission when a
+   submission supplies a supported intervention, payer, implementation and
+   recurring costs, year basis, service floors, and overlap disposition.
 
 ## Audience
 
-- Citizens who want a plain-language map of how income tax works.
-- Researchers comparing general-revenue taxation with earmarked or
-program-linked taxation.
-
-## Current showable state
-
-TAXLANE is currently showable as a source-custody and readiness guardrail
-system, not as a finished solver, rate model, savings model, public rate card,
-department-cut instruction, technology-savings claim, or balanced-budget plan.
-
-The shortest current evaluator path is
-`docs/reading/taxlane-showcase-readiness-summary.md`. It points to the
-income-security/family demo trail, where FY2025 federal account-perimeter source
-custody is narrowly ready, OECD family-benefit comparator context is
-displayable, and CBO, Census, HHS/ACF, and USDA capture gaps remain documented
-and open.
-- Policy designers exploring more legible fiscal systems.
-- Portfolio consumers that may later need source-backed civic or public-finance
-  knowledge packets.
+- Citizens who want a plain-language map of funding choices.
+- Researchers comparing general-revenue taxation with program-linked funding.
+- Policy designers assessing implementation, service effects, and financing.
+- Portfolio contributors supplying or reviewing domain evidence.
 
 ## Core model
 
