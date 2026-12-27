@@ -40,17 +40,21 @@ test('each budget row exposes scoped evidence and existing satellite tools witho
   await expect(page.locator('#evidence-community-regional-development')).toContainText('does not verify present-day legal assignments');
   const income=page.locator('#evidence-income-security');
   await expect(income.getByRole('link',{name:'LIFELINE research & evidence'})).toHaveAttribute('href','https://github.com/giodl73-repo/LIFELINE');
+  await expect(income.getByRole('link',{name:'Open LIFELINE workbench'})).toHaveAttribute('href','https://giodl73-repo.github.io/TAXLANE/workbenches/lifeline/');
+  await expect(income.getByRole('link',{name:'Follow the SNAP evidence walkthrough'})).toHaveAttribute('href','https://github.com/giodl73-repo/TAXLANE/blob/main/docs/research/isf-lifeline-snap-intake.md');
+  await expect(transport.getByRole('link',{name:'Read the FAA transportation evidence review'})).toHaveAttribute('href','https://github.com/giodl73-repo/TAXLANE/blob/main/docs/research/trn-faa-certificate-intake.md');
+  await expect(page.locator('#evidence-national-defense').getByRole('link',{name:'Open BASTION workbench'})).toHaveAttribute('href','https://giodl73-repo.github.io/TAXLANE/workbenches/bastion/');
   await expect(income).toContainText('cannot be relabeled as savings');
   const retirement=page.locator('#evidence-social-security');await retirement.locator('summary').click();
-  await expect(retirement.getByRole('link',{name:'Open ANCHOR workbench'})).toHaveAttribute('href','https://giodl73-repo.github.io/ANCHOR/');
+  await expect(retirement.getByRole('link',{name:'Open ANCHOR workbench'})).toHaveAttribute('href','https://giodl73-repo.github.io/TAXLANE/workbenches/anchor/');
   await expect(retirement).toContainText('synthetic aggregate');
   await expect(retirement).toContainText('dedicated solvency remain separate');
   for(const [lane,repo] of [['international-affairs','ENVOY'],['veterans','COVENANT'],['justice-general-government','TRIBUNAL']]) {
     const panel=page.locator(`#evidence-${lane}`);await panel.locator('summary').click();
-    await expect(panel.getByRole('link',{name:`Open ${repo} workbench`})).toHaveAttribute('href',`https://giodl73-repo.github.io/${repo}/`);
+    await expect(panel.getByRole('link',{name:`Open ${repo} workbench`})).toHaveAttribute('href',`https://giodl73-repo.github.io/TAXLANE/workbenches/${repo.toLowerCase()}/`);
     await expect(panel).toContainText('synthetic aggregate');
   }
-  for(const [lane,repos] of [['national-defense',['BASTION']],['environment-energy-natural-resources',['PYLON','BASIN','DRAIN']],['transportation',['TARMAC','HARBOR']],['community-regional-development',['ZONES']],['education-training-employment-social-services',['SLATE']],['health',['SHIELD']],['medicare',['SHIELD']],['income-security',['LIFELINE']]]) {
+  for(const [lane,repos] of [['environment-energy-natural-resources',['PYLON','BASIN','DRAIN']],['transportation',['TARMAC','HARBOR']],['community-regional-development',['ZONES']],['education-training-employment-social-services',['SLATE']],['health',['SHIELD']],['medicare',['SHIELD']]]) {
     const panel=page.locator(`#evidence-${lane}`);await panel.evaluate(element=>element.open=true);
     for(const repo of repos) await expect(panel.getByRole('link',{name:`Open ${repo} workbench`})).toHaveAttribute('href',`https://giodl73-repo.github.io/${repo}/`);
   }
