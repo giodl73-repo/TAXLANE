@@ -36,6 +36,22 @@ Use the [budget explorer record](docs/acceptance.md) and
 [TRIBUNAL record](projects/acceptance/tribunal.md) as examples. Use an
 equivalent documented task or artifact inspection for source-only projects.
 
+### From a task to an evidence decision
+
+Use the [transportation walkthrough](docs/transportation-walkthrough.md) and
+[LIFELINE walkthrough](docs/research/isf-lifeline-snap-intake.md) as examples.
+
+1. Name a representative task in the catalog and link its acceptance record.
+2. In acceptance, give the input, route or command, units, expected output,
+   and pinned provenance. Use a reproducible artifact inspection for a
+   source-only project such as RATIFY.
+3. Link the record that governs fiscal use. Record scope, payer and time
+   basis when applicable, and any gaps or review conditions. Where the
+   project currently supports a synthetic or source-only task, use its
+   acceptance scope as the evidence boundary. Use the
+   [evidence intake contract](docs/research/network-evidence-intake-contract.md)
+   when an owner submits a result for fiscal review.
+
 Each fiscal project publishes a host release receipt at
 `workbenches/<project>-runtime.json`. It identifies the TAXLANE revision,
 staged project revision, and Git tree. Its SHA-256 inventory covers the
