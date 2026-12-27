@@ -43,6 +43,7 @@ test('each budget row exposes scoped evidence and existing satellite tools witho
   await expect(income.getByRole('link',{name:'Open LIFELINE workbench'})).toHaveAttribute('href','https://giodl73-repo.github.io/TAXLANE/workbenches/lifeline/');
   await expect(income.getByRole('link',{name:'Follow the SNAP evidence walkthrough'})).toHaveAttribute('href','https://github.com/giodl73-repo/TAXLANE/blob/main/docs/research/isf-lifeline-snap-intake.md');
   await expect(transport.getByRole('link',{name:'Read the FAA transportation evidence review'})).toHaveAttribute('href','https://github.com/giodl73-repo/TAXLANE/blob/main/docs/research/trn-faa-certificate-intake.md');
+  await page.locator('#evidence-national-defense summary').click();
   await expect(page.locator('#evidence-national-defense').getByRole('link',{name:'Open BASTION workbench'})).toHaveAttribute('href','https://giodl73-repo.github.io/TAXLANE/workbenches/bastion/');
   await expect(income).toContainText('cannot be relabeled as savings');
   const retirement=page.locator('#evidence-social-security');await retirement.locator('summary').click();
