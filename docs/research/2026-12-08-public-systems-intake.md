@@ -20,6 +20,7 @@ NETWORK would own the models that describe routes, capacity, flows, service, and
 ## First handoff
 
 See the [worked TRN intake](trn-route-handoff-example.md) for the pinned ROUTE comparison and its fiscal disposition.
+The [transportation walkthrough](../transportation-walkthrough.md) compares the ROUTE and GAUGE intake fields alongside a budget explorer exercise.
 
 Use a pinned ROUTE corridor scenario as context for TAXLANE's existing transportation maintenance and safety pilot. Carry its geography, scenario conditions, and operational units into the receipt. Compare it with a pinned GAUGE service scenario to see which receipt fields generalize. Keep corridor delay and rail frequency as separate observations.
 
