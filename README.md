@@ -23,7 +23,9 @@ about implementation, costs, and service effects.
 Select the scorecard to open that scenario, or [start from the baseline](https://giodl73-repo.github.io/TAXLANE/).
 Change a spending lane or receipts assumption and compare the result. You can
 share the scenario or download the comparison. The explorer runs the Rust
-accounting core in the browser. See the [build and validation guide](docs/budget-explorer.md).
+accounting core in the browser. Follow the [transportation walkthrough](docs/transportation-walkthrough.md)
+from a budget change to a comparison export and the evidence needed to assess a
+real intervention. See the [build and validation guide](docs/budget-explorer.md).
 
 ## Read the fiscal research
 

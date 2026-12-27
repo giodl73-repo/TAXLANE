@@ -23,7 +23,7 @@ finances easier to understand.
 
 1. Keep the README, this plan, and the project catalog aligned. Give each
    project one entry with its scope, starting point, and acceptance evidence.
-2. Use [transportation](docs/budget-explorer.md#transportation-operating-cost-equivalents) as the reference
+2. Use [transportation](docs/transportation-walkthrough.md) as the reference
    walkthrough. A reader should be able to change funding, export and inspect
    the result, and trace which evidence gates remain open on live proposals.
 3. Use the [network evidence intake contract](docs/research/network-evidence-intake-contract.md)
