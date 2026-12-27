@@ -21,15 +21,35 @@ finances easier to understand.
 
 ## Roadmap
 
-1. Keep the README, this plan, and the project catalog aligned. Give each
-   project one entry with its scope, starting point, and acceptance evidence.
-2. Use [transportation](docs/transportation-walkthrough.md) as the reference
-   walkthrough. A reader should be able to change funding, export and inspect
-   the result, and trace which evidence gates remain open on live proposals.
-3. Use the [network evidence intake contract](docs/research/network-evidence-intake-contract.md)
-   to review future owner submissions. Revisit fiscal admission when a
-   submission supplies a supported intervention, payer, implementation and
-   recurring costs, year basis, service floors, and overlap disposition.
+The [transportation walkthrough](docs/transportation-walkthrough.md) is the
+reference for connecting a budget scenario, its export, and the evidence a
+policy proposal would need. The project catalog and its acceptance records
+are the starting point for each hosted workbench.
+
+| Order | Milestone | Done when |
+| --- | --- | --- |
+| 1 | Make the transportation workflow discoverable from the live explorer. | At mobile width, a reader can find the walkthrough from the transportation panel, run the preset, export the comparison, and reach the ROUTE and GAUGE evidence. A browser acceptance check covers the route and confirms the exported financing-gap change. |
+| 2 | Review one transportation intervention using the existing evidence intake. | The reviewed record names the intervention and program owner, pins source revision and vintage, and records the payer, fiscal year, implementation and recurring costs, service floor, and overlap. Every missing item has a disposition and a concrete next evidence request. |
+| 3 | Test the same workflow with LIFELINE. | One documented SNAP or household-resources scenario connects the workbench export to an income-security evidence decision. The walkthrough identifies effects on households, the federal payer, and the evidence needed for any fiscal claim. |
+| 4 | Make the workflow repeatable across the hosted projects. | Use the two reviewed examples to update the existing integration contract and catalog guidance. Each applicable project points readers to a representative task, a reproducible result, and the record that governs fiscal use. RATIFY uses its source-based acceptance path. |
+
+In milestone 2, start from the [ROUTE intake](docs/research/trn-route-handoff-example.md)
+and apply the [network evidence intake contract](docs/research/network-evidence-intake-contract.md).
+The Source Custodian and Budget Accountant review provenance and fiscal treatment.
+The Program Beneficiary and Reform Skeptic review service effects and assumptions.
+A supported advance to floor candidate or fiscal review is useful. A documented
+Context disposition with a specific evidence request also completes the milestone.
+
+Use the [transportation baseline path contract](docs/reading/transportation-pilot-baseline-path-contract.md)
+for any later multi-year modeling. Simulator readiness requires the sourced
+FY2025–FY2035 annual rows, trust-fund reconciliation, and service-floor evidence.
+Reopen the FY2026 research result only when an owning track admits a fiscal
+effect or another documented reopening condition is met.
+
+Implementation records are the [transportation walkthrough](docs/transportation-walkthrough.md),
+[FAA fiscal review](docs/research/trn-faa-certificate-intake.md),
+[LIFELINE intake](docs/research/isf-lifeline-snap-intake.md), and
+[portfolio integration guidance](PROJECT_INTEGRATION.md).
 
 ## Audience
 

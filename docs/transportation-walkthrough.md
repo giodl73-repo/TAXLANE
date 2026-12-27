@@ -32,6 +32,9 @@ service forecast would require marginal costs, a service plan, and capacity
 evidence. See the [explorer method](budget-explorer.md#transportation-operating-cost-equivalents)
 and [2024 FTA operating-cost reference](https://www.transit.dot.gov/sites/fta.dot.gov/files/2026-04/2024%20National%20Transit%20Summaries%20and%20Trends_1.2.pdf#page=164).
 
+For a real transportation proposal with a separate cost estimate, follow the
+[FAA digital certificate intake](research/trn-faa-certificate-intake.md).
+
 ## Review operational evidence
 
 Both scenarios enter the [network evidence intake](research/network-evidence-intake-contract.md)

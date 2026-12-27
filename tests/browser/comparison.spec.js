@@ -25,7 +25,11 @@ async function download(page, id) {
 }
 
 test('comparison inspection and download preserve the complete actual Rust string',async({page})=>{
-  await track(page);await page.goto('/TAXLANE/');
+  await page.setViewportSize({width:390,height:844});
+  await track(page);await page.goto('/TAXLANE/#transportation-example');
+  const walkthrough=page.getByRole('link',{name:'Follow the transportation walkthrough'});
+  await expect(walkthrough).toBeVisible();
+  await expect(walkthrough).toHaveAttribute('href','https://github.com/giodl73-repo/TAXLANE/blob/main/docs/transportation-walkthrough.md');
   await expect(page.locator('#download-comparison')).toBeEnabled();
   await page.locator('#transit-example').click();
   await expect(page.locator('#transit-detail')).toContainText('$160.84/hour');
@@ -33,6 +37,7 @@ test('comparison inspection and download preserve the complete actual Rust strin
   const raw=await page.evaluate(()=>window.__workers.at(-1).__result.raw);
   const output=JSON.parse(raw);
   expect(output.lanes).toHaveLength(17);
+  expect(output.deficit_change_musd).toBe(14532);
   expect(output.transit.price_year).toBe(2024);
   expect(output.transit.basis).toBe('Illustrative cost-equivalent; not predicted service');
   expect(output.transit.vehicle_revenue_hours).not.toBe(Math.round(output.transit.vehicle_revenue_hours));
@@ -45,7 +50,6 @@ test('comparison inspection and download preserve the complete actual Rust strin
   expect(input.scenario.lane_change_bps.transportation).toBe(1000);
   expect(input.scenario.transit_share_bps).toBe(1000);
   expect(input.scenario.transit_area).toBe(2);
-  await page.setViewportSize({width:390,height:844});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 
